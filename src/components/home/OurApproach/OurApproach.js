@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { registerGsap, gsap } from "@/lib/animations";
+import { registerGsap, gsap, ScrollTrigger } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import "./OurApproach.css";
 
@@ -13,7 +13,7 @@ const stages = [
     title: "INSPECT",
     img: "/images/services/service.jpg",
     alt: "Technician inspecting vehicle paintwork under studio lights",
-    desc: "We begin with a thorough diagnostic walkaround under calibrated studio lamps, measuring clearcoat thickness and charting swirls, hazing and bonded contaminants before choosing a pad or compound.",
+    desc: "Every job starts under inspection lights. Paint depth is measured and every swirl, scratch and water spot is mapped before any product touches the car.",
     points: ["Vehicle inspection", "Paint condition assessment", "Surface contamination checks", "Defect identification"],
     tags: ["Paint depth gauge", "Swirl lights", "Written report"],
   },
@@ -22,7 +22,7 @@ const stages = [
     title: "CORRECT",
     img: "/images/services/ceramic.jpg",
     alt: "Machine polishing paintwork to a mirror finish",
-    desc: "Controlled machine polishing levels out micro-marring and oxidation stage by stage, preserving clearcoat health while restoring crisp reflection and true colour depth.",
+    desc: "Multi-step machine polishing removes defects layer by layer — taking off only what the paint can safely spare. Real gloss comes from a flat, clean surface.",
     points: ["Machine polishing", "Paint correction", "Swirl & scratch treatment", "Surface preparation"],
     tags: ["1–3 step polish", "Measured removal"],
   },
@@ -31,7 +31,7 @@ const stages = [
     title: "PROTECT",
     img: "/images/services/ppf.jpg",
     alt: "Installing paint protection film on a luxury car fender",
-    desc: "Once the paint is optically clean, we seal it with self-healing paint protection film or ceramic and graphene coatings to guard against road grit, harsh sun and daily wash wear.",
+    desc: "Ceramic coating or paint protection film locks the finish in, so it keeps beading water and resisting dust, sun and stone chips long after you drive out.",
     points: ["Ceramic coating", "Graphene coating", "Paint protection film", "Long-lasting finish protection"],
     tags: ["Ceramic", "Graphene", "PPF", "Aftercare"],
   },
@@ -46,13 +46,26 @@ export default function OurApproach() {
 
   useLayoutEffect(() => {
     registerGsap();
-    if (reduced || !sectionRef.current || !trackRef.current) return undefined;
-    const mm = gsap.matchMedia();
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    if (reduced || !section || !track) return undefined;
 
-    mm.add("(min-width: 1024px)", () => {
-      const track = trackRef.current;
-      const section = sectionRef.current;
+    const ctx = gsap.context(() => {
       const getDist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      const getScrollLen = () => Math.max(getDist(), Math.round(window.innerHeight * 1.65));
+
+      gsap.from(".approach-top", {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          refreshPriority: 1,
+          once: true,
+        },
+      });
 
       const tween = gsap.to(track, {
         x: () => -getDist(),
@@ -60,10 +73,11 @@ export default function OurApproach() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${getDist()}`,
-          scrub: 1,
+          end: () => `+=${getScrollLen()}`,
+          scrub: 0.55,
           pin: true,
           anticipatePin: 1,
+          refreshPriority: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (barRef.current) barRef.current.style.transform = `scaleX(${self.progress})`;
@@ -75,33 +89,61 @@ export default function OurApproach() {
         },
       });
 
-      // Inner image + ghost-word parallax driven by the horizontal move
       gsap.utils.toArray(".approach-img", track).forEach((img) => {
-        gsap.set(img, { scale: 1.24 });
-        gsap.fromTo(img, { xPercent: -8 }, {
-          xPercent: 8,
-          ease: "none",
-          scrollTrigger: { trigger: img.closest(".approach-panel"), containerAnimation: tween, start: "left right", end: "right left", scrub: true },
-        });
+        gsap.set(img, { scale: 1.18 });
+        gsap.fromTo(
+          img,
+          { xPercent: -7 },
+          {
+            xPercent: 7,
+            ease: "none",
+            scrollTrigger: {
+              trigger: img.closest(".approach-panel"),
+              containerAnimation: tween,
+              start: "left right",
+              end: "right left",
+              scrub: true,
+            },
+          }
+        );
       });
-      gsap.utils.toArray(".approach-ghost", track).forEach((g) => {
-        gsap.fromTo(g, { xPercent: 5 }, {
-          xPercent: -5,
-          ease: "none",
-          scrollTrigger: { trigger: g.closest(".approach-panel"), containerAnimation: tween, start: "left right", end: "right left", scrub: true },
-        });
-      });
-    });
 
-    return () => mm.revert();
+      gsap.utils.toArray(".approach-ghost", track).forEach((g) => {
+        gsap.fromTo(
+          g,
+          { xPercent: 4 },
+          {
+            xPercent: -4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: g.closest(".approach-panel"),
+              containerAnimation: tween,
+              start: "left right",
+              end: "right left",
+              scrub: true,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    const t = window.setTimeout(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    }, 120);
+
+    return () => {
+      clearTimeout(t);
+      ctx.revert();
+    };
   }, [reduced]);
 
   return (
-    <section ref={sectionRef} className="approach" aria-label="Our approach — Inspect, Correct, Protect">
+    <section ref={sectionRef} id="our-approach" className="approach" aria-label="Our approach — Inspect, Correct, Protect">
       <div className="approach-pin">
         <div className="container approach-top">
           <div>
-            <span className="eyebrow">Our Approach</span>
+            <span className="eyebrow" data-scramble>Our Approach</span>
             <p className="approach-top-title">Three stages, in this order, on <span className="t-accent">every car.</span></p>
           </div>
           <span className="approach-count" ref={countRef} aria-hidden="true">01 / 03</span>
@@ -127,7 +169,7 @@ export default function OurApproach() {
               </div>
               <div className="approach-media">
                 <Image src={s.img} alt={s.alt} fill priority sizes="(max-width: 1023px) 100vw, 45vw" className="approach-img" />
-                <span className="approach-media-cap glass"><strong>Stage {s.n}</strong><span>{s.title.charAt(0) + s.title.slice(1).toLowerCase()}</span></span>
+                <span className="approach-media-cap glass"><strong>Stage {s.n}</strong><span className="t-serif-sm">{s.title.charAt(0) + s.title.slice(1).toLowerCase()}</span></span>
               </div>
             </article>
           ))}

@@ -37,52 +37,27 @@ function mapScrollToFrameProgress(sp) {
 export default function Hero() {
   const stageRef = useRef(null);
   const pinRef = useRef(null);
+  const mediaRef = useRef(null);
   const canvasRef = useRef(null);
+  const stRef = useRef(null);
 
-  const [enableSequence, setEnableSequence] = useState(false);
+  const [skipSequence, setSkipSequence] = useState(false);
 
   const framesRef = useRef(new Array(TOTAL_FRAMES).fill(null));
   const scrollProgressRef = useRef(0);
   const renderedFrameRef = useRef(0);
   const lastDrawnRef = useRef({ frame: -1, w: 0, h: 0 });
 
-  // Detect desktop + motion + data-saver; only enable 120-frame sequence on desktop after first paint
+  // Respect prefers-reduced-motion and Save-Data while running on both desktop & mobile
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = Boolean(navigator.connection?.saveData);
-    if (isMobile || reduced || saveData) return undefined;
-
-    let cancelled = false;
-    let idleId = 0;
-    let timeoutId = 0;
-
-    const startAfterPaint = () => {
-      if (cancelled) return;
-      setEnableSequence(true);
-    };
-
-    const rafId = requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if ("requestIdleCallback" in window) {
-          idleId = window.requestIdleCallback(startAfterPaint, { timeout: 500 });
-        } else {
-          timeoutId = window.setTimeout(startAfterPaint, 150);
-        }
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-      if (idleId && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
-      if (timeoutId) clearTimeout(timeoutId);
-    };
+    if (reduced || saveData) setSkipSequence(true);
   }, []);
 
-  // Progressively preload 120 frames only when sequence is enabled (desktop, after first paint)
+  // Progressively preload all 120 frames (keyframes first, then smooth batched fill)
   useEffect(() => {
-    if (!enableSequence) return undefined;
+    if (skipSequence) return undefined;
 
     let cancelled = false;
     const imgs = framesRef.current;
@@ -126,9 +101,9 @@ export default function Hero() {
     return () => {
       cancelled = true;
     };
-  }, [enableSequence]);
+  }, [skipSequence]);
 
-  // Text intro reveal (runs on both static & sequence modes, skipped on reduced motion)
+  // Text intro reveal
   useEffect(() => {
     const stage = stageRef.current;
     const pin = pinRef.current;
@@ -180,14 +155,14 @@ export default function Hero() {
     };
   }, []);
 
-  // Desktop-only Pinned Scroll Sequence + Canvas Renderer
+  // Pinned Scroll Sequence + Canvas Renderer (Desktop cover / Compact Portrait Mobile with Scroll Zoom)
   useLayoutEffect(() => {
-    if (!enableSequence) return undefined;
+    if (skipSequence) return undefined;
 
     const stage = stageRef.current;
-    const pin = pinRef.current;
+    const media = mediaRef.current;
     const canvas = canvasRef.current;
-    if (!stage || !pin || !canvas) return undefined;
+    if (!stage || !media || !canvas) return undefined;
 
     registerGsap();
     const timers = [];
@@ -204,20 +179,21 @@ export default function Hero() {
       return null;
     };
 
-    const drawCover = (ctx, img, w, h, alpha) => {
+    const drawFrame = (ctx, img, w, h, alpha, zoom = 1) => {
       if (!img || !img.naturalWidth) return;
-      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
       const dx = (w - dw) * 0.5;
-      const dy = (h - dh) * 0.48;
+      const dy = (h - dh) * 0.49;
       ctx.globalAlpha = alpha;
       ctx.drawImage(img, dx, dy, dw, dh);
     };
 
     const resizeCanvas = () => {
-      const rect = pin.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = media.getBoundingClientRect();
+      const isSmall = window.innerWidth < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 2);
       const nextW = Math.max(1, Math.round(rect.width * dpr));
       const nextH = Math.max(1, Math.round(rect.height * dpr));
       if (canvas.width !== nextW || canvas.height !== nextH) {
@@ -227,23 +203,29 @@ export default function Hero() {
       }
     };
     resizeCanvas();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resizeCanvas) : null;
+    if (ro) ro.observe(media);
     window.addEventListener("resize", resizeCanvas);
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const buildTimeline = (pinTarget, scrollFactor, exitShift) => {
       const scrollTl = gsap.timeline({
         scrollTrigger: {
-          trigger: stage,
+          trigger: pinTarget,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 2.6)}`,
+          end: () => `+=${Math.round(window.innerHeight * scrollFactor)}`,
           pin: true,
           anticipatePin: 1,
-          scrub: 0.45,
+          refreshPriority: 10,
+          scrub: 0.35,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             scrollProgressRef.current = self.progress;
           },
         },
       });
+      stRef.current = scrollTl.scrollTrigger;
 
       if (scrollTl.scrollTrigger.progress > 0) {
         const initP = scrollTl.scrollTrigger.progress;
@@ -253,22 +235,40 @@ export default function Hero() {
 
       scrollTl
         .fromTo(
-          ".hero-top-copy",
+          stage.querySelector(".hero-top-copy"),
           { y: 0, opacity: 1 },
-          { y: -84, opacity: 0, pointerEvents: "none", duration: 0.125, ease: "power2.inOut", immediateRender: false },
+          { y: -exitShift, opacity: 0, pointerEvents: "none", duration: 0.125, ease: "power2.inOut", immediateRender: false },
           0
         )
         .fromTo(
-          ".hero-bottom-copy",
+          stage.querySelector(".hero-bottom-copy"),
           { y: 0, opacity: 1 },
-          { y: -68, opacity: 0, pointerEvents: "none", duration: 0.115, ease: "power2.inOut", immediateRender: false },
+          { y: -Math.round(exitShift * 0.8), opacity: 0, pointerEvents: "none", duration: 0.115, ease: "power2.inOut", immediateRender: false },
           0
         )
-        .to(".hero-shade", { opacity: 0.18, duration: 0.14, ease: "none" }, 0.02)
+        .to(stage.querySelector(".hero-shade"), { opacity: 0.18, duration: 0.14, ease: "none" }, 0.02)
         .set({}, {}, 1);
+    };
 
-      timers.push(window.setTimeout(() => ScrollTrigger.refresh(), 120));
-    }, stage);
+    // Portrait mobile/tablet: compact Hero pinned together with BrandIntro so zero bottom gap appears
+    mm.add("(max-width: 1023px) and (orientation: portrait)", () => {
+      const band = stage.closest(".home-lead-band") || stage;
+      buildTimeline(band, 1.5, 42);
+      requestAnimationFrame(resizeCanvas);
+    });
+
+    // Desktop & landscape: full-bleed Hero pinned directly
+    mm.add("(min-width: 1024px), (orientation: landscape)", () => {
+      buildTimeline(stage, 2.6, 84);
+      requestAnimationFrame(resizeCanvas);
+    });
+
+    const syncTriggers = () => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
+    syncTriggers();
+    timers.push(window.setTimeout(syncTriggers, 140));
 
     const c2d = canvas.getContext("2d", { alpha: false });
     let raf = 0;
@@ -290,7 +290,7 @@ export default function Hero() {
       if (targetFrame === 0 && renderedFrameRef.current < 0.02) {
         renderedFrameRef.current = 0;
       } else {
-        const smooth = 1 - Math.exp(-10.5 * dt);
+        const smooth = 1 - Math.exp(-11.5 * dt);
         renderedFrameRef.current += (targetFrame - renderedFrameRef.current) * smooth;
       }
 
@@ -308,13 +308,19 @@ export default function Hero() {
         const img1 = findNearestLoaded(i1);
 
         if (img0 && c2d) {
+          const isPortraitViewport = window.innerWidth < 1024 && window.innerHeight > window.innerWidth;
+          const frameRatio = f / (TOTAL_FRAMES - 1);
+          const easedRatio = frameRatio * frameRatio * (3 - 2 * frameRatio);
+          // Mobile portrait zooms cleanly from 1.0x full-width up to 1.68x while scrolling
+          const mobileZoom = isPortraitViewport ? 1 + 0.68 * easedRatio : 1;
+
           c2d.globalAlpha = 1;
           c2d.fillStyle = "#060f19";
           c2d.fillRect(0, 0, w, h);
 
-          drawCover(c2d, img0, w, h, 1);
+          drawFrame(c2d, img0, w, h, 1, mobileZoom);
           if (img1 && img1 !== img0 && frac > 0.025 && frac < 0.975) {
-            drawCover(c2d, img1, w, h, frac);
+            drawFrame(c2d, img1, w, h, frac, mobileZoom);
           }
 
           last.frame = f;
@@ -328,16 +334,35 @@ export default function Hero() {
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      if (ro) ro.disconnect();
       timers.forEach((t) => clearTimeout(t));
       window.removeEventListener("resize", resizeCanvas);
-      ctx.revert();
+      mm.revert();
     };
-  }, [enableSequence]);
+  }, [skipSequence]);
+
+  const onScrollCueClick = (e) => {
+    const st = stRef.current;
+    if (st && typeof window !== "undefined") {
+      e.preventDefault();
+      const targetY = st.end + 4;
+      if (window.__detoxLenis) window.__detoxLenis.scrollTo(targetY, { duration: 1.4 });
+      else window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  };
 
   return (
     <section className="hero-stage" ref={stageRef} aria-label="DETOX AUTO hero showcase">
       <div className="hero" ref={pinRef}>
-        <div className="hero-media">
+        {/* Centered Top Stack: 4-word sub text -> Quote Heading -> Main Heading */}
+        <div className="container hero-top-copy">
+          <p className="hero-kicker hero-reveal">Precision Auto Care Studio</p>
+          <p className="hero-quote hero-reveal">“True luxury lives in every reflection.”</p>
+          <h1 className="hero-title hero-reveal">BEYOND ORDINARY.</h1>
+        </div>
+
+        {/* Full-bleed desktop canvas / Full-width 16:9 mobile cinema container */}
+        <div className="hero-media" ref={mediaRef}>
           <Image
             src="/images/hero/frames/frame-001.webp"
             alt="Luxury supercar flanked by Range Rovers inside the DETOX AUTO studio"
@@ -346,16 +371,8 @@ export default function Hero() {
             sizes="100vw"
             className="hero-poster"
           />
-          {enableSequence && <canvas ref={canvasRef} className="hero-seq-canvas" aria-hidden="true" />}
-        </div>
-
-        <div className="hero-shade" aria-hidden="true" />
-
-        {/* Centered Top Stack: 4-word sub text -> Quote Heading -> Main Heading */}
-        <div className="container hero-top-copy">
-          <p className="hero-kicker hero-reveal">Precision Auto Care Studio</p>
-          <p className="hero-quote hero-reveal">“True luxury lives in every reflection.”</p>
-          <h1 className="hero-title hero-reveal">BEYOND ORDINARY.</h1>
+          {!skipSequence && <canvas ref={canvasRef} className="hero-seq-canvas" aria-hidden="true" />}
+          <div className="hero-shade" aria-hidden="true" />
         </div>
 
         {/* Centered Bottom Stack: Compact <p> sub text right above Scroll cue */}
@@ -363,7 +380,7 @@ export default function Hero() {
           <p className="hero-bottom-sub hero-reveal">
             Precision PPF, ceramic &amp; paint care.
           </p>
-          <a href="#brand-intro" className="hero-scrollcue hero-reveal" aria-label="Scroll to animate and explore">
+          <a href="#brand-intro" onClick={onScrollCueClick} className="hero-scrollcue hero-reveal" aria-label="Scroll to animate and explore">
             <span className="hero-scroll-line" aria-hidden="true" />
             <span>Scroll</span>
           </a>

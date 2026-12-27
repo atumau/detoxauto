@@ -13,8 +13,10 @@ import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <BrandIntro />
+      <div className="home-lead-band">
+        <Hero />
+        <BrandIntro />
+      </div>
       <OurApproach />
       <Statement />
       <ServicesShowcase />

@@ -82,20 +82,30 @@ img, svg, video {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 0.55em;
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
   font-weight: 600;
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--color-electric-blue);
+  color: #6bc0ff;
 }
 .eyebrow::before {
   content: "";
-  width: 26px;
-  height: 1px;
-  background: var(--color-electric-blue);
+  width: 24px;
+  height: 1.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--color-royal-blue), #6bc0ff);
   display: inline-block;
+}
+
+.t-serif-sm {
+  font-family: var(--font-serif), "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: 0.015em;
+  color: rgba(214, 224, 235, 0.92);
 }
 
 .eyebrow--silver { color: var(--color-metallic-silver); }
@@ -103,7 +113,14 @@ img, svg, video {
 
 /* ---- Highlight / accent text ---- */
 .t-accent {
-  background: var(--gradient-brand);
+  font-family: var(--font-serif), "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.16em;
+  letter-spacing: 0.012em;
+  line-height: 1;
+  text-transform: lowercase;
+  background: linear-gradient(120deg, #8fd3ff 0%, #168fe5 54%, #0878c9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

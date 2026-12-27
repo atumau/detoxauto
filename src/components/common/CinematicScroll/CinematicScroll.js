@@ -60,13 +60,15 @@ export default function CinematicScroll() {
         }
       });
 
-      // --- Eyebrow scramble / decode ---
+      // --- Eyebrow smooth decode (always restores original text cleanly) ---
       document.querySelectorAll("[data-scramble]").forEach((el) => {
-        const original = el.textContent;
-        const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#*";
+        const original = el.dataset.scrambleOrig || el.textContent;
+        el.dataset.scrambleOrig = original;
+        const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         const obj = { p: 0 };
+        cleanups.push(() => { el.textContent = original; });
         gsap.to(obj, {
-          p: 1, duration: 1.1, ease: "power2.out",
+          p: 1, duration: 0.55, ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 92%", once: true },
           onUpdate: () => {
             const resolved = Math.floor(obj.p * original.length);
@@ -189,16 +191,23 @@ export default function CinematicScroll() {
       });
     }
 
-    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
-    const onLoad = () => ScrollTrigger.refresh();
+    const refreshAll = () => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
+    const raf = requestAnimationFrame(refreshAll);
+    const onLoad = () => refreshAll();
+    const onEntered = () => refreshAll();
     window.addEventListener("load", onLoad);
-    const t1 = setTimeout(() => ScrollTrigger.refresh(), 600);
-    const t2 = setTimeout(() => ScrollTrigger.refresh(), 2000);
+    window.addEventListener("detox-entered", onEntered);
+    const t1 = setTimeout(refreshAll, 600);
+    const t2 = setTimeout(refreshAll, 2000);
 
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(t1); clearTimeout(t2);
       window.removeEventListener("load", onLoad);
+      window.removeEventListener("detox-entered", onEntered);
       cleanups.forEach((fn) => fn());
       if (skewTrigger) skewTrigger.kill();
       ctx.revert();

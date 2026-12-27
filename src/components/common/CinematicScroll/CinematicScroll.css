@@ -18,15 +18,10 @@
   will-change: transform;
 }
 .split-accent {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.split-accent {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-serif), "Cormorant Garamond", "Playfair Display", Georgia, serif;
   font-style: italic; font-weight: 400;
-  font-size: 1.1em; letter-spacing: 0.005em; line-height: 1.02;
-  background: var(--gradient-brand);
+  font-size: 1.16em; letter-spacing: 0.012em; line-height: 1;
+  text-transform: lowercase;
+  background: linear-gradient(120deg, #8fd3ff 0%, #168fe5 54%, #0878c9 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }

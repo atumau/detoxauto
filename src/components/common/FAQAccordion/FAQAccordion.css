@@ -1,8 +1,74 @@
-.faq-list{display:grid;gap:.8rem}
-.faq-item{border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);overflow:hidden;transition:border-color .3s}
-.faq-item--open{border-color:rgba(22,143,229,.55)}
-.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:none;color:#fff;font-family:var(--font-heading);font-weight:600;font-size:1.02rem;text-align:left;padding:1.15rem 1.3rem;cursor:pointer}
-.faq-icon{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--color-border-strong);display:grid;place-items:center;transition:transform .4s var(--ease-out),background .3s}
-.faq-item--open .faq-icon{transform:rotate(45deg);background:var(--color-royal-blue)}
-.faq-a-wrap{overflow:hidden}
-.faq-a{padding:0 1.3rem 1.25rem;color:var(--color-text-muted);max-width:760px}
+.faq-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.faq-item {
+  border: 1px solid rgba(201, 208, 216, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(16, 40, 66, 0.34), rgba(8, 22, 38, 0.62));
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.faq-item--open {
+  border-color: rgba(22, 143, 229, 0.55);
+}
+
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  background: none;
+  border: none;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+  padding: 0.88rem 1.1rem;
+  cursor: pointer;
+}
+
+.faq-icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  border: 1px solid var(--color-border-strong);
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s var(--ease-out), background 0.3s ease, border-color 0.3s ease;
+}
+
+.faq-item--open .faq-icon {
+  transform: rotate(45deg);
+  background: var(--color-royal-blue);
+  border-color: transparent;
+}
+
+.faq-a-wrap {
+  overflow: hidden;
+}
+
+.faq-a {
+  padding: 0 1.1rem 0.95rem;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  max-width: 720px;
+}
+
+@media (max-width: 560px) {
+  .faq-q {
+    font-size: 0.88rem;
+    padding: 0.82rem 0.95rem;
+    letter-spacing: 0.01em;
+  }
+  .faq-a {
+    padding: 0 0.95rem 0.88rem;
+    letter-spacing: 0.01em;
+  }
+}

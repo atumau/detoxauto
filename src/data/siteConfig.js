@@ -54,6 +54,8 @@ export const siteConfig = {
   stats: [
     { value: 5, suffix: "+", label: "Years of detailing craft" },
     { value: 500, suffix: "+", label: "Vehicles detailed" },
+    { value: 10, suffix: "", label: "Specialist car services" },
+    { value: 100, suffix: "%", label: "Hand-finished obsession" },
   ],
 
   // ---- Pricing configuration ----

@@ -12,5 +12,5 @@
 .form-msg--success{background:rgba(22,143,229,.16);border:1px solid rgba(22,143,229,.5)}
 .form-msg--error{background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5)}
 .form-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}
-@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.form-actions .btn{flex:1 1 100%;width:100%}.field label{letter-spacing:.04em}}
 .lead-sent-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem}

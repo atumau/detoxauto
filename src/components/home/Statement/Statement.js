@@ -4,44 +4,39 @@ import { ArrowRight } from "lucide-react";
 import "./Statement.css";
 
 /**
- * Cinematic statement break (reference-style): a giant line of type
- * that fills in word-by-word as it scrolls, above a full-bleed
- * clip-revealed paint close-up with parallax.
+ * Cinematic statement break: a giant line of type that fills in
+ * word-by-word as it scrolls, above a compact clip-revealed paint close-up.
  */
 export default function Statement() {
   return (
     <section className="statement-sec" aria-label="The DETOX AUTO statement">
       <div className="container statement-inner">
-        <p className="eyebrow reveal">The Detox Standard</p>
+        <p className="eyebrow reveal" data-scramble>The Detox Standard</p>
         <h2 className="statement-text" data-scrub-words>
-          True automotive care shows in the quiet details — clean edges, balanced gloss and protection built for Indian roads.
+          A car should turn heads before it even moves. Every panel, every edge, every reflection — considered.
         </h2>
         <div className="statement-sub reveal">
           <p>
-            Whether your car needs multi-stage paint correction, ceramic or graphene protection, PPF,
-            or cabin restoration, we focus on lasting finish quality over rushed turnarounds.
+            From paint correction and ceramic coating to PPF, interiors and bodywork, each service
+            sharpens your car&apos;s character — without changing what makes it yours.
           </p>
-          <Link href="/book-appointment" className="btn btn-primary" data-magnetic>
-            Start Your Detail <ArrowRight size={16} />
+          <Link href="/book-appointment" className="btn btn-primary btn-sm" data-magnetic>
+            Start Your Detail <ArrowRight size={15} />
           </Link>
         </div>
       </div>
-      <div className="statement-media" data-clip data-parallax-wrap data-skew>
-        <Image
-          src="/images/hero/lineup.jpg"
-          alt="Luxury vehicles lined up inside the DETOX AUTO studio"
-          fill
-          sizes="100vw"
-          data-parallax="46"
-          className="statement-img"
-        />
-        <span className="statement-word" data-marquee-x aria-hidden="true">
-          BEYOND&nbsp;CLEAN&nbsp;—&nbsp;BEYOND&nbsp;ORDINARY&nbsp;—&nbsp;
-        </span>
-        <span className="statement-media-tag glass">
-          <strong>Inside the studio</strong>
-          <span>Supercars, SUVs &amp; daily drivers</span>
-        </span>
+      <div className="container">
+        <div className="statement-media" data-clip data-parallax-wrap data-skew>
+          <Image
+            src="/images/statement/paint.jpg"
+            alt="Mirror-finish black paint reflecting studio lights at DETOX AUTO"
+            fill
+            sizes="100vw"
+            data-parallax="36"
+            className="statement-img"
+          />
+          <span className="statement-media-tag glass"><strong>Finish</strong><span className="t-serif-sm">Deep studio gloss</span></span>
+        </div>
       </div>
     </section>
   );

@@ -129,14 +129,27 @@
 .clickable { cursor: pointer; }
 
 /* ---- V3 compact app-like system ---- */
-.section { padding-block: clamp(3.25rem, 7vw, 6rem); }
-.section--tight { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.section { padding-block: clamp(2.5rem, 4.8vw, 4.2rem); }
+.section--tight { padding-block: clamp(2rem, 3.8vw, 3.2rem); }
 .t-accent, .split-accent {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-serif), "Cormorant Garamond", "Playfair Display", Georgia, serif;
   font-style: italic; font-weight: 400;
-  font-size: 1.1em; letter-spacing: 0.005em; line-height: 1.02;
-  background: var(--gradient-brand);
+  font-size: 1.16em; letter-spacing: 0.012em; line-height: 1;
+  text-transform: lowercase;
+  background: linear-gradient(120deg, #8fd3ff 0%, #168fe5 54%, #0878c9 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.app-card {
+  background: linear-gradient(155deg, rgba(16, 40, 66, 0.45), rgba(8, 22, 38, 0.72));
+  border: 1px solid rgba(201, 208, 216, 0.14);
+  box-shadow: 0 12px 34px rgba(2, 8, 16, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.32s var(--ease-out), border-color 0.3s ease, box-shadow 0.32s ease;
+}
+.app-card:active {
+  transform: scale(0.988);
+}
+@media (max-width: 767px) {
+  .section { padding-block: 2.35rem; }
 }
 .text-outline {
   color: transparent;

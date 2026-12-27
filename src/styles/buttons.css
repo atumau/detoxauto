@@ -1,0 +1,301 @@
+/* ============================================================
+   DETOX AUTO — Architectural Water-Fill Button System
+   Sharp 0px corners, transparent resting surface, crisp border,
+   and dual-crest liquid fill rising from the bottom on hover.
+   ============================================================ */
+
+@keyframes detox-water-flow {
+  from {
+    background-position-x: 0px, 0px;
+  }
+  to {
+    background-position-x: 72px, 0px;
+  }
+}
+
+@keyframes detox-water-flow-rev {
+  from {
+    background-position-x: 84px, 0px;
+  }
+  to {
+    background-position-x: 0px, 0px;
+  }
+}
+
+/* Shared Water-Fill Interactive Base */
+.btn,
+.menu-btn,
+.pf-filter,
+.ba-thumb,
+.ba-btn,
+.to-top,
+.testi-nav,
+.lb-btn,
+.svc-vtype-btn,
+.bk-edit,
+.bk-chip span,
+.bk-slot span,
+.footer-social a,
+.float-btn,
+.back-top,
+.sticky-svc-call,
+.svc-row-arrow {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0 !important;
+  background: transparent;
+  color: #ffffff;
+  transition: border-color 0.32s ease, color 0.32s ease, box-shadow 0.35s ease;
+}
+
+.btn::before,
+.menu-btn::before,
+.pf-filter::before,
+.ba-thumb::before,
+.ba-btn::before,
+.to-top::before,
+.testi-nav::before,
+.lb-btn::before,
+.svc-vtype-btn::before,
+.bk-edit::before,
+.bk-chip span::before,
+.bk-slot span::before,
+.footer-social a::before,
+.float-btn::before,
+.back-top::before,
+.sticky-svc-call::before,
+.svc-row-arrow::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  height: calc(100% + 20px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9 Q 18 0 36 9 T 72 9 L 72 18 L 0 18 Z' fill='%231da2ff'/%3E%3C/svg%3E")
+      top left / 72px 18px repeat-x,
+    linear-gradient(180deg, #1da2ff 0%, #0b80d4 52%, #05589b 100%)
+      0 16px / 100% calc(100% - 15px) no-repeat;
+  transform: translateY(104%);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, background-position-x;
+}
+
+.btn::after,
+.menu-btn::after,
+.pf-filter::after,
+.ba-thumb::after,
+.ba-btn::after,
+.to-top::after,
+.testi-nav::after,
+.lb-btn::after,
+.svc-vtype-btn::after,
+.bk-edit::after,
+.bk-chip span::after,
+.bk-slot span::after,
+.footer-social a::after,
+.float-btn::after,
+.back-top::after,
+.sticky-svc-call::after,
+.svc-row-arrow::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  height: calc(100% + 24px);
+  z-index: -2;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q 21 0 42 10 T 84 10 L 84 20 L 0 20 Z' fill='%2378cbff' fill-opacity='0.42'/%3E%3C/svg%3E")
+      top left / 84px 20px repeat-x,
+    linear-gradient(180deg, rgba(120, 203, 255, 0.34) 0%, rgba(8, 120, 201, 0.2) 100%)
+      0 18px / 100% calc(100% - 17px) no-repeat;
+  transform: translateY(104%);
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, background-position-x;
+}
+
+/* Rising Water Hover / Focus / Active States */
+.btn:hover:not(:disabled)::before,
+.btn:focus-visible:not(:disabled)::before,
+.menu-btn:hover::before,
+.menu-btn:focus-visible::before,
+.pf-filter:hover::before,
+.pf-filter.pf-filter--active::before,
+.ba-thumb:hover::before,
+.ba-thumb.ba-thumb--active::before,
+.ba-btn:hover::before,
+.to-top:hover::before,
+.testi-nav:hover:not(.swiper-button-disabled)::before,
+.lb-btn:hover::before,
+.svc-vtype-btn:hover::before,
+.svc-vtype-btn.is-active::before,
+.bk-edit:hover::before,
+.bk-chip:hover span::before,
+.bk-chip input:checked + span::before,
+.bk-slot:hover span::before,
+.bk-slot input:checked + span::before,
+.footer-social a:hover::before,
+.float-btn:hover::before,
+.back-top:hover::before,
+.sticky-svc-call:hover::before,
+.svc-row:hover .svc-row-arrow::before,
+.svc-row.is-active .svc-row-arrow::before {
+  transform: translateY(0%);
+  animation: detox-water-flow 1.35s linear infinite;
+}
+
+.btn:hover:not(:disabled)::after,
+.btn:focus-visible:not(:disabled)::after,
+.menu-btn:hover::after,
+.menu-btn:focus-visible::after,
+.pf-filter:hover::after,
+.pf-filter.pf-filter--active::after,
+.ba-thumb:hover::after,
+.ba-thumb.ba-thumb--active::after,
+.ba-btn:hover::after,
+.to-top:hover::after,
+.testi-nav:hover:not(.swiper-button-disabled)::after,
+.lb-btn:hover::after,
+.svc-vtype-btn:hover::after,
+.svc-vtype-btn.is-active::after,
+.bk-edit:hover::after,
+.bk-chip:hover span::after,
+.bk-chip input:checked + span::after,
+.bk-slot:hover span::after,
+.bk-slot input:checked + span::after,
+.footer-social a:hover::after,
+.float-btn:hover::after,
+.back-top:hover::after,
+.sticky-svc-call:hover::after,
+.svc-row:hover .svc-row-arrow::after,
+.svc-row.is-active .svc-row-arrow::after {
+  transform: translateY(0%);
+  animation: detox-water-flow-rev 1.85s linear infinite;
+}
+
+/* WhatsApp emerald liquid variant */
+.float-wa::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9 Q 18 0 36 9 T 72 9 L 72 18 L 0 18 Z' fill='%2325d366'/%3E%3C/svg%3E")
+      top left / 72px 18px repeat-x,
+    linear-gradient(180deg, #25d366 0%, #1faa55 52%, #0e7a3d 100%)
+      0 16px / 100% calc(100% - 15px) no-repeat;
+}
+
+.float-wa::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q 21 0 42 10 T 84 10 L 84 20 L 0 20 Z' fill='%2380f5a8' fill-opacity='0.4'/%3E%3C/svg%3E")
+      top left / 84px 20px repeat-x,
+    linear-gradient(180deg, rgba(128, 245, 168, 0.3) 0%, rgba(18, 140, 74, 0.18) 100%)
+      0 18px / 100% calc(100% - 17px) no-repeat;
+}
+
+/* ---- Main .btn Scale & Variants ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.88rem 1.75rem;
+  font-size: 0.84rem;
+  border: 1px solid rgba(201, 208, 216, 0.42);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  border-color: rgba(22, 143, 229, 0.85);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(22, 143, 229, 0.14);
+}
+
+.btn-ghost {
+  border-color: rgba(201, 208, 216, 0.4);
+  color: #eef4fa;
+}
+
+.btn:hover:not(:disabled),
+.btn:focus-visible:not(:disabled) {
+  border-color: #3db3ff;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(8, 120, 201, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-sm {
+  padding: 0.62rem 1.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 0.78rem 1.15rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    white-space: normal;
+    text-align: center;
+  }
+  .btn-sm {
+    padding: 0.58rem 0.95rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .btn::after,
+  .menu-btn::before,
+  .menu-btn::after,
+  .pf-filter::before,
+  .pf-filter::after,
+  .ba-thumb::before,
+  .ba-thumb::after,
+  .ba-btn::before,
+  .ba-btn::after,
+  .to-top::before,
+  .to-top::after,
+  .testi-nav::before,
+  .testi-nav::after,
+  .lb-btn::before,
+  .lb-btn::after,
+  .svc-vtype-btn::before,
+  .svc-vtype-btn::after,
+  .bk-edit::before,
+  .bk-edit::after,
+  .bk-chip span::before,
+  .bk-chip span::after,
+  .bk-slot span::before,
+  .bk-slot span::after,
+  .footer-social a::before,
+  .footer-social a::after,
+  .float-btn::before,
+  .float-btn::after,
+  .back-top::before,
+  .back-top::after,
+  .sticky-svc-call::before,
+  .sticky-svc-call::after,
+  .svc-row-arrow::before,
+  .svc-row-arrow::after {
+    animation: none !important;
+    transition: transform 0.01ms !important;
+  }
+}

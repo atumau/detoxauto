@@ -2,8 +2,8 @@
 .lb-figure{position:relative;width:min(1100px,94vw);aspect-ratio:16/10;max-height:76vh;margin:0}
 .lb-figure img{object-fit:contain;border-radius:12px}
 .lb-figure figcaption{position:absolute;left:0;right:0;bottom:-2.6rem;display:flex;justify-content:space-between;color:var(--color-metallic-silver);font-size:.9rem}
-.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--color-border-strong);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;transition:.25s}
-.lb-btn:hover{background:var(--color-royal-blue)}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:0;border:1px solid var(--color-border-strong);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
+.lb-btn:hover{border-color:#3db3ff}
 .lb-close{top:1.1rem;right:1.1rem}
 .lb-prev{left:1.1rem;top:50%;transform:translateY(-50%)}
 .lb-next{right:1.1rem;top:50%;transform:translateY(-50%)}

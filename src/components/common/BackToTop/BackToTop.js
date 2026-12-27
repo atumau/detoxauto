@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUp } from "lucide-react";
 import "./BackToTop.css";
 
-const CIRC = 2 * Math.PI * 22; // r=22
+const PERIM = 4 * 48; // 48x48 perimeter
 
 export default function BackToTop() {
   const btnRef = useRef(null);
@@ -11,11 +11,19 @@ export default function BackToTop() {
 
   useEffect(() => {
     let ticking = false;
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const measure = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (ro) ro.observe(document.documentElement);
+    window.addEventListener("resize", measure, { passive: true });
+
     const update = () => {
       const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, y / max) : 0;
-      if (ringRef.current) ringRef.current.style.strokeDashoffset = String(CIRC * (1 - p));
+      const p = maxScroll > 0 ? Math.min(1, y / maxScroll) : 0;
+      if (ringRef.current) ringRef.current.style.strokeDashoffset = String(PERIM * (1 - p));
       btnRef.current?.classList.toggle("is-show", y > 700);
     };
     const onScroll = () => {
@@ -25,7 +33,11 @@ export default function BackToTop() {
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      if (ro) ro.disconnect();
+    };
   }, []);
 
   const toTop = () => {
@@ -37,8 +49,8 @@ export default function BackToTop() {
   return (
     <button type="button" ref={btnRef} onClick={toTop} className="back-top" aria-label="Back to top">
       <svg className="back-top-ring" viewBox="0 0 52 52" aria-hidden="true">
-        <circle className="back-top-track" cx="26" cy="26" r="22" />
-        <circle ref={ringRef} className="back-top-prog" cx="26" cy="26" r="22" />
+        <rect className="back-top-track" x="2" y="2" width="48" height="48" />
+        <rect ref={ringRef} className="back-top-prog" x="2" y="2" width="48" height="48" />
       </svg>
       <ArrowUp size={18} aria-hidden="true" />
     </button>

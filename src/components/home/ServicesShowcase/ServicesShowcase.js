@@ -107,10 +107,10 @@ export default function ServicesShowcase({ hideHeading = false }) {
                 </div>
               </div>
               <span className="svc-row-side">
-                <span className="svc-row-cat">{s.category}</span>
+                <span className="svc-row-cat t-serif-sm">{s.category}</span>
                 {s.featured && <span className="tag svc-row-tag">Featured</span>}
                 <Link href={`/services/${s.slug}`} className="svc-row-arrow" aria-label={`Open ${s.title}`} tabIndex={-1}>
-                  <ArrowUpRight size={20} />
+                  <ArrowUpRight size={18} />
                 </Link>
               </span>
             </article>

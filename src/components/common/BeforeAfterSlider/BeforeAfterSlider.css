@@ -9,3 +9,4 @@
 .ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--gradient-brand);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-glow);border:2px solid rgba(255,255,255,.7)}
 .ba-range{position:absolute;left:0;right:0;bottom:0;width:100%;opacity:0;height:48px;cursor:ew-resize;z-index:5;margin:0}
 .ba-range:focus-visible{opacity:1;outline:2px solid var(--color-electric-blue);outline-offset:-2px}
+@media(max-width:560px){.ba-slider{aspect-ratio:4/3}.ba-tag{font-size:.66rem;padding:.35rem .7rem;top:.7rem}.ba-tag--before{left:.7rem}.ba-tag--after{right:.7rem}}

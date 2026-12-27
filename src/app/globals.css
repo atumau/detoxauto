@@ -6,6 +6,7 @@
 @import "../styles/typography.css";
 @import "../styles/animations.css";
 @import "../styles/utilities.css";
+@import "../styles/buttons.css";
 @import "../styles/responsive.css";
 
 *,
@@ -22,6 +23,7 @@ body {
   background: var(--color-deep-navy);
   min-height: 100vh;
   overflow-x: clip;
+  letter-spacing: 1px;
 }
 
 /* Default selection */
@@ -35,9 +37,11 @@ body {
   width: 10px;
   height: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: #07141f;
 }
+
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--color-royal-blue), var(--color-electric-blue));
   border-radius: 99px;
@@ -49,12 +53,15 @@ html.lenis,
 html.lenis body {
   height: auto;
 }
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
 .lenis.lenis-stopped {
   overflow: hidden;
 }
@@ -92,27 +99,34 @@ select {
   border-radius: 8px;
   transition: top var(--dur-fast) var(--ease-out);
 }
+
 .skip-link:focus {
   top: 16px;
 }
 
 /* Shared section header block */
 .section-head {
-  max-width: 880px;
-  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 820px;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
+
 .section-head--center {
   margin-inline: auto;
   text-align: center;
 }
-.section-head--center .eyebrow { justify-content: center; }
-.section-title {
-  margin-top: 1rem;
-  font-size: var(--fs-h2);
-  line-height: var(--lh-snug);
+
+.section-head--center .eyebrow {
+  justify-content: center;
 }
+
+.section-title {
+  margin-top: 0.65rem;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+}
+
 .section-desc {
-  margin-top: 1.4rem;
+  margin-top: 0.85rem;
   font-size: var(--fs-lead);
   color: var(--color-text-muted);
 }

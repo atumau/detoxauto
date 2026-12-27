@@ -1,0 +1,10 @@
+@import "../services/services.css";
+.bk-hero-points{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem;color:var(--color-metallic-silver)}
+.bk-hero-points span{display:inline-flex;gap:.5rem;align-items:center}
+.bk-hero-points svg{color:var(--color-electric-blue)}
+.bk-hero-phone{margin-top:1rem}
+.bk-hero-phone a{color:#fff;font-weight:600}
+.bk-section{background:radial-gradient(ellipse at 50% 0%,rgba(22,143,229,.1),transparent 55%)}
+.bk-assurances{display:flex;gap:1rem 1.8rem;justify-content:center;flex-wrap:wrap;margin-top:2.6rem;color:var(--color-metallic-silver);font-size:.9rem}
+.bk-assurances span{display:inline-flex;gap:.5rem;align-items:center}
+.bk-assurances svg{color:var(--color-electric-blue);flex:0 0 auto}

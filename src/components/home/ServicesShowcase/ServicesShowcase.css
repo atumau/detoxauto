@@ -1,0 +1,90 @@
+.svc-list-sec { position: relative; }
+.svc-list { border-bottom: 1px solid var(--color-border); }
+
+/* Floating cursor preview (desktop) */
+.svc-preview {
+  position: absolute; top: 0; left: 0; z-index: 6;
+  width: min(400px, 34vw); aspect-ratio: 4 / 3;
+  border-radius: 18px; overflow: hidden;
+  pointer-events: none; opacity: 0;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.svc-preview-img {
+  position: absolute; inset: 0; opacity: 0;
+  transform: scale(1.14);
+  transition: opacity 0.45s ease, transform 0.85s var(--ease-out);
+}
+.svc-preview-img.is-active { opacity: 1; transform: scale(1); }
+.svc-preview-img img { object-fit: cover; }
+@media (max-width: 1023px), (hover: none) { .svc-preview { display: none; } }
+
+/* Editorial rows */
+.svc-row {
+  position: relative;
+  display: grid; grid-template-columns: 76px 1fr auto;
+  gap: 1.2rem; align-items: center;
+  padding: 1.65rem 0.8rem;
+  border-top: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background 0.35s ease;
+}
+.svc-row::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(22, 143, 229, 0.09), transparent 65%);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.svc-row:hover::before, .svc-row.is-active::before { opacity: 1; }
+.svc-row-num {
+  font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem;
+  color: var(--color-electric-blue); letter-spacing: 0.12em;
+}
+.svc-row-main { min-width: 0; }
+.svc-row-title {
+  font-family: var(--font-heading); font-weight: 600;
+  font-size: clamp(1.4rem, 3.2vw, 2.5rem); line-height: 1.15;
+  color: #fff; text-decoration: none;
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out), color 0.3s ease;
+}
+.svc-row:hover .svc-row-title, .svc-row.is-active .svc-row-title { transform: translateX(10px); color: var(--color-electric-blue); }
+.svc-row-desc { color: var(--color-text-muted); margin-top: 0.45rem; max-width: 640px; font-size: 0.95rem; }
+.svc-row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; }
+.svc-row-cat { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-text-dim); }
+.svc-row-arrow {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  display: grid; place-items: center; color: #fff;
+  transition: background 0.3s ease, transform 0.4s var(--ease-out), border-color 0.3s ease;
+}
+.svc-row:hover .svc-row-arrow, .svc-row.is-active .svc-row-arrow {
+  background: var(--gradient-brand); border-color: transparent;
+  transform: rotate(45deg) scale(1.06);
+}
+
+/* Inline expansion (touch / small screens) */
+.svc-row-expand { display: none; }
+.svc-row-media { position: relative; display: block; height: 190px; border-radius: var(--radius-md); overflow: hidden; margin-top: 1rem; border: 1px solid var(--color-border); }
+.svc-row-media img { object-fit: cover; }
+.svc-row-link { display: inline-flex; gap: 0.35rem; align-items: center; color: var(--color-electric-blue); font-weight: 600; margin-top: 0.9rem; text-decoration: none; }
+@media (max-width: 1023px) {
+  .svc-row { grid-template-columns: 44px 1fr auto; padding: 1.3rem 0.4rem; }
+  .svc-row-cat, .svc-row-tag { display: none; }
+  .svc-row-arrow { width: 44px; height: 44px; }
+  .svc-row-expand {
+    display: block; max-height: 0; overflow: hidden;
+    transition: max-height 0.55s var(--ease-out);
+  }
+  .svc-row.is-active .svc-row-expand { max-height: 340px; }
+  .svc-row-title { font-size: clamp(1.25rem, 5.5vw, 1.7rem); }
+}
+.services-all { text-align: center; margin-top: 2.4rem; }
+.svc-row-title { position: relative; }
+.svc-row-title::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%;
+  background: var(--gradient-brand);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.svc-row:hover .svc-row-title::after, .svc-row.is-active .svc-row-title::after { transform: scaleX(1); }
+.svc-preview-img img { filter: brightness(1.18) saturate(1.05); }

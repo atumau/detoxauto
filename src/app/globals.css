@@ -1,0 +1,116 @@
+/* ============================================================
+   DETOX AUTO — Global Stylesheet
+   ============================================================ */
+
+@import "../styles/variables.css";
+@import "../styles/typography.css";
+@import "../styles/animations.css";
+@import "../styles/utilities.css";
+@import "../styles/responsive.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  background: var(--color-deep-navy);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Default selection */
+::selection {
+  background: var(--color-electric-blue);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #07141f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-royal-blue), var(--color-electric-blue));
+  border-radius: 99px;
+  border: 2px solid #07141f;
+}
+
+/* ---- Lenis smooth scroll ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---- Page enter transition (Framer Motion wrapper) ---- */
+.page-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: var(--z-preloader);
+  background: var(--color-electric-blue);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Shared section header block */
+.section-head {
+  max-width: 880px;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+.section-head--center .eyebrow { justify-content: center; }
+.section-title {
+  margin-top: 1rem;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+}
+.section-desc {
+  margin-top: 1.4rem;
+  font-size: var(--fs-lead);
+  color: var(--color-text-muted);
+}
+
+/* Grain / noise overlay for cinematic texture */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  z-index: 1;
+}

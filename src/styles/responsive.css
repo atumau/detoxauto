@@ -1,0 +1,43 @@
+/* ============================================================
+   DETOX AUTO — Responsive Helpers
+   (Component-specific breakpoints live in their own CSS files)
+   ============================================================ */
+
+/* ---- Breakpoint reference ----
+   XS:  < 480px   (small phones, 320-430)
+   SM:  480-767   (large phones)
+   MD:  768-1023  (tablets)
+   LG:  1024-1439 (laptops)
+   XL:  >= 1440   (desktops)
+   XXL: >= 1920   (large displays)
+*/
+
+@media (max-width: 1023px) {
+  .hide-md { display: none !important; }
+}
+
+@media (min-width: 1024px) {
+  .show-md { display: none !important; }
+}
+
+@media (max-width: 767px) {
+  .hide-sm { display: none !important; }
+}
+
+/* Prevent horizontal overflow globally without breaking position: sticky */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Smooth scroll for in-page anchors when Lenis is inactive */
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+/* Large display fine-tuning */
+@media (min-width: 1920px) {
+  :root {
+    --gutter: 5rem;
+  }
+}

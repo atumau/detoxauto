@@ -1,0 +1,6 @@
+.legal-hero{padding:9rem 0 3rem;background:radial-gradient(ellipse at 30% 0%,rgba(22,143,229,.16),transparent 55%),var(--color-bg-alt);border-bottom:1px solid var(--color-border)}
+.legal-hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:.8rem 0 .6rem}
+.legal-body{max-width:820px;color:var(--color-text-muted)}
+.legal-body h2{color:#fff;font-size:1.3rem;margin:2rem 0 .7rem;font-family:var(--font-heading)}
+.legal-body p{margin-bottom:1rem;line-height:1.75}
+.legal-body a{color:var(--color-electric-blue)}

@@ -1,0 +1,9 @@
+.svc-benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.svc-benefit{position:relative;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.8rem 1.5rem;background:var(--color-surface);overflow:hidden;transition:.35s}
+.svc-benefit:hover{border-color:rgba(22,143,229,.55);transform:translateY(-5px)}
+.svc-benefit-num{position:absolute;top:.8rem;right:1.1rem;font-family:var(--font-heading);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(201,208,216,.5);font-size:1.9rem}
+.svc-benefit-ic{color:var(--color-electric-blue);margin-bottom:1rem}
+.svc-benefit h3{font-size:1.08rem;margin-bottom:.5rem}
+.svc-benefit p{color:var(--color-text-muted);font-size:.92rem}
+@media(max-width:1000px){.svc-benefits-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.svc-benefits-grid{grid-template-columns:1fr}}

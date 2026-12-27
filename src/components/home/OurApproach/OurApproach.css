@@ -1,0 +1,82 @@
+.approach { position: relative; background: radial-gradient(ellipse at 50% 0%, rgba(22, 143, 229, 0.12), transparent 55%), var(--color-deep-navy); }
+.approach-pin {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6.5rem 0 3.2rem;
+  overflow: hidden; position: relative;
+}
+.approach-top {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem;
+  padding-bottom: 1.4rem; border-bottom: 1px solid var(--color-border);
+  position: relative; z-index: 3;
+}
+.approach-top-title { font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.7rem); margin-top: 0.7rem; }
+.approach-count {
+  font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--color-electric-blue); letter-spacing: 0.08em; white-space: nowrap;
+}
+.approach-track { display: flex; will-change: transform; }
+.approach-panel {
+  position: relative; flex: 0 0 100vw;
+  display: grid; grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 5rem); align-items: center;
+  padding: 2.4rem clamp(1.25rem, 6vw, 6rem) 0.5rem;
+  min-height: 62vh;
+}
+.approach-ghost {
+  position: absolute; top: 0; left: 1vw; z-index: 0;
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: clamp(6rem, 17vw, 16rem); line-height: 1; letter-spacing: 0.01em;
+  color: transparent; -webkit-text-stroke: 1px rgba(201, 208, 216, 0.14);
+  pointer-events: none; user-select: none; white-space: nowrap;
+}
+.approach-text { position: relative; z-index: 2; }
+.approach-num {
+  font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  color: transparent; -webkit-text-stroke: 1.5px var(--color-electric-blue);
+  display: block; line-height: 1;
+}
+.approach-num small { font-size: 0.45em; -webkit-text-stroke: 0; color: var(--color-text-dim); }
+.approach-text h3 {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: clamp(2.6rem, 6.5vw, 5.2rem); letter-spacing: 0.01em; line-height: 1.02;
+  margin: 0.9rem 0 1.1rem;
+}
+.approach-desc { color: var(--color-text-muted); max-width: 540px; font-size: var(--fs-lead); }
+.approach-points { list-style: none; display: grid; gap: 0.5rem; margin: 1.4rem 0; }
+.approach-points li { padding-left: 1.5rem; position: relative; color: var(--color-metallic-silver); }
+.approach-points li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 14px; height: 2px; background: var(--gradient-brand); }
+.approach-tags { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.approach-media {
+  position: relative; z-index: 2;
+  height: min(58vh, 560px);
+  border-radius: var(--radius-xl); overflow: hidden;
+  border: 1px solid var(--color-border); box-shadow: var(--shadow-lg);
+}
+.approach-img { object-fit: cover; will-change: transform; }
+.approach-media-cap {
+  position: absolute; left: 1.1rem; bottom: 1.1rem; z-index: 2;
+  border-radius: var(--radius-md); padding: 0.7rem 1.1rem;
+  display: flex; flex-direction: column; line-height: 1.3;
+}
+.approach-media-cap span { font-size: 0.8rem; color: var(--color-metallic-silver); text-transform: uppercase; letter-spacing: 0.18em; }
+.approach-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--color-border); }
+.approach-progress-fill { display: block; height: 100%; background: var(--gradient-brand); transform: scaleX(0); transform-origin: left; }
+
+/* Stacked layout: small screens, touch laptops, reduced motion */
+@media (max-width: 1023px) {
+  .approach-pin { min-height: auto; padding: 5rem 0 2rem; overflow: visible; }
+  .approach-track { flex-direction: column; }
+  .approach-panel { flex: none; display: block; padding: 2.2rem var(--gutter); min-height: 0; }
+  .approach-ghost { display: none; }
+  .approach-media { height: 260px; margin-top: 1.6rem; }
+  .approach-progress { display: none; }
+  .approach-count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approach-pin { min-height: auto; overflow: visible; }
+  .approach-track { flex-direction: column; }
+  .approach-panel { flex: none; display: block; min-height: 0; }
+  .approach-ghost, .approach-progress, .approach-count { display: none; }
+  .approach-media { height: 260px; margin-top: 1.6rem; }
+}

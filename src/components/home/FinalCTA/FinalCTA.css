@@ -1,0 +1,17 @@
+.final-cta{position:relative;padding:clamp(6rem,14vw,11rem) 0;overflow:hidden;isolation:isolate;text-align:center}
+.cta-bg{object-fit:cover;z-index:-2}
+.cta-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(8,120,201,.28),transparent 60%),linear-gradient(180deg,rgba(11,31,51,.88),rgba(11,31,51,.72))}
+.cta-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.cta-inner h2{font-size:clamp(2.2rem,6vw,5rem);line-height:1.05;margin:1.1rem 0 1.2rem;max-width:900px}
+.cta-inner>p{color:var(--color-metallic-silver);font-size:var(--fs-lead)}
+.cta-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.2rem}
+.cta-phone{margin-top:1.6rem;color:var(--color-text-muted)}
+.cta-phone a{color:#fff;font-weight:600}
+.cta-bg { height: 124% !important; top: -12% !important; }
+.cta-giant {
+  position: absolute; left: 0; top: 9%; z-index: 0;
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: clamp(3.4rem, 11vw, 10rem); line-height: 1; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  pointer-events: none; user-select: none;
+}

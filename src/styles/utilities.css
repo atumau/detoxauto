@@ -1,0 +1,147 @@
+/* ============================================================
+   DETOX AUTO — Utilities & Layout Helpers
+   ============================================================ */
+
+/* ---- Container ---- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--wide {
+  max-width: var(--container-wide);
+}
+
+/* ---- Section spacing ---- */
+.section {
+  position: relative;
+  padding-block: clamp(4rem, 10vw, 9rem);
+}
+.section--tight { padding-block: clamp(3rem, 6vw, 5rem); }
+.section--flush { padding-block: 0; }
+
+/* ---- Glass surfaces ---- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+/* ---- Backgrounds ---- */
+.bg-navy { background: var(--color-deep-navy); }
+.bg-charcoal { background: var(--color-charcoal); }
+.bg-gradient-navy { background: var(--gradient-navy); }
+.bg-radial-glow { background: var(--gradient-radial-glow), var(--color-deep-navy); }
+
+/* ---- Dividers ---- */
+.divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+/* ---- Display helpers ---- */
+.d-none { display: none !important; }
+.d-block { display: block !important; }
+.d-flex { display: flex !important; }
+.d-grid { display: grid !important; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-col { flex-direction: column; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+/* ---- Aspect ratios ---- */
+.ratio-16-9 { aspect-ratio: 16 / 9; }
+.ratio-4-3 { aspect-ratio: 4 / 3; }
+.ratio-1-1 { aspect-ratio: 1 / 1; }
+.ratio-3-4 { aspect-ratio: 3 / 4; }
+.ratio-21-9 { aspect-ratio: 21 / 9; }
+
+/* ---- Image cover wrapper ---- */
+.img-cover {
+  position: relative;
+  overflow: hidden;
+}
+.img-cover img,
+.img-cover video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Visually hidden (a11y) ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Focus ring ---- */
+:focus-visible {
+  outline: 2px solid var(--color-electric-blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---- Badge / tag ---- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.9em;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--color-metallic-silver);
+  background: var(--color-surface);
+}
+
+/* ---- Glow dot accent ---- */
+.glow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-electric-blue);
+  box-shadow: var(--shadow-glow-sm);
+  display: inline-block;
+}
+
+/* ---- Pointer cursor for interactive ---- */
+.clickable { cursor: pointer; }
+
+/* ---- V3 compact app-like system ---- */
+.section { padding-block: clamp(3.25rem, 7vw, 6rem); }
+.section--tight { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.t-accent, .split-accent {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic; font-weight: 400;
+  font-size: 1.1em; letter-spacing: 0.005em; line-height: 1.02;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(201, 208, 216, 0.55);
+}
+@media (max-width: 1023px) {
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}

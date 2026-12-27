@@ -1,0 +1,8 @@
+.faq-list{display:grid;gap:.8rem}
+.faq-item{border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);overflow:hidden;transition:border-color .3s}
+.faq-item--open{border-color:rgba(22,143,229,.55)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:none;color:#fff;font-family:var(--font-heading);font-weight:600;font-size:1.02rem;text-align:left;padding:1.15rem 1.3rem;cursor:pointer}
+.faq-icon{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--color-border-strong);display:grid;place-items:center;transition:transform .4s var(--ease-out),background .3s}
+.faq-item--open .faq-icon{transform:rotate(45deg);background:var(--color-royal-blue)}
+.faq-a-wrap{overflow:hidden}
+.faq-a{padding:0 1.3rem 1.25rem;color:var(--color-text-muted);max-width:760px}

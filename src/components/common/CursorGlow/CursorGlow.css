@@ -1,0 +1,26 @@
+.cursor-glow { position: fixed; inset: 0; pointer-events: none; z-index: 9998; }
+.cursor-dot {
+  position: absolute; top: 0; left: 0;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-electric-blue);
+  box-shadow: 0 0 10px rgba(22, 143, 229, 0.9);
+}
+.cursor-ring {
+  position: absolute; top: 0; left: 0;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(22, 143, 229, 0.55);
+  background: radial-gradient(circle, rgba(22, 143, 229, 0.08) 0%, transparent 70%);
+}
+@media (hover: none), (max-width: 1023px) { .cursor-glow { display: none; } }
+.cursor-ring { display: grid; place-items: center; transition: background-color 0.3s ease, border-color 0.3s ease; }
+.cursor-ring--label {
+  background: var(--gradient-brand);
+  border-color: transparent;
+  box-shadow: var(--shadow-glow);
+}
+.cursor-label {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: 9px; letter-spacing: 0.18em; color: #fff;
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.cursor-ring--label .cursor-label { opacity: 1; }

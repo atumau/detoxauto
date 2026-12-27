@@ -1,0 +1,33 @@
+.footer{background:linear-gradient(180deg,#081523,var(--color-deep-navy));border-top:1px solid var(--color-border);padding:5rem 0 2rem;position:relative}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.3fr;gap:2.5rem}
+.footer-brand p{color:var(--color-text-muted);max-width:340px;margin:1.2rem 0 1.4rem}
+.footer-social{display:flex;gap:.7rem}
+.footer-social a{width:42px;height:42px;border-radius:50%;border:1px solid var(--color-border-strong);display:grid;place-items:center;color:#fff;transition:.3s}
+.footer-social a:hover{background:var(--gradient-brand);border-color:transparent;transform:translateY(-3px)}
+.footer-col h3{font-size:1rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem;color:#fff}
+.footer-col ul{list-style:none;display:grid;gap:.55rem}
+.footer-col ul a{color:var(--color-text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;transition:.25s}
+.footer-col ul a:hover{color:var(--color-electric-blue);transform:translateX(3px)}
+.footer-contact p{display:flex;gap:.55rem;align-items:flex-start;color:var(--color-text-muted);margin-bottom:.7rem}
+.footer-contact p svg{flex:0 0 auto;margin-top:.2rem;color:var(--color-electric-blue)}
+.footer-contact a{color:var(--color-text-muted);text-decoration:none}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--color-border);margin-top:3.5rem;padding-top:1.6rem;color:var(--color-text-dim);font-size:.88rem}
+.footer-legal{display:flex;gap:.6rem}
+.footer-legal a{color:var(--color-text-muted);text-decoration:none}
+.footer-legal a:hover{color:var(--color-electric-blue)}
+.to-top{display:inline-flex;gap:.4rem;align-items:center;color:#fff;text-decoration:none;border:1px solid var(--color-border-strong);padding:.55rem 1rem;border-radius:99px;transition:.3s}
+.to-top:hover{background:var(--color-royal-blue)}
+@media(max-width:1023px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer-top{grid-template-columns:1fr}.footer-bottom{justify-content:center;text-align:center}}
+
+/* Giant drifting word */
+.footer { overflow: hidden; }
+.footer-giant {
+  display: block; margin-top: 3rem;
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: clamp(3.4rem, 11vw, 10rem); line-height: 1;
+  white-space: nowrap; pointer-events: none; user-select: none;
+  color: transparent; -webkit-text-stroke: 1px rgba(201, 208, 216, 0.22);
+}
+.footer-bottom { margin-top: 1.8rem; }
+.footer-micro{margin-top:2.4rem;text-align:center;color:var(--color-text-dim);font-size:.82rem;letter-spacing:.04em}

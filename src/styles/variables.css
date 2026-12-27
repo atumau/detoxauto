@@ -1,0 +1,102 @@
+/* ============================================================
+   DETOX AUTO — Design Tokens
+   Centralised brand colour system & reusable variables
+   ============================================================ */
+
+:root {
+  /* ---- Brand Colour Palette (exact) ---- */
+  --color-royal-blue: #0878c9;      /* Primary brand colour */
+  --color-deep-navy: #0b1f33;       /* Dark backgrounds */
+  --color-electric-blue: #168fe5;   /* Buttons & highlights */
+  --color-metallic-silver: #c9d0d8; /* Borders & accents */
+  --color-white: #ffffff;           /* Typography & light backgrounds */
+  --color-charcoal: #292d33;        /* Secondary backgrounds */
+
+  /* ---- Derived / Functional Tokens ---- */
+  --color-bg: var(--color-deep-navy);
+  --color-bg-alt: #0a1a2b;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(201, 208, 216, 0.16);
+  --color-border-strong: rgba(201, 208, 216, 0.32);
+  --color-text: var(--color-white);
+  --color-text-muted: #9aa6b2;
+  --color-text-dim: #6b7682;
+
+  /* ---- Gradients ---- */
+  --gradient-brand: linear-gradient(135deg, var(--color-royal-blue) 0%, var(--color-electric-blue) 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(8, 120, 201, 0.18) 0%, rgba(22, 143, 229, 0.08) 100%);
+  --gradient-navy: linear-gradient(180deg, #0b1f33 0%, #081523 100%);
+  --gradient-overlay: linear-gradient(180deg, rgba(11, 31, 51, 0.2) 0%, rgba(11, 31, 51, 0.92) 100%);
+  --gradient-radial-glow: radial-gradient(circle at 50% 0%, rgba(22, 143, 229, 0.22) 0%, transparent 60%);
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 40px rgba(22, 143, 229, 0.35);
+  --shadow-glow-sm: 0 0 20px rgba(22, 143, 229, 0.25);
+
+  /* ---- Glass ---- */
+  --glass-bg: rgba(11, 31, 51, 0.55);
+  --glass-bg-strong: rgba(11, 31, 51, 0.82);
+  --glass-border: rgba(201, 208, 216, 0.14);
+  --glass-blur: blur(18px);
+
+  /* ---- Typography ---- */
+  --font-heading: "Space Grotesk", "Sora", system-ui, sans-serif;
+  --font-body: "Inter", "Manrope", system-ui, sans-serif;
+
+  --fs-mega: clamp(3.2rem, 9vw, 9rem);
+  --fs-h1: clamp(2.6rem, 6vw, 5.5rem);
+  --fs-h2: clamp(2rem, 4.5vw, 4rem);
+  --fs-h3: clamp(1.5rem, 3vw, 2.5rem);
+  --fs-h4: clamp(1.2rem, 2vw, 1.6rem);
+  --fs-lead: clamp(1.05rem, 1.6vw, 1.35rem);
+  --fs-body: clamp(0.95rem, 1.1vw, 1.05rem);
+  --fs-small: 0.85rem;
+  --fs-eyebrow: 0.78rem;
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.15;
+  --lh-normal: 1.6;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.01em;
+  --tracking-wide: 0.18em;
+  --tracking-wider: 0.28em;
+
+  /* ---- Spacing ---- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 7rem;
+  --space-2xl: 10rem;
+
+  /* ---- Layout ---- */
+  --container-max: 1440px;
+  --container-wide: 1680px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.25s;
+  --dur-med: 0.55s;
+  --dur-slow: 0.9s;
+
+  /* ---- Z-index scale ---- */
+  --z-base: 1;
+  --z-above: 10;
+  --z-header: 100;
+  --z-nav: 200;
+  --z-overlay: 300;
+  --z-preloader: 9999;
+}

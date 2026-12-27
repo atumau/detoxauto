@@ -1,0 +1,19 @@
+.route-curtain {
+  position: fixed; inset: 0; z-index: 4000;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(8, 120, 201, 0.22), transparent 60%),
+    var(--color-deep-navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem;
+  pointer-events: none; will-change: transform;
+}
+.route-curtain-ghost {
+  position: absolute; left: 50%; top: 12%; transform: translateX(-50%);
+  font-family: var(--font-heading); font-weight: 700; white-space: nowrap;
+  font-size: clamp(3rem, 10vw, 8rem); line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(201, 208, 216, 0.16);
+  pointer-events: none; user-select: none;
+}
+.route-curtain-line {
+  width: min(280px, 60vw); height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-electric-blue), transparent);
+}

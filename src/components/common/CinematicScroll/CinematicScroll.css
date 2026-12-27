@@ -1,0 +1,32 @@
+/* Word-mask spans created at runtime by CinematicScroll */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split-inner { display: inline-block; will-change: transform; }
+.scrub-word { will-change: opacity; }
+
+/* Parallax images need headroom so edges never show */
+[data-parallax] { will-change: transform; }
+
+/* Magnetic elements: GSAP owns transform, CSS keeps the rest */
+[data-magnetic] {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+  will-change: transform;
+}
+.split-accent {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.split-accent {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic; font-weight: 400;
+  font-size: 1.1em; letter-spacing: 0.005em; line-height: 1.02;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}

@@ -1,0 +1,16 @@
+.enquiry-form{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:clamp(1.4rem,3vw,2.4rem);backdrop-filter:var(--glass-blur)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.45rem}
+.field-full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-metallic-silver)}
+.field input,.field select,.field textarea{background:rgba(255,255,255,.05);border:1px solid var(--color-border);border-radius:10px;padding:.85rem 1rem;color:#fff;font:inherit;transition:border-color .25s;width:100%}
+.field select option{background:var(--color-deep-navy)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--color-electric-blue);box-shadow:var(--shadow-glow-sm)}
+.field-error{color:#ff8f8f;font-size:.82rem}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-msg{display:flex;gap:.55rem;align-items:center;border-radius:10px;padding:.9rem 1.1rem;margin-top:1.1rem;font-size:.92rem}
+.form-msg--success{background:rgba(22,143,229,.16);border:1px solid rgba(22,143,229,.5)}
+.form-msg--error{background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5)}
+.form-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.4rem}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.lead-sent-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem}

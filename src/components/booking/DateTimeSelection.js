@@ -17,7 +17,7 @@ export default function DateTimeSelection({ register, errors, watch }) {
   return (
     <div>
       <h2 className="bk-step-title">Date &amp; Time</h2>
-      <p className="bk-step-desc">We receive appointments Monday–Saturday. Sundays are reserved for studio deep-detailing.</p>
+      <p className="bk-step-desc">We receive appointments Monday–Saturday, 10:00–19:00. Closed on Sundays.</p>
       <div className="field"><label>Select Date *</label>
         <div className="bk-days">
           {days.map((d) => {

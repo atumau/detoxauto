@@ -59,7 +59,7 @@ export const portfolio = [
     vehicle: "Mercedes-Benz S-Class",
     category: "interior",
     service: "Interior Detailing",
-    image: "/images/portfolio/p5.jpg",
+    image: "/images/about/team.jpg",
     description:
       "Steam extraction and leather conditioning returned the S-Class cabin to showroom calm.",
   },
@@ -69,7 +69,7 @@ export const portfolio = [
     vehicle: "Range Rover Velar",
     category: "wash",
     service: "Premium Wash & Seal",
-    image: "/images/portfolio/p6.jpg",
+    image: "/images/services/wash.jpg",
     description:
       "A safe two-bucket wash and sealant prep after a long coastal road trip.",
   },
@@ -79,7 +79,7 @@ export const portfolio = [
     vehicle: "Paint Protection Film",
     category: "ppf",
     service: "Precision Installation",
-    image: "/images/portfolio/p7.jpg",
+    image: "/images/before-after/ba1.jpg",
     description:
       "Squeegee work in our film bay — patterns plotted, edges wrapped, film cured to an invisible finish.",
   },
@@ -89,7 +89,7 @@ export const portfolio = [
     vehicle: "Ceramic Coating",
     category: "ceramic",
     service: "Hydrophobic Finish",
-    image: "/images/portfolio/p8.jpg",
+    image: "/images/before-after/ba2.jpg",
     description:
       "Water sheets off a freshly coated panel — the signature of a properly cured ceramic layer.",
   },

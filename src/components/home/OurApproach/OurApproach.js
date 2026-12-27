@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -13,7 +13,7 @@ const stages = [
     title: "INSPECT",
     img: "/images/services/service.jpg",
     alt: "Technician inspecting vehicle paintwork under studio lights",
-    desc: "Every job starts under inspection lights. Paint depth is measured and every swirl, scratch and water spot is mapped before any product touches the car.",
+    desc: "We begin with a thorough diagnostic walkaround under calibrated studio lamps, measuring clearcoat thickness and charting swirls, hazing and bonded contaminants before choosing a pad or compound.",
     points: ["Vehicle inspection", "Paint condition assessment", "Surface contamination checks", "Defect identification"],
     tags: ["Paint depth gauge", "Swirl lights", "Written report"],
   },
@@ -22,7 +22,7 @@ const stages = [
     title: "CORRECT",
     img: "/images/services/ceramic.jpg",
     alt: "Machine polishing paintwork to a mirror finish",
-    desc: "Multi-step machine polishing removes defects layer by layer — taking off only what the paint can safely spare. Real gloss comes from a flat, clean surface.",
+    desc: "Controlled machine polishing levels out micro-marring and oxidation stage by stage, preserving clearcoat health while restoring crisp reflection and true colour depth.",
     points: ["Machine polishing", "Paint correction", "Swirl & scratch treatment", "Surface preparation"],
     tags: ["1–3 step polish", "Measured removal"],
   },
@@ -31,7 +31,7 @@ const stages = [
     title: "PROTECT",
     img: "/images/services/ppf.jpg",
     alt: "Installing paint protection film on a luxury car fender",
-    desc: "Ceramic coating or paint protection film locks the finish in, so it keeps beading water and resisting dust, sun and stone chips long after you drive out.",
+    desc: "Once the paint is optically clean, we seal it with self-healing paint protection film or ceramic and graphene coatings to guard against road grit, harsh sun and daily wash wear.",
     points: ["Ceramic coating", "Graphene coating", "Paint protection film", "Long-lasting finish protection"],
     tags: ["Ceramic", "Graphene", "PPF", "Aftercare"],
   },
@@ -44,7 +44,7 @@ export default function OurApproach() {
   const countRef = useRef(null);
   const reduced = useReducedMotion();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     registerGsap();
     if (reduced || !sectionRef.current || !trackRef.current) return undefined;
     const mm = gsap.matchMedia();

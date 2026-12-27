@@ -20,8 +20,8 @@
   --color-border: rgba(201, 208, 216, 0.16);
   --color-border-strong: rgba(201, 208, 216, 0.32);
   --color-text: var(--color-white);
-  --color-text-muted: #9aa6b2;
-  --color-text-dim: #6b7682;
+  --color-text-muted: #b2beca;
+  --color-text-dim: #94a3b8;
 
   /* ---- Gradients ---- */
   --gradient-brand: linear-gradient(135deg, var(--color-royal-blue) 0%, var(--color-electric-blue) 100%);
@@ -53,9 +53,9 @@
   --fs-h3: clamp(1.5rem, 3vw, 2.5rem);
   --fs-h4: clamp(1.2rem, 2vw, 1.6rem);
   --fs-lead: clamp(1.05rem, 1.6vw, 1.35rem);
-  --fs-body: clamp(0.95rem, 1.1vw, 1.05rem);
-  --fs-small: 0.85rem;
-  --fs-eyebrow: 0.78rem;
+  --fs-body: clamp(1rem, 1.1vw, 1.05rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
 
   --lh-tight: 1.02;
   --lh-snug: 1.15;

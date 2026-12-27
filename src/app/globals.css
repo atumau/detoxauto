@@ -66,6 +66,20 @@ html.lenis body {
   min-height: 100vh;
 }
 
+button,
+.btn,
+input,
+textarea,
+select {
+  scroll-margin-bottom: 120px;
+}
+
+@media (max-width: 1023px) {
+  .footer {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* ---- Skip link ---- */
 .skip-link {
   position: absolute;

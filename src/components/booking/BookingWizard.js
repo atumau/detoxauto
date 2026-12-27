@@ -18,12 +18,12 @@ import "./BookingWizard.css";
 
 const stepSchemas = [step1Schema, step2Schema, step3Schema, step4Schema, step5Schema];
 
-export default function BookingWizard({ preselect = "" }) {
+export default function BookingWizard({ preselect = "", preselectVehicleType = "", preselectTier = "" }) {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
   const [result, setResult] = useState(null);
-  const form = useForm({ mode: "onSubmit", defaultValues: { services: preselect ? [preselect] : [], vehicleType: "", brand: "", model: "", year: "", fuel: "", registration: "", packageId: "", date: "", time: "", fullName: "", mobile: "", email: "", city: "", additional: "", contactMethod: "whatsapp", consent: false } });
+  const form = useForm({ mode: "onSubmit", defaultValues: { services: preselect ? [preselect] : [], vehicleType: preselectVehicleType, brand: "", model: "", year: "", fuel: "", registration: "", packageId: "", date: "", time: "", fullName: "", mobile: "", email: "", city: "", additional: preselectTier ? `Interested in ${preselectTier} tier` : "", contactMethod: "whatsapp", consent: false } });
   const { register, watch, setValue, getValues, setError, clearErrors, formState: { errors } } = form;
   const selectedServices = watch("services") || [];
 

@@ -69,7 +69,7 @@ export default function ServicesShowcase({ hideHeading = false }) {
           <SectionHeading
             eyebrow="Services"
             title={<>PRECISION CARE FOR <span className="t-accent">EVERY DETAIL.</span></>}
-            desc="Ten specialist services, one studio, zero shortcuts. Hover to preview, select to explore coverage, process and booking."
+            desc="Ten specialist services, one studio, zero shortcuts. Select any service to preview and explore coverage, process and booking."
           />
         )}
 
@@ -95,7 +95,6 @@ export default function ServicesShowcase({ hideHeading = false }) {
                   href={`/services/${s.slug}`}
                   className="svc-row-title"
                   onFocus={() => setActive(i)}
-                  aria-label={`View ${s.title}`}
                 >
                   {s.title}
                 </Link>

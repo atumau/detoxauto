@@ -7,14 +7,14 @@ import ImageLightbox from "@/components/common/ImageLightbox/ImageLightbox";
 import "./Gallery.css";
 
 const shots = [
-  { image: "/images/gallery/g1.jpg", caption: "Ceramic coating — water behaviour" },
-  { image: "/images/gallery/g2.jpg", caption: "PPF installation in progress" },
-  { image: "/images/gallery/g3.jpg", caption: "Snow-foam premium wash" },
-  { image: "/images/gallery/g4.jpg", caption: "Interior detailing, cabin reset" },
-  { image: "/images/gallery/g5.jpg", caption: "Studio delivery finish" },
-  { image: "/images/gallery/g6.jpg", caption: "Workshop preparation bay" },
-  { image: "/images/gallery/g7.jpg", caption: "Body shop colour matching" },
-  { image: "/images/gallery/g8.jpg", caption: "Upgrades & accessories fitment" },
+  { image: "/images/before-after/ba2.jpg", caption: "Ceramic coating — water behaviour" },
+  { image: "/images/before-after/ba1.jpg", caption: "PPF installation in progress" },
+  { image: "/images/services/wash.jpg", caption: "Snow-foam premium wash" },
+  { image: "/images/about/team.jpg", caption: "Interior detailing, cabin reset" },
+  { image: "/images/hero/hero.jpg", caption: "Studio delivery finish" },
+  { image: "/images/services/service.jpg", caption: "Workshop preparation bay" },
+  { image: "/images/services/body.jpg", caption: "Body shop colour matching" },
+  { image: "/images/services/upgrade.jpg", caption: "Upgrades & accessories fitment" },
 ];
 export default function Gallery() {
   const [index, setIndex] = useState(null);

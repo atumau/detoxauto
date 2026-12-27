@@ -8,8 +8,8 @@ import "./BeforeAfter.css";
 const examples = [
   { id: "correction", label: "Paint Correction", title: "Swirls erased. Depth restored.", image: "/images/before-after/pair-after.jpg", note: "Multi-stage machine polishing" },
   { id: "ceramic", label: "Ceramic Coating", title: "Gloss that behaves like glass.", image: "/images/before-after/ba2.jpg", note: "Signature ceramic after correction" },
-  { id: "interior", label: "Interior Detailing", title: "A cabin that feels new again.", image: "/images/before-after/ba3.jpg", note: "Steam extraction & leather care" },
-  { id: "exterior", label: "Exterior Detailing", title: "From tired to timed-for-delivery.", image: "/images/before-after/ba4.jpg", note: "Full exterior refresh & seal" },
+  { id: "interior", label: "Interior Detailing", title: "A cabin that feels new again.", image: "/images/about/team.jpg", note: "Steam extraction & leather care" },
+  { id: "exterior", label: "Exterior Detailing", title: "From tired to timed-for-delivery.", image: "/images/hero/hero.jpg", note: "Full exterior refresh & seal" },
 ];
 export default function BeforeAfter() {
   const [index, setIndex] = useState(0);

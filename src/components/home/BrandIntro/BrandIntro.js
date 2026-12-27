@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import BrandMarquee from "@/components/home/BrandMarquee/BrandMarquee";
 import "./BrandIntro.css";
 
 export default function BrandIntro() {
@@ -9,7 +10,7 @@ export default function BrandIntro() {
       <span className="brand-ghost" aria-hidden="true">01</span>
       <div className="container brand-grid">
         <div className="brand-media reveal reveal-left">
-          <Image src="/images/services/detailing.jpg" alt="Detailer refining a luxury car interior at DETOX AUTO" width={900} height={1100} className="brand-img" data-clip />
+          <Image src="/images/about/team.jpg" alt="Detailer refining a luxury car interior at DETOX AUTO" width={900} height={1100} className="brand-img" data-clip />
           <div className="brand-badge glass"><strong>Since day one</strong><span>Obsessive. Methodical. Hand-finished.</span></div>
         </div>
         <div className="reveal reveal-right">
@@ -22,9 +23,10 @@ export default function BrandIntro() {
             <li>Studio-controlled lighting for true defect detection</li>
             <li>Premium-grade films, coatings and correction compounds</li>
           </ul>
-          <Link href="/about" className="btn btn-ghost">Learn More <ArrowRight size={16} /></Link>
+          <Link href="/about" className="btn btn-ghost">Explore Our Studio <ArrowRight size={16} /></Link>
         </div>
       </div>
+      <BrandMarquee />
     </section>
   );
 }

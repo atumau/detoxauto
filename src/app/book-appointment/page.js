@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ShieldCheck, Clock3, MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/SocialIcons";
 import BookingWizard from "@/components/booking/BookingWizard";
 import { siteConfig } from "@/data/siteConfig";
 import "./booking.css";
@@ -10,6 +11,9 @@ export const metadata = { title: "Book an Appointment", description: "Book DETOX
 export default async function BookAppointmentPage({ searchParams }) {
   const params = await searchParams;
   const preselect = params?.service || "";
+  const rawType = params?.vehicleType || "";
+  const preselectVehicleType = rawType === "Luxury" ? "Luxury Car" : rawType;
+  const preselectTier = params?.tier || "";
   return (
     <>
       <section className="page-hero grain bk-hero">
@@ -22,14 +26,14 @@ export default async function BookAppointmentPage({ searchParams }) {
           <div className="bk-hero-points">
             <span><ShieldCheck size={16} /> No advance payment</span>
             <span><Clock3 size={16} /> Under 2 minutes</span>
-            <span><MessageCircle size={16} /> Confirmed on WhatsApp</span>
+            <span><WhatsAppIcon size={16} /> Confirmed on WhatsApp</span>
           </div>
           <p className="bk-hero-phone">Prefer to book by phone? <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}>{siteConfig.contact.phoneDisplay}</a></p>
         </div>
       </section>
       <section className="section bk-section">
         <div className="container">
-          <BookingWizard preselect={preselect} />
+          <BookingWizard preselect={preselect} preselectVehicleType={preselectVehicleType} preselectTier={preselectTier} />
           <div className="bk-assurances reveal">
             <span><ShieldCheck size={16} /> No advance payment</span>
             <span><Clock3 size={16} /> Confirmed personally before your visit</span>

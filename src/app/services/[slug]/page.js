@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarCheck } from "lucide-react";
 import ServiceHero from "@/components/services/ServiceHero/ServiceHero";
 import ServiceOverview from "@/components/services/ServiceOverview/ServiceOverview";
+import ServiceConfigurator from "@/components/services/ServiceConfigurator/ServiceConfigurator";
 import ServiceBenefits from "@/components/services/ServiceBenefits/ServiceBenefits";
 import ServiceProcess from "@/components/services/ServiceProcess/ServiceProcess";
 import ServiceGallery from "@/components/services/ServiceGallery/ServiceGallery";
@@ -21,11 +22,19 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = getServiceBySlug(slug);
   if (!s) return {};
+  const city = siteConfig.contact.address.city;
+  const title = `${s.title} in ${city}`;
+  const description = `${s.short} Studio-grade ${s.title.toLowerCase()} at ${siteConfig.name}, ${siteConfig.contact.address.line2}, ${city}.`;
   return {
-    title: `${s.title} — DETOX AUTO`,
-    description: s.short,
+    title,
+    description,
     alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { title: `${s.title} | DETOX AUTO`, description: s.short, url: `${siteConfig.url}/services/${s.slug}`, images: [{ url: s.image, alt: s.title }] },
+    openGraph: {
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      url: `${siteConfig.url}/services/${s.slug}`,
+      images: [{ url: s.image, alt: s.title }],
+    },
   };
 }
 
@@ -33,17 +42,61 @@ export default async function ServiceDetailPage({ params }) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) notFound();
-  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-    { "@type": "ListItem", position: 2, name: "Services", item: `${siteConfig.url}/services` },
-    { "@type": "ListItem", position: 3, name: service.title, item: `${siteConfig.url}/services/${service.slug}` },
-  ]};
-  const svcSchema = { "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.short, provider: { "@type": "AutoRepair", name: siteConfig.legalName }, areaServed: siteConfig.contact.address.city, url: `${siteConfig.url}/services/${service.slug}` };
+
+  const city = siteConfig.contact.address.city;
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${siteConfig.url}/services` },
+      { "@type": "ListItem", position: 3, name: service.title, item: `${siteConfig.url}/services/${service.slug}` },
+    ],
+  };
+
+  const svcSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    serviceType: service.category,
+    description: service.overview,
+    provider: {
+      "@type": "AutoRepair",
+      name: siteConfig.legalName,
+      telephone: siteConfig.contact.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${siteConfig.contact.address.line1}, ${siteConfig.contact.address.line2}`,
+        addressLocality: city,
+        addressRegion: siteConfig.contact.address.state,
+        postalCode: siteConfig.contact.address.pincode,
+        addressCountry: siteConfig.contact.address.country,
+      },
+    },
+    areaServed: city,
+    url: `${siteConfig.url}/services/${service.slug}`,
+  };
+
+  const faqSchema = service.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: service.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
+  const schemas = [crumbs, svcSchema, ...(faqSchema ? [faqSchema] : [])];
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([crumbs, svcSchema]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
       <ServiceHero service={service} />
       <ServiceOverview service={service} />
+      <ServiceConfigurator service={service} />
       <ServiceBenefits service={service} />
       <ServiceProcess service={service} />
       <ServiceGallery service={service} />

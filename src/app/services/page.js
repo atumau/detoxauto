@@ -18,7 +18,7 @@ export default function ServicesPage() {
         <div className="container page-hero-inner">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={13} /><span aria-current="page">Services</span></nav>
           <h1 data-split>PRECISION CARE FOR <span className="t-accent">EVERY DETAIL.</span></h1>
-          <p>Ten specialist services under one roof — protection, correction, detailing, repair and upgrades, finished to studio standard. Hover a row to preview it; select any service to explore.</p>
+          <p>Ten specialist services under one roof — protection, correction, detailing, repair and upgrades, finished to studio standard. Select any service below to explore coverage, process and booking.</p>
         </div>
       </section>
       <ServicesShowcase hideHeading />

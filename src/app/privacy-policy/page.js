@@ -25,9 +25,11 @@ export default function PrivacyPage() {
           <p>Your data is shared only with service providers strictly necessary to operate bookings and communications (for example email or messaging providers), and where required by law.</p>
           <h2>4. Data retention &amp; security</h2>
           <p>We retain booking and enquiry records only as long as needed for service delivery and legitimate business records, and apply reasonable technical safeguards. Secrets and credentials are never stored in client-side code or configuration files shared publicly.</p>
-          <h2>5. Your rights</h2>
+          <h2>5. Cookies &amp; Consent-Gated Analytics</h2>
+          <p>We ask for your consent before loading optional analytics. Only if you accept cookies do we track aggregated interaction events (such as phone call clicks, WhatsApp clicks, booking submissions, and enquiry submissions) to understand which services visitors find helpful. If you decline, no analytics scripts are loaded and no tracking events are recorded. You can clear your browser&apos;s site storage at any time to reset your preference.</p>
+          <h2>6. Your rights</h2>
           <p>You may request access to, correction of, or deletion of your personal data at any time by contacting us at <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.</p>
-          <h2>6. Contact</h2>
+          <h2>7. Contact</h2>
           <p>{siteConfig.legalName} · {siteConfig.contact.address.line1}, {siteConfig.contact.address.line2}, {siteConfig.contact.address.city}, {siteConfig.contact.address.state} {siteConfig.contact.address.pincode} · {siteConfig.contact.phoneDisplay}</p>
         </div>
       </section>

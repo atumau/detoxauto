@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 import { registerGsap, gsap, ScrollTrigger, splitIntoWords, splitPlainWords } from "@/lib/animations";
 import "./CinematicScroll.css";
@@ -22,9 +22,12 @@ import "./CinematicScroll.css";
 export default function CinematicScroll() {
   const pathname = usePathname();
 
-  useEffect(() => {
-    registerGsap();
+  useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    // On mobile / data-saver, rely on lightweight IntersectionObserver (.reveal) to keep TBT low
+    if (window.innerWidth < 768 || navigator.connection?.saveData) return undefined;
+
+    registerGsap();
 
     let skewTrigger = null;
     const cleanups = [];

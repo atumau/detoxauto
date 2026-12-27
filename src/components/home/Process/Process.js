@@ -21,7 +21,7 @@ export default function Process() {
             <span className="eyebrow">Our Process</span>
             <h2 className="process-title">EVERY DETAIL<br />HAS A <span className="t-accent">PURPOSE.</span></h2>
             <p className="t-muted process-copy">Seven deliberate stages stand between your arrival and your handover. No step is skipped, blended or rushed.</p>
-            <div className="process-media"><Image src="/images/workshop/main.jpg" alt="DETOX AUTO workshop bay with a vehicle under preparation" fill sizes="(max-width: 900px) 100vw, 40vw" /></div>
+            <div className="process-media"><Image src="/images/services/service.jpg" alt="DETOX AUTO workshop bay with a vehicle under preparation" fill sizes="(max-width: 900px) 100vw, 40vw" /></div>
           </div>
           <ol className="process-list">
             <span className="process-progress" aria-hidden="true"><span className="process-progress-fill" /></span>

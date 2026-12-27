@@ -1,5 +1,6 @@
 import emailjs from "@emailjs/browser";
 import { siteConfig } from "@/data/siteConfig";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Zero-backend lead delivery.
@@ -13,7 +14,7 @@ import { siteConfig } from "@/data/siteConfig";
  */
 
 const WA_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || siteConfig.social.whatsappDigits || "919876543210";
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || siteConfig.social.whatsappDigits || siteConfig.contact.whatsapp;
 const STUDIO_EMAIL = siteConfig.contact.email;
 
 function makeReference(prefix) {
@@ -62,6 +63,7 @@ export async function submitEnquiry(data) {
   ].filter(Boolean);
 
   const whatsappUrl = waLink(lines);
+  trackEvent("enquiry_submit", { service: data.serviceInterest || "general" });
   // Open WhatsApp synchronously inside the submit gesture (popup-safe).
   window.open(whatsappUrl, "_blank", "noopener");
 
@@ -91,6 +93,7 @@ export async function submitBooking(data, summaryLines) {
   ];
 
   const whatsappUrl = waLink(lines);
+  trackEvent("booking_submit", { vehicle_type: data.vehicleType || "" });
   window.open(whatsappUrl, "_blank", "noopener");
 
   const emailSent = await sendEmail({

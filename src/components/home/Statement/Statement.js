@@ -14,12 +14,12 @@ export default function Statement() {
       <div className="container statement-inner">
         <p className="eyebrow reveal">The Detox Standard</p>
         <h2 className="statement-text" data-scrub-words>
-          A car should turn heads before it even moves. Every panel, every edge, every reflection — considered.
+          True automotive care shows in the quiet details — clean edges, balanced gloss and protection built for Indian roads.
         </h2>
         <div className="statement-sub reveal">
           <p>
-            From paint correction and ceramic coating to PPF, interiors and bodywork, each service
-            sharpens your car&apos;s character — without changing what makes it yours.
+            Whether your car needs multi-stage paint correction, ceramic or graphene protection, PPF,
+            or cabin restoration, we focus on lasting finish quality over rushed turnarounds.
           </p>
           <Link href="/book-appointment" className="btn btn-primary" data-magnetic>
             Start Your Detail <ArrowRight size={16} />
@@ -28,14 +28,20 @@ export default function Statement() {
       </div>
       <div className="statement-media" data-clip data-parallax-wrap data-skew>
         <Image
-          src="/images/statement/paint.jpg"
-          alt="Mirror-finish black paint reflecting studio lights at DETOX AUTO"
+          src="/images/hero/lineup.jpg"
+          alt="Luxury vehicles lined up inside the DETOX AUTO studio"
           fill
           sizes="100vw"
           data-parallax="46"
           className="statement-img"
         />
-        <span className="statement-media-tag glass"><strong>Finish</strong><span>Deep gloss</span></span>
+        <span className="statement-word" data-marquee-x aria-hidden="true">
+          BEYOND&nbsp;CLEAN&nbsp;—&nbsp;BEYOND&nbsp;ORDINARY&nbsp;—&nbsp;
+        </span>
+        <span className="statement-media-tag glass">
+          <strong>Inside the studio</strong>
+          <span>Supercars, SUVs &amp; daily drivers</span>
+        </span>
       </div>
     </section>
   );

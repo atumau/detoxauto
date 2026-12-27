@@ -10,6 +10,7 @@ import CursorGlow from "@/components/common/CursorGlow/CursorGlow";
 import BackToTop from "@/components/common/BackToTop/BackToTop";
 import RouteTransition from "@/components/common/RouteTransition/RouteTransition";
 import MobileDock from "@/components/common/MobileDock/MobileDock";
+import CookieConsent from "@/components/common/CookieConsent/CookieConsent";
 import { siteConfig } from "@/data/siteConfig";
 
 const headingFont = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-heading", display: "swap" });
@@ -20,11 +21,11 @@ export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: "DETOX AUTO — Premium Detailing, PPF & Ceramic Coating Studio", template: "%s | DETOX AUTO" },
   description: siteConfig.description,
-  keywords: ["DETOX AUTO", "car detailing", "paint protection film", "PPF", "ceramic coating", "graphene coating", "paint correction", "Lucknow"],
-  openGraph: { title: "DETOX AUTO — Beyond Clean. Beyond Ordinary.", description: siteConfig.description, url: siteConfig.url, siteName: siteConfig.name, locale: siteConfig.locale, type: "website", images: [{ url: "/images/hero/main.jpg", width: 1200, height: 630, alt: "Luxury car in DETOX AUTO studio" }] },
-  twitter: { card: "summary_large_image", title: "DETOX AUTO — Premium Detailing Studio", description: siteConfig.description, images: ["/images/hero/main.jpg"] },
+  keywords: ["DETOX AUTO", "car detailing", "paint protection film", "PPF", "ceramic coating", "graphene coating", "paint correction", "Prayagraj"],
+  openGraph: { title: "DETOX AUTO — Beyond Clean. Beyond Ordinary.", description: siteConfig.description, url: siteConfig.url, siteName: siteConfig.name, locale: siteConfig.locale, type: "website", images: [{ url: "/images/hero/hero.jpg", width: 1200, height: 630, alt: "Luxury car in DETOX AUTO studio" }] },
+  twitter: { card: "summary_large_image", title: "DETOX AUTO — Premium Detailing Studio", description: siteConfig.description, images: ["/images/hero/hero.jpg"] },
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  robots: siteConfig.isDemo ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 const jsonLd = {
@@ -36,12 +37,12 @@ const jsonLd = {
   telephone: siteConfig.contact.phone,
   email: siteConfig.contact.email,
   address: { "@type": "PostalAddress", streetAddress: `${siteConfig.contact.address.line1}, ${siteConfig.contact.address.line2}`, addressLocality: siteConfig.contact.address.city, addressRegion: siteConfig.contact.address.state, postalCode: siteConfig.contact.address.pincode, addressCountry: siteConfig.contact.address.country },
-  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "19:00" }],
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" }],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={`${headingFont.variable} ${bodyFont.variable} ${serifFont.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${headingFont.variable} ${bodyFont.variable} ${serifFont.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main" className="skip-link">Skip to content</a>
@@ -57,6 +58,7 @@ export default function RootLayout({ children }) {
         <CursorGlow />
         <BackToTop />
         <RouteTransition />
+        <CookieConsent />
       </body>
     </html>
   );

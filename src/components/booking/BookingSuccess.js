@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MessageCircle, Home, Mail, ShieldCheck } from "lucide-react";
+import { Home, Mail, ShieldCheck } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/SocialIcons";
 import { siteConfig } from "@/data/siteConfig";
 
 export default function BookingSuccess({ reference, summary, whatsappUrl, mailtoUrl, emailSent }) {
@@ -13,17 +14,21 @@ export default function BookingSuccess({ reference, summary, whatsappUrl, mailto
           <path className="bk-draw-check" d="M22 37.5 32 47 51 26" />
         </svg>
       </span>
-      <h2 className="bk-step-title">Booking Received</h2>
+      <h2 className="bk-step-title">{emailSent ? "Booking Request Sent" : "One Step Left — Press Send in WhatsApp"}</h2>
       <p className="bk-ref">Reference: <strong>{reference}</strong></p>
-      {emailSent && <p className="bk-email-note"><ShieldCheck size={15} /> A copy has also been emailed to the studio.</p>}
-      <p className="bk-step-desc">Thank you, {summary?.fullName?.split(" ")[0]}. Your appointment for {summary?.date} at {summary?.time} has been recorded. We will confirm shortly via {summary?.contactMethod === "email" ? "email" : summary?.contactMethod === "call" ? "phone" : "WhatsApp"}.</p>
+      {emailSent && <p className="bk-email-note"><ShieldCheck size={15} /> A copy has been emailed to the studio.</p>}
+      <p className="bk-step-desc">
+        {emailSent
+          ? `Thank you, ${summary?.fullName?.split(" ")[0]}. Your request for ${summary?.date} at ${summary?.time} has been emailed to the studio. Please also press Send in WhatsApp if you opened it (and attach 2–3 car photos if helpful), and we will confirm via ${summary?.contactMethod === "email" ? "email" : summary?.contactMethod === "call" ? "phone" : "WhatsApp"}.`
+          : `Hi ${summary?.fullName?.split(" ")[0]}, your request is not delivered yet — please press Send in the WhatsApp chat that opened (or tap Send Booking on WhatsApp / Send via Email App below) and attach 2–3 car photos if helpful so we can confirm your ${summary?.date} at ${summary?.time} request.`}
+      </p>
       <div className="bk-success-summary">
         <p><span>Vehicle</span>{summary?.year} {summary?.brand} {summary?.model}</p>
         <p><span>Package</span>{summary?.packageLabel}</p>
         <p><span>When</span>{summary?.date} · {summary?.time}</p>
       </div>
       <div className="form-actions">
-        <a className="btn btn-primary" href={wa} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Send Booking on WhatsApp</a>
+        <a className="btn btn-primary" href={wa} target="_blank" rel="noreferrer"><WhatsAppIcon size={16} /> Send Booking on WhatsApp</a>
         {!emailSent && mailtoUrl && <a className="btn btn-ghost" href={mailtoUrl}><Mail size={16} /> Send via Email App</a>}
         <Link className="btn btn-ghost" href="/"><Home size={16} /> Return to Homepage</Link>
       </div>

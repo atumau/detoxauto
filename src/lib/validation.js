@@ -87,7 +87,7 @@ export const bookingPackages = {
       includes: ["Self-healing film", "Edge-wrapped", "5-yr care guide"] },
     { id: "ppf-full", name: "Full-Body Armour", duration: "3–5 Days", price: null,
       desc: "Complete vehicle coverage for ultimate protection.",
-      includes: ["Full coverage", "Satin or gloss", "Warranty option"] },
+      includes: ["Full coverage", "Satin or gloss", "Aftercare guidance"] },
   ],
   "ceramic-coating": [
     { id: "ceramic-1", name: "Gloss Seal", duration: "1 Day", price: null,

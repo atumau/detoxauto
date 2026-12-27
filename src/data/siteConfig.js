@@ -5,55 +5,55 @@
 // ============================================================
 
 export const siteConfig = {
+  isDemo: true, // DUMMY - set to false before launch to allow search indexing
   name: "DETOX AUTO",
   legalName: "Detox Auto Detailing Studio",
   tagline: "Beyond Clean. Beyond Ordinary.",
   description:
-    "DETOX AUTO is a premium automotive detailing studio specialising in paint protection film, ceramic and graphene coatings, paint correction and luxury vehicle care.",
-  url: "https://detoxauto.example.com", // replace with production domain
+    "DETOX AUTO is a premium automotive detailing studio in Prayagraj specialising in paint protection film, ceramic and graphene coatings, paint correction and luxury vehicle care.",
+  url: "https://detoxauto.in",
   locale: "en_IN",
 
-  // ---- Contact (edit freely) ----
+  // ---- Contact (DUMMY - replace before launch) ----
   contact: {
-    phone: "+91 98765 43210",
-    phoneDisplay: "+91 98765 43210",
-    whatsapp: "919876543210", // digits only, country code first
-    email: "hello@detoxauto.example.com",
+    phone: "+91 90000 00000", // DUMMY - replace before launch
+    phoneDisplay: "+91 90000 00000", // DUMMY - replace before launch
+    whatsapp: "919000000000", // DUMMY - replace before launch (digits only, country code first)
+    email: "hello@detoxauto.example.com", // DUMMY - replace before launch
     address: {
-      line1: "Plot 24, Sector 12, Industrial Area",
-      line2: "Gomti Nagar Extension",
-      city: "Lucknow",
+      line1: "Shop 12, Demo Complex", // DUMMY - replace before launch
+      line2: "Civil Lines", // DUMMY - replace before launch
+      city: "Prayagraj",
       state: "Uttar Pradesh",
-      pincode: "226010",
+      pincode: "211001", // DUMMY - replace before launch
       country: "India",
     },
-    // Google Maps link (replace with your real embed/share URL)
-    mapsUrl: "https://maps.google.com/?q=DETOX+AUTO+Lucknow",
-    mapsEmbed: "", // optional iframe src for contact page
+    // Google Maps link & embed (DUMMY - replace before launch)
+    mapsUrl: "https://maps.google.com/?q=Civil+Lines+Prayagraj", // DUMMY - replace before launch
+    mapsEmbed: "https://www.google.com/maps?q=Civil+Lines+Prayagraj&output=embed", // DUMMY - replace before launch
+    googleReviewsUrl: "", // DUMMY - replace before launch when real Google reviews link is ready
   },
 
-  // ---- Business hours (edit freely) ----
+  // ---- Business hours ----
   hours: [
-    { day: "Monday – Saturday", time: "09:00 – 19:00" },
-    { day: "Sunday", time: "10:00 – 16:00" },
+    { day: "Monday – Saturday", time: "10:00 – 19:00" },
+    { day: "Sunday", time: "Closed" },
   ],
 
-  // ---- Social (edit freely) ----
+  // ---- Social (DUMMY - replace before launch; leave empty to hide icons) ----
   social: {
-    instagram: "https://instagram.com/",
-    facebook: "https://facebook.com/",
-    youtube: "https://youtube.com/",
-    whatsapp: "https://wa.me/919876543210",
-    whatsappDigits: "919876543210",
+    instagram: "", // DUMMY - replace before launch
+    facebook: "", // DUMMY - replace before launch
+    youtube: "", // DUMMY - replace before launch
+    whatsapp: "https://wa.me/919000000000", // DUMMY - replace before launch
+    whatsappDigits: "919000000000", // DUMMY - replace before launch
     linkedin: "",
   },
 
-  // ---- Brand statistics (edit freely, do not inflate) ----
+  // ---- Brand statistics (DUMMY sample only - replace before launch) ----
   stats: [
-    { value: 12, suffix: "+", label: "Years of detailing craft" },
-    { value: 3500, suffix: "+", label: "Vehicles perfected" },
-    { value: 9, suffix: "", label: "Premium brand specialists" },
-    { value: 100, suffix: "%", label: "Hand-finished obsession" },
+    { value: 5, suffix: "+", label: "Years of detailing craft" },
+    { value: 500, suffix: "+", label: "Vehicles detailed" },
   ],
 
   // ---- Pricing configuration ----
@@ -67,9 +67,9 @@ export const siteConfig = {
     minLeadDays: 1, // earliest bookable day from today
     maxLeadDays: 60, // latest bookable day
     slotDurationMins: 60,
-    // Default weekly availability (0 = Sunday ... 6 = Saturday)
+    // Default weekly availability (0 = Sunday ... 6 = Saturday; Sunday closed)
     workingDays: [1, 2, 3, 4, 5, 6],
-    slots: ["09:00", "11:00", "13:00", "15:00", "17:00"],
+    slots: ["10:00", "12:00", "14:00", "16:00", "18:00"],
   },
 
   // ---- Brand colour swatches (mirrors CSS tokens for JS use) ----

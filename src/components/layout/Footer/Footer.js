@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { MessageCircle, Phone, Mail, MapPin, Clock, ArrowUp, ChevronRight } from "lucide-react";
-import { InstagramIcon, FacebookIcon, YoutubeIcon } from "@/components/common/SocialIcons";
+import { Phone, Mail, MapPin, Clock, ArrowUp, ChevronRight } from "lucide-react";
+import { InstagramIcon, FacebookIcon, YoutubeIcon, WhatsAppIcon } from "@/components/common/SocialIcons";
 import Logo from "@/components/common/Logo/Logo";
 import { siteConfig } from "@/data/siteConfig";
 import { footerServices, footerNav } from "@/data/navigation";
@@ -17,10 +17,10 @@ export default function Footer() {
             <Logo />
             <p>{siteConfig.description}</p>
             <div className="footer-social">
-              <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon size={18} /></a>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookIcon size={18} /></a>
-              <a href={siteConfig.social.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><YoutubeIcon size={18} /></a>
-              <a href={siteConfig.social.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={18} /></a>
+              {siteConfig.social.instagram && <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon size={18} /></a>}
+              {siteConfig.social.facebook && <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookIcon size={18} /></a>}
+              {siteConfig.social.youtube && <a href={siteConfig.social.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><YoutubeIcon size={18} /></a>}
+              {siteConfig.social.whatsapp && <a href={siteConfig.social.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WhatsAppIcon size={18} /></a>}
             </div>
           </div>
           <nav className="footer-col" aria-label="Explore">
@@ -45,7 +45,7 @@ export default function Footer() {
         <p className="footer-micro">Bookings confirmed personally · Pricing agreed on quotation · No advance payment online</p>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.</p>
-          <p className="footer-legal"><Link href="/privacy-policy">Privacy Policy</Link><span aria-hidden="true">·</span><Link href="/terms">Terms &amp; Conditions</Link></p>
+          <p className="footer-legal"><Link href="/privacy-policy">Privacy Policy</Link><span aria-hidden="true">·</span><Link href="/terms">Terms &amp; Conditions</Link><span aria-hidden="true">·</span><Link href="/refund-policy">Refund Policy</Link></p>
           <a href="#top" className="to-top" aria-label="Back to top"><ArrowUp size={16} /> Top</a>
         </div>
       </div>

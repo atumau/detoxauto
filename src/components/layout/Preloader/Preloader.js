@@ -3,9 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import "./Preloader.css";
 
 /**
- * Native-app style splash: brand letters rise, a hairline progress bar
- * fills with a giant outlined counter, then the curtain lifts and the
- * hero intro is triggered via the "detox-entered" event.
+ * Native-app style splash: short on first visit (~650ms) and skipped
+ * completely on repeat visits in the same session.
  */
 export default function Preloader() {
   const [phase, setPhase] = useState("run"); // run | exit | gone
@@ -13,10 +12,17 @@ export default function Preloader() {
   const barRef = useRef(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let seen = false;
     try { seen = sessionStorage.getItem("detox-entered") === "1"; } catch { /* private mode */ }
-    const duration = reduced ? 60 : seen ? 420 : 1500;
+    if (seen) {
+      setPhase("gone");
+      document.body.style.overflow = "";
+      window.dispatchEvent(new CustomEvent("detox-entered"));
+      return undefined;
+    }
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduced ? 60 : 650;
     document.body.style.overflow = "hidden";
 
     let raf = 0;
@@ -34,11 +40,11 @@ export default function Preloader() {
       } else {
         setPhase("exit");
         try { sessionStorage.setItem("detox-entered", "1"); } catch { /* ignore */ }
-        enterTimer = window.setTimeout(() => window.dispatchEvent(new CustomEvent("detox-entered")), reduced ? 30 : 260);
+        enterTimer = window.setTimeout(() => window.dispatchEvent(new CustomEvent("detox-entered")), reduced ? 20 : 140);
         exitTimer = window.setTimeout(() => {
           setPhase("gone");
           document.body.style.overflow = "";
-        }, reduced ? 60 : 760);
+        }, reduced ? 40 : 420);
       }
     };
     raf = requestAnimationFrame(tick);
@@ -59,14 +65,14 @@ export default function Preloader() {
         <span className="pre-chip">Premium Detailing Studio</span>
         <h1 className="pre-word" aria-hidden="true">
           {word.map((ch, i) => (
-            <span key={i} className={`pre-letter ${i > 5 ? "pre-letter--accent" : ""}`} style={{ animationDelay: `${i * 55}ms` }}>
+            <span key={i} className={`pre-letter ${i > 5 ? "pre-letter--accent" : ""}`} style={{ animationDelay: `${i * 35}ms` }}>
               {ch === " " ? "\u00A0" : ch}
             </span>
           ))}
         </h1>
         <div className="pre-bar" aria-hidden="true"><span ref={barRef} className="pre-bar-fill" /></div>
       </div>
-      <span className="pre-place" aria-hidden="true">Lucknow — India</span>
+      <span className="pre-place" aria-hidden="true">Prayagraj — India</span>
       <span className="pre-count" aria-hidden="true"><span ref={numRef}>0</span><span className="pre-count-pct">%</span></span>
     </div>
   );

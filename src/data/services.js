@@ -91,7 +91,7 @@ export const services = [
       "Graphene-infused ceramic base layer",
       "Anti-static, slick top coat",
       "Reduced heat retention on dark panels",
-      "Extended durability warranty option",
+      "Aftercare and maintenance guidance",
     ],
     benefits: [
       { title: "Less water spotting", desc: "Superior heat dispersion reduces etched water marks." },
@@ -223,7 +223,7 @@ export const services = [
     featured: false,
     category: "Detailing",
     icon: "Sparkle",
-    image: "/images/services/detailing.jpg",
+    image: "/images/about/team.jpg",
     overview:
       "Our signature detailing package restores your vehicle to better-than-new. From steam-cleaned upholstery to machine-polished paint, every surface is treated with craft and care.",
     includes: [

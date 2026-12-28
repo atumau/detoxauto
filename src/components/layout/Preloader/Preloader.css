@@ -27,15 +27,16 @@
   padding: 0.45rem 1rem; margin-bottom: 1.6rem;
   animation: pre-rise 0.7s var(--ease-out) both;
 }
-.pre-word {
-  font-family: var(--font-heading); font-weight: 700;
-  font-size: clamp(2.6rem, 9vw, 6rem); line-height: 1; letter-spacing: 0.01em;
-  color: #fff; display: flex; justify-content: center;
+.pre-logo-wrap {
+  display: flex;
+  justify-content: center;
+  animation: pre-rise 0.7s var(--ease-out) both;
 }
-.pre-letter { display: inline-block; animation: pre-rise 0.75s var(--ease-out) both; }
-.pre-letter--accent {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+.pre-logo {
+  width: min(520px, 82vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 28px rgba(8, 120, 201, 0.35));
 }
 @keyframes pre-rise {
   from { opacity: 0; transform: translateY(34px); filter: blur(6px); }
@@ -64,5 +65,5 @@
 .pre-count-pct { font-size: 0.45em; -webkit-text-stroke-width: 1px; }
 @media (max-width: 640px) { .pre-place { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .preloader, .pre-letter, .pre-chip, .pre-glow { animation: none; transition: none; }
+  .preloader, .pre-logo-wrap, .pre-chip, .pre-glow { animation: none; transition: none; }
 }

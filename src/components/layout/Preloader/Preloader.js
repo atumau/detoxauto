@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import "./Preloader.css";
 
 /**
@@ -57,19 +58,21 @@ export default function Preloader() {
   }, []);
 
   if (phase === "gone") return null;
-  const word = "DETOX AUTO".split("");
   return (
     <div className={`preloader ${phase === "exit" ? "is-exit" : ""}`} role="status" aria-label="DETOX AUTO premium detailing studio, loading">
       <span className="pre-glow" aria-hidden="true" />
       <div className="pre-center">
         <span className="pre-chip">Premium Detailing Studio</span>
-        <h1 className="pre-word" aria-hidden="true">
-          {word.map((ch, i) => (
-            <span key={i} className={`pre-letter ${i > 5 ? "pre-letter--accent" : ""}`} style={{ animationDelay: `${i * 35}ms` }}>
-              {ch === " " ? "\u00A0" : ch}
-            </span>
-          ))}
-        </h1>
+        <div className="pre-logo-wrap">
+          <Image
+            src="/images/logo.webp"
+            alt="DETOX AUTO — Detailing Studio & Service Center"
+            width={1022}
+            height={134}
+            priority
+            className="pre-logo"
+          />
+        </div>
         <div className="pre-bar" aria-hidden="true"><span ref={barRef} className="pre-bar-fill" /></div>
       </div>
       <span className="pre-place" aria-hidden="true">Prayagraj — India</span>

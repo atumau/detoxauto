@@ -8,8 +8,8 @@ export default function Logo({ compact = false }) {
       <Image
         src="/images/logo.webp"
         alt="DETOX AUTO — Detailing Studio & Service Center"
-        width={1598}
-        height={238}
+        width={1022}
+        height={134}
         priority
         className="logo-img"
       />

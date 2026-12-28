@@ -1,21 +1,22 @@
 .cookie-banner {
   position: fixed;
-  left: 1rem;
+  left: 50%;
   bottom: 1rem;
+  transform: translateX(-50%);
   z-index: 130;
-  max-width: 440px;
-  padding: 1rem 1.15rem;
+  width: min(460px, calc(100vw - 2rem));
+  padding: 0.9rem 1.1rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-strong);
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .cookie-text {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   line-height: 1.45;
   color: var(--color-text-muted);
 }
@@ -34,9 +35,13 @@
 
 @media (max-width: 1023px) {
   .cookie-banner {
+    top: 72px;
+    bottom: auto;
     left: 0.75rem;
     right: 0.75rem;
-    max-width: none;
-    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    transform: none;
+    padding: 0.75rem 0.95rem;
+    gap: 0.55rem;
   }
 }

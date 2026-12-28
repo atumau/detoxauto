@@ -48,11 +48,17 @@ export default function Hero() {
   const renderedFrameRef = useRef(0);
   const lastDrawnRef = useRef({ frame: -1, w: 0, h: 0 });
 
-  // Respect prefers-reduced-motion and Save-Data while running on both desktop & mobile
+  // Skip 120-frame sequence only on prefers-reduced-motion or Save-Data
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = Boolean(navigator.connection?.saveData);
-    if (reduced || saveData) setSkipSequence(true);
+    const checkSkip = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      Boolean(navigator.connection?.saveData);
+
+    setSkipSequence(checkSkip());
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setSkipSequence(checkSkip());
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
   // Progressively preload all 120 frames (keyframes first, then smooth batched fill)
@@ -179,9 +185,22 @@ export default function Hero() {
       return null;
     };
 
-    const drawFrame = (ctx, img, w, h, alpha, zoom = 1) => {
+    const drawFrame = (ctx, img, w, h, alpha, zoom = 1, isPortrait = false) => {
       if (!img || !img.naturalWidth) return;
-      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+      if (isPortrait && alpha === 1) {
+        const bgScale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * 1.08;
+        const bw = img.naturalWidth * bgScale;
+        const bh = img.naturalHeight * bgScale;
+        ctx.save();
+        ctx.globalAlpha = 0.55;
+        ctx.filter = "blur(18px) brightness(0.65)";
+        ctx.drawImage(img, (w - bw) * 0.5, (h - bh) * 0.5, bw, bh);
+        ctx.restore();
+      }
+      const baseScale = isPortrait
+        ? Math.min(w / img.naturalWidth, h / img.naturalHeight)
+        : Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const scale = baseScale * zoom;
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
       const dx = (w - dw) * 0.5;
@@ -318,9 +337,9 @@ export default function Hero() {
           c2d.fillStyle = "#060f19";
           c2d.fillRect(0, 0, w, h);
 
-          drawFrame(c2d, img0, w, h, 1, mobileZoom);
+          drawFrame(c2d, img0, w, h, 1, mobileZoom, isPortraitViewport);
           if (img1 && img1 !== img0 && frac > 0.025 && frac < 0.975) {
-            drawFrame(c2d, img1, w, h, frac, mobileZoom);
+            drawFrame(c2d, img1, w, h, frac, mobileZoom, isPortraitViewport);
           }
 
           last.frame = f;
@@ -365,8 +384,19 @@ export default function Hero() {
         <div className="hero-media" ref={mediaRef}>
           <Image
             src="/images/hero/frames/frame-001.webp"
+            alt=""
+            width={1280}
+            height={720}
+            priority
+            sizes="100vw"
+            aria-hidden="true"
+            className="hero-poster-bg"
+          />
+          <Image
+            src="/images/hero/frames/frame-001.webp"
             alt="Luxury supercar flanked by Range Rovers inside the DETOX AUTO studio"
-            fill
+            width={1280}
+            height={720}
             priority
             sizes="100vw"
             className="hero-poster"

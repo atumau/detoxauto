@@ -14,19 +14,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 0;
+  border-radius: var(--radius-none);
   padding: 0.55rem 0.65rem 0.55rem 1.15rem;
-  background: rgba(8, 22, 38, 0.56);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid rgba(201, 208, 216, 0.16);
-  box-shadow: 0 10px 40px rgba(2, 8, 16, 0.4);
-  transition: background 0.35s ease, box-shadow 0.35s ease;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background var(--dur-fast) ease, box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
 .header-scrolled .header-inner {
-  background: rgba(8, 22, 38, 0.88);
-  box-shadow: 0 14px 44px rgba(2, 8, 16, 0.6);
+  background: var(--glass-bg-strong);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .header-actions {

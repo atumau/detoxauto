@@ -13,7 +13,7 @@ import "./Navigation.css";
 export default function Navigation({ open, onClose }) {
   const pathname = usePathname();
   const [hovered, setHovered] = useState(null);
-  const preview = hovered === "/services" ? services[0].image : hovered === "/#before-after" ? services[1].image : hovered === "/our-work" ? "/images/portfolio/p2.jpg" : "/images/hero/hero.jpg";
+  const preview = hovered === "/services" ? services[0].image : hovered === "/#before-after" ? services[1].image : hovered === "/our-work" ? "/images/portfolio/p2.webp" : "/images/hero/hero.webp";
   return (
     <AnimatePresence>
       {open && (

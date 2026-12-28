@@ -12,11 +12,12 @@ import "./RouteTransition.css";
  */
 export default function RouteTransition() {
   const pathname = usePathname();
-  const firstRef = useRef(true);
+  const prevPathRef = useRef(pathname);
   const [phase, setPhase] = useState("idle"); // idle | cover | reveal
 
   useEffect(() => {
-    if (firstRef.current) { firstRef.current = false; return undefined; }
+    if (prevPathRef.current === pathname) return undefined;
+    prevPathRef.current = pathname;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     setPhase("cover");
     const t1 = setTimeout(() => setPhase("reveal"), 430);

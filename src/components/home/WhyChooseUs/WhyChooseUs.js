@@ -42,7 +42,7 @@ export default function WhyChooseUs() {
       <div className="container">
         <div className="why-top">
           <SectionHeading eyebrow="Why Detox Auto" title={<>BUILT ON CRAFT.<br /><span className="t-accent">PROVEN BY FINISH.</span></>} />
-          <div className="why-media reveal" data-clip data-parallax-wrap><Image src="/images/hero/hero.jpg" alt="Finished luxury vehicle gleaming under studio lights" fill data-parallax="30" sizes="(max-width: 900px) 100vw, 44vw" /></div>
+          <div className="why-media reveal" data-clip data-parallax-wrap><Image src="/images/hero/hero.webp" alt="Finished luxury vehicle gleaming under studio lights" fill data-parallax="30" sizes="(max-width: 900px) 100vw, 44vw" /></div>
         </div>
         <div className="why-grid">
           {reasons.map((r, i) => (

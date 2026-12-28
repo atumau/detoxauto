@@ -18,8 +18,8 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(8, 120, 201, 0.28), transparent 60%),
-    linear-gradient(180deg, rgba(11, 31, 51, 0.9), rgba(11, 31, 51, 0.72));
+    radial-gradient(ellipse at 50% 45%, rgba(22, 143, 229, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(6, 15, 25, 0.92), rgba(11, 31, 51, 0.76));
 }
 
 .cta-giant {

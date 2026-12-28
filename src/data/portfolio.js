@@ -19,7 +19,7 @@ export const portfolio = [
     vehicle: "Land Rover Defender",
     category: "ppf",
     service: "Full-body PPF",
-    image: "/images/portfolio/p1.jpg",
+    image: "/images/portfolio/p1.webp",
     description:
       "A complete satin PPF wrap protecting every panel of this Defender against trail and town alike.",
   },
@@ -29,7 +29,7 @@ export const portfolio = [
     vehicle: "Porsche 911",
     category: "ceramic",
     service: "9H Ceramic Coating",
-    image: "/images/portfolio/p2.jpg",
+    image: "/images/portfolio/p2.webp",
     description:
       "A five-year ceramic coating brought out a mirror depth in this 911's silver paint.",
   },
@@ -39,7 +39,7 @@ export const portfolio = [
     vehicle: "BMW M4",
     category: "graphene",
     service: "Graphene Coating",
-    image: "/images/portfolio/p3.jpg",
+    image: "/images/portfolio/p3.webp",
     description:
       "Graphene coating tamed heat spots on this black M4 and left a slick, cool finish.",
   },
@@ -49,7 +49,7 @@ export const portfolio = [
     vehicle: "Audi RS6",
     category: "correction",
     service: "Multi-stage Paint Correction",
-    image: "/images/portfolio/p4.jpg",
+    image: "/images/portfolio/p4.webp",
     description:
       "Three-stage correction removed years of swirls, restoring the RS6's deep red glow.",
   },
@@ -59,7 +59,7 @@ export const portfolio = [
     vehicle: "Mercedes-Benz S-Class",
     category: "interior",
     service: "Interior Detailing",
-    image: "/images/about/team.jpg",
+    image: "/images/about/team.webp",
     description:
       "Steam extraction and leather conditioning returned the S-Class cabin to showroom calm.",
   },
@@ -69,7 +69,7 @@ export const portfolio = [
     vehicle: "Range Rover Velar",
     category: "wash",
     service: "Premium Wash & Seal",
-    image: "/images/services/wash.jpg",
+    image: "/images/services/wash.webp",
     description:
       "A safe two-bucket wash and sealant prep after a long coastal road trip.",
   },
@@ -79,7 +79,7 @@ export const portfolio = [
     vehicle: "Paint Protection Film",
     category: "ppf",
     service: "Precision Installation",
-    image: "/images/before-after/ba1.jpg",
+    image: "/images/before-after/ba1.webp",
     description:
       "Squeegee work in our film bay — patterns plotted, edges wrapped, film cured to an invisible finish.",
   },
@@ -89,7 +89,7 @@ export const portfolio = [
     vehicle: "Ceramic Coating",
     category: "ceramic",
     service: "Hydrophobic Finish",
-    image: "/images/before-after/ba2.jpg",
+    image: "/images/before-after/ba2.webp",
     description:
       "Water sheets off a freshly coated panel — the signature of a properly cured ceramic layer.",
   },
@@ -99,7 +99,7 @@ export const portfolio = [
     vehicle: "Rolls-Royce Cullinan",
     category: "graphene",
     service: "Graphene Coating",
-    image: "/images/portfolio/p9.jpg",
+    image: "/images/portfolio/p9.webp",
     description:
       "A discreet graphene layer keeps this Cullinan effortlessly clean between visits.",
   },
@@ -109,7 +109,7 @@ export const portfolio = [
     vehicle: "Ferrari Roma",
     category: "correction",
     service: "Paint Correction + Coating",
-    image: "/images/portfolio/p10.jpg",
+    image: "/images/portfolio/p10.webp",
     description:
       "Show-prep correction and coating for a concours appearance.",
   },
@@ -119,7 +119,7 @@ export const portfolio = [
     vehicle: "Volvo XC90",
     category: "interior",
     service: "Interior Detailing",
-    image: "/images/portfolio/p11.jpg",
+    image: "/images/portfolio/p11.webp",
     description:
       "Child-safe steam cleaning and fabric protection for a busy family SUV.",
   },
@@ -129,7 +129,7 @@ export const portfolio = [
     vehicle: "McLaren 720S",
     category: "wash",
     service: "Premium Wash",
-    image: "/images/portfolio/p12.jpg",
+    image: "/images/portfolio/p12.webp",
     description:
       "A meticulous maintenance wash keeping the 720S photo-ready.",
   },

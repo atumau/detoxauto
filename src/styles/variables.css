@@ -7,20 +7,25 @@
   /* ---- Brand Colour Palette (exact) ---- */
   --color-royal-blue: #0878c9;      /* Primary brand colour */
   --color-deep-navy: #0b1f33;       /* Dark backgrounds */
+  --color-abyss-navy: #060f19;      /* Deepest hero / shadow canvas */
   --color-electric-blue: #168fe5;   /* Buttons & highlights */
+  --color-sky-highlight: #78cbff;   /* Subtle specular accent */
   --color-metallic-silver: #c9d0d8; /* Borders & accents */
   --color-white: #ffffff;           /* Typography & light backgrounds */
   --color-charcoal: #292d33;        /* Secondary backgrounds */
 
   /* ---- Derived / Functional Tokens ---- */
   --color-bg: var(--color-deep-navy);
-  --color-bg-alt: #0a1a2b;
+  --color-bg-alt: #081726;
+  --color-bg-elevated: #0f2740;
   --color-surface: rgba(255, 255, 255, 0.04);
-  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-surface-2: rgba(255, 255, 255, 0.07);
+  --color-surface-hover: rgba(22, 143, 229, 0.1);
   --color-border: rgba(201, 208, 216, 0.16);
-  --color-border-strong: rgba(201, 208, 216, 0.32);
-  --color-text: var(--color-white);
-  --color-text-muted: #b2beca;
+  --color-border-strong: rgba(201, 208, 216, 0.34);
+  --color-border-accent: rgba(22, 143, 229, 0.55);
+  --color-text: #f8fafc;
+  --color-text-muted: #b8c4d0;
   --color-text-dim: #94a3b8;
 
   /* ---- Gradients ---- */
@@ -31,31 +36,31 @@
   --gradient-radial-glow: radial-gradient(circle at 50% 0%, rgba(22, 143, 229, 0.22) 0%, transparent 60%);
 
   /* ---- Shadows ---- */
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 40px rgba(22, 143, 229, 0.35);
-  --shadow-glow-sm: 0 0 20px rgba(22, 143, 229, 0.25);
+  --shadow-sm: 0 4px 16px rgba(2, 8, 16, 0.28);
+  --shadow-md: 0 14px 40px rgba(2, 8, 16, 0.42);
+  --shadow-lg: 0 24px 72px rgba(2, 8, 16, 0.58);
+  --shadow-glow: 0 0 44px rgba(22, 143, 229, 0.38);
+  --shadow-glow-sm: 0 0 20px rgba(22, 143, 229, 0.28);
 
   /* ---- Glass ---- */
-  --glass-bg: rgba(11, 31, 51, 0.55);
-  --glass-bg-strong: rgba(11, 31, 51, 0.82);
-  --glass-border: rgba(201, 208, 216, 0.14);
-  --glass-blur: blur(18px);
+  --glass-bg: rgba(8, 22, 38, 0.62);
+  --glass-bg-strong: rgba(8, 22, 38, 0.86);
+  --glass-border: rgba(201, 208, 216, 0.16);
+  --glass-blur: blur(18px) saturate(1.35);
 
   /* ---- Typography ---- */
   --font-heading: "Space Grotesk", "Sora", system-ui, sans-serif;
   --font-body: "Inter", "Manrope", system-ui, sans-serif;
 
-  --fs-mega: clamp(3rem, 8vw, 7.5rem);
-  --fs-h1: clamp(2.3rem, 5.2vw, 4.8rem);
-  --fs-h2: clamp(1.75rem, 3.6vw, 3.1rem);
-  --fs-h3: clamp(1.3rem, 2.4vw, 2.1rem);
-  --fs-h4: clamp(1.1rem, 1.7vw, 1.4rem);
-  --fs-lead: clamp(0.98rem, 1.3vw, 1.16rem);
-  --fs-body: clamp(0.9rem, 1vw, 0.98rem);
-  --fs-small: 0.82rem;
-  --fs-eyebrow: 0.72rem;
+  --fs-mega: clamp(3rem, 8.5vw, 8.2rem);
+  --fs-h1: clamp(2.25rem, 5.5vw, 4.75rem);
+  --fs-h2: clamp(1.85rem, 4vw, 3.5rem);
+  --fs-h3: clamp(1.35rem, 2.6vw, 2.15rem);
+  --fs-h4: clamp(1.15rem, 1.8vw, 1.45rem);
+  --fs-lead: clamp(1.05rem, 1.4vw, 1.25rem);
+  --fs-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
 
   --lh-tight: 1.02;
   --lh-snug: 1.15;
@@ -71,17 +76,18 @@
   --space-sm: 1rem;
   --space-md: 2rem;
   --space-lg: 4rem;
-  --space-xl: 7rem;
-  --space-2xl: 10rem;
+  --space-xl: 6.5rem;
+  --space-2xl: 9rem;
 
   /* ---- Layout ---- */
   --container-max: 1440px;
   --container-wide: 1680px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
+  --radius-none: 0px;
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 32px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
   /* ---- Motion ---- */

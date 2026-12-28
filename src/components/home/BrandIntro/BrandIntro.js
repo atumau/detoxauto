@@ -9,7 +9,7 @@ export default function BrandIntro() {
       <span className="brand-ghost" aria-hidden="true">01</span>
       <div className="container brand-grid">
         <div className="brand-media reveal reveal-left">
-          <Image src="/images/services/detailing.jpg" alt="Detailer refining a luxury car interior at DETOX AUTO" width={900} height={1100} className="brand-img" data-clip />
+          <Image src="/images/about/team.webp" alt="Detailer refining a luxury car interior at DETOX AUTO" width={900} height={1100} className="brand-img" data-clip />
           <div className="brand-badge glass"><strong>Since day one</strong><span className="t-serif-sm">Obsessive. Methodical. Hand-finished.</span></div>
         </div>
         <div className="reveal reveal-right">

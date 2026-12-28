@@ -22,8 +22,8 @@ export const metadata = {
   title: { default: "DETOX AUTO — Premium Detailing, PPF & Ceramic Coating Studio", template: "%s | DETOX AUTO" },
   description: siteConfig.description,
   keywords: ["DETOX AUTO", "car detailing", "paint protection film", "PPF", "ceramic coating", "graphene coating", "paint correction", "Prayagraj"],
-  openGraph: { title: "DETOX AUTO — Beyond Clean. Beyond Ordinary.", description: siteConfig.description, url: siteConfig.url, siteName: siteConfig.name, locale: siteConfig.locale, type: "website", images: [{ url: "/images/hero/hero.jpg", width: 1200, height: 630, alt: "Luxury car in DETOX AUTO studio" }] },
-  twitter: { card: "summary_large_image", title: "DETOX AUTO — Premium Detailing Studio", description: siteConfig.description, images: ["/images/hero/hero.jpg"] },
+  openGraph: { title: "DETOX AUTO — Beyond Clean. Beyond Ordinary.", description: siteConfig.description, url: siteConfig.url, siteName: siteConfig.name, locale: siteConfig.locale, type: "website", images: [{ url: "/images/hero/hero.webp", width: 1200, height: 630, alt: "Luxury car in DETOX AUTO studio" }] },
+  twitter: { card: "summary_large_image", title: "DETOX AUTO — Premium Detailing Studio", description: siteConfig.description, images: ["/images/hero/hero.webp"] },
   alternates: { canonical: "/" },
   robots: siteConfig.isDemo ? { index: false, follow: false } : { index: true, follow: true },
 };

@@ -7,10 +7,10 @@ import BeforeAfterSlider from "@/components/common/BeforeAfterSlider/BeforeAfter
 import "./BeforeAfter.css";
 
 const examples = [
-  { id: "correction", label: "Paint Correction", title: "Swirls erased. Depth restored.", image: "/images/before-after/pair-after.jpg", note: "Multi-stage machine polishing under studio light" },
-  { id: "ceramic", label: "Ceramic Coating", title: "Gloss that behaves like glass.", image: "/images/before-after/ba2.jpg", note: "Signature 9H hydrophobic lock after correction" },
-  { id: "interior", label: "Interior Detailing", title: "A cabin that feels new again.", image: "/images/about/team.jpg", note: "Steam extraction, pore detox & leather care" },
-  { id: "exterior", label: "Exterior Detailing", title: "From tired to delivery-ready.", image: "/images/hero/hero.jpg", note: "Full exterior decontamination, gloss & seal" },
+  { id: "correction", label: "Paint Correction", title: "Swirls erased. Depth restored.", image: "/images/before-after/pair-after.webp", note: "Multi-stage machine polishing under studio light" },
+  { id: "ceramic", label: "Ceramic Coating", title: "Gloss that behaves like glass.", image: "/images/before-after/ba2.webp", note: "Signature 9H hydrophobic lock after correction" },
+  { id: "interior", label: "Interior Detailing", title: "A cabin that feels new again.", image: "/images/about/team.webp", note: "Steam extraction, pore detox & leather care" },
+  { id: "exterior", label: "Exterior Detailing", title: "From tired to delivery-ready.", image: "/images/hero/hero.webp", note: "Full exterior decontamination, gloss & seal" },
 ];
 
 export default function BeforeAfter() {

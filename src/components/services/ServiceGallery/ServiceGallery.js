@@ -8,10 +8,10 @@ import ImageLightbox from "@/components/common/ImageLightbox/ImageLightbox";
 import "./ServiceGallery.css";
 
 const galleryPool = [
-  { image: "/images/before-after/ba2.jpg", caption: "Studio finish close-up" },
-  { image: "/images/before-after/ba1.jpg", caption: "Craft in progress" },
-  { image: "/images/services/wash.jpg", caption: "Preparation & wash" },
-  { image: "/images/hero/hero.jpg", caption: "Delivery-ready result" },
+  { image: "/images/before-after/ba2.webp", caption: "Studio finish close-up" },
+  { image: "/images/before-after/ba1.webp", caption: "Craft in progress" },
+  { image: "/images/services/wash.webp", caption: "Preparation & wash" },
+  { image: "/images/hero/hero.webp", caption: "Delivery-ready result" },
 ];
 export default function ServiceGallery({ service }) {
   const [index, setIndex] = useState(null);

@@ -22,7 +22,7 @@ export default function AboutPage() {
   return (
     <>
       <section className="page-hero grain">
-        <Image src="/images/hero/hero.jpg" alt="" fill priority sizes="100vw" aria-hidden="true" data-parallax="42" />
+        <Image src="/images/hero/hero.webp" alt="" fill priority sizes="100vw" aria-hidden="true" data-parallax="42" />
         <div className="page-hero-shade" />
         <div className="container page-hero-inner">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={13} /><span aria-current="page">About Us</span></nav>
@@ -40,7 +40,7 @@ export default function AboutPage() {
             <p className="about-copy">Our technicians specialise in paint protection film, ceramic and graphene coatings, machine polishing and complete interior restoration. Whether it is a daily driver or a rare machine, the process is identical: inspect honestly, correct meticulously, protect intelligently.</p>
           </div>
           <div className="about-media reveal reveal-right">
-            <Image src="/images/about/team.jpg" alt="DETOX AUTO detailer refining a vehicle interior" width={900} height={1000} data-clip />
+            <Image src="/images/about/team.webp" alt="DETOX AUTO detailer refining a vehicle interior" width={900} height={1000} data-clip />
           </div>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <div className="about-workshop reveal reveal-right" data-parallax-wrap>
-            <Image src="/images/hero/lineup.jpg" alt="DETOX AUTO professional workshop environment" fill data-parallax="28" sizes="(max-width: 900px) 100vw, 45vw" />
+            <Image src="/images/hero/lineup.webp" alt="DETOX AUTO professional workshop environment" fill data-parallax="28" sizes="(max-width: 900px) 100vw, 45vw" />
             <p className="glass about-ws-cap"><strong>The workshop</strong><span>Dust-controlled bays, correction lighting and dedicated film &amp; coating zones.</span></p>
           </div>
         </div>

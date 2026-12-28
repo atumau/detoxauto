@@ -7,14 +7,14 @@ import ImageLightbox from "@/components/common/ImageLightbox/ImageLightbox";
 import "./Gallery.css";
 
 const shots = [
-  { image: "/images/before-after/ba2.jpg", caption: "Ceramic coating — water behaviour" },
-  { image: "/images/before-after/ba1.jpg", caption: "PPF installation in progress" },
-  { image: "/images/services/wash.jpg", caption: "Snow-foam premium wash" },
-  { image: "/images/about/team.jpg", caption: "Interior detailing, cabin reset" },
-  { image: "/images/hero/hero.jpg", caption: "Studio delivery finish" },
-  { image: "/images/services/service.jpg", caption: "Workshop preparation bay" },
-  { image: "/images/services/body.jpg", caption: "Body shop colour matching" },
-  { image: "/images/services/upgrade.jpg", caption: "Upgrades & accessories fitment" },
+  { image: "/images/before-after/ba2.webp", caption: "Ceramic coating — water behaviour" },
+  { image: "/images/before-after/ba1.webp", caption: "PPF installation in progress" },
+  { image: "/images/services/wash.webp", caption: "Snow-foam premium wash" },
+  { image: "/images/about/team.webp", caption: "Interior detailing, cabin reset" },
+  { image: "/images/hero/hero.webp", caption: "Studio delivery finish" },
+  { image: "/images/services/service.webp", caption: "Workshop preparation bay" },
+  { image: "/images/services/body.webp", caption: "Body shop colour matching" },
+  { image: "/images/services/upgrade.webp", caption: "Upgrades & accessories fitment" },
 ];
 export default function Gallery() {
   const [index, setIndex] = useState(null);

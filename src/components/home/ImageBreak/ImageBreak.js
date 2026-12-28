@@ -9,7 +9,7 @@ export default function ImageBreak() {
   return (
     <section className="image-break" aria-label="Inside the DETOX AUTO studio" data-parallax-wrap data-skew>
       <Image
-        src="/images/hero/lineup.jpg"
+        src="/images/hero/lineup.webp"
         alt="Luxury vehicles lined up inside the DETOX AUTO studio"
         fill
         sizes="100vw"

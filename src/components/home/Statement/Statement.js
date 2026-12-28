@@ -28,7 +28,7 @@ export default function Statement() {
       <div className="container">
         <div className="statement-media" data-clip data-parallax-wrap data-skew>
           <Image
-            src="/images/statement/paint.jpg"
+            src="/images/hero/lineup.webp"
             alt="Mirror-finish black paint reflecting studio lights at DETOX AUTO"
             fill
             sizes="100vw"

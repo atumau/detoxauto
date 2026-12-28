@@ -14,7 +14,7 @@ export default function FeaturedService() {
         </div>
         <div className="featured-grid">
           <article className="featured-panel reveal reveal-left">
-            <div className="featured-media" data-clip data-parallax-wrap><Image src="/images/services/ppf.jpg" alt="Paint protection film being applied to a luxury car fender" fill data-parallax="22" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+            <div className="featured-media" data-clip data-parallax-wrap><Image src="/images/services/ppf.webp" alt="Paint protection film being applied to a luxury car fender" fill data-parallax="22" sizes="(max-width: 900px) 100vw, 50vw" /></div>
             <div className="featured-body">
               <h3><Shield size={22} className="feat-ic" /> Paint Protection Film</h3>
               <p>Self-healing urethane film that absorbs stone chips and scratches before they reach your paint.</p>
@@ -23,7 +23,7 @@ export default function FeaturedService() {
             </div>
           </article>
           <article className="featured-panel reveal reveal-right">
-            <div className="featured-media" data-clip data-parallax-wrap><Image src="/images/services/ceramic.jpg" alt="Water beading on a ceramic-coated glossy panel" fill data-parallax="22" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+            <div className="featured-media" data-clip data-parallax-wrap><Image src="/images/services/ceramic.webp" alt="Water beading on a ceramic-coated glossy panel" fill data-parallax="22" sizes="(max-width: 900px) 100vw, 50vw" /></div>
             <div className="featured-body">
               <h3><Droplets size={22} className="feat-ic" /> Ceramic Coating</h3>
               <p>A liquid-glass layer that deepens gloss, repels water and makes every wash dramatically easier.</p>

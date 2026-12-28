@@ -13,7 +13,7 @@ export default function ServicesPage() {
   return (
     <>
       <section className="page-hero grain">
-        <Image src="/images/hero/lineup.jpg" alt="" fill priority sizes="100vw" aria-hidden="true" data-parallax="42" />
+        <Image src="/images/hero/lineup.webp" alt="" fill priority sizes="100vw" aria-hidden="true" data-parallax="42" />
         <div className="page-hero-shade" />
         <div className="container page-hero-inner">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={13} /><span aria-current="page">Services</span></nav>

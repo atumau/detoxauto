@@ -11,7 +11,7 @@ const stages = [
   {
     n: "01",
     title: "INSPECT",
-    img: "/images/services/service.jpg",
+    img: "/images/services/service.webp",
     alt: "Technician inspecting vehicle paintwork under studio lights",
     desc: "Every job starts under inspection lights. Paint depth is measured and every swirl, scratch and water spot is mapped before any product touches the car.",
     points: ["Vehicle inspection", "Paint condition assessment", "Surface contamination checks", "Defect identification"],
@@ -20,7 +20,7 @@ const stages = [
   {
     n: "02",
     title: "CORRECT",
-    img: "/images/services/ceramic.jpg",
+    img: "/images/services/ceramic.webp",
     alt: "Machine polishing paintwork to a mirror finish",
     desc: "Multi-step machine polishing removes defects layer by layer — taking off only what the paint can safely spare. Real gloss comes from a flat, clean surface.",
     points: ["Machine polishing", "Paint correction", "Swirl & scratch treatment", "Surface preparation"],
@@ -29,7 +29,7 @@ const stages = [
   {
     n: "03",
     title: "PROTECT",
-    img: "/images/services/ppf.jpg",
+    img: "/images/services/ppf.webp",
     alt: "Installing paint protection film on a luxury car fender",
     desc: "Ceramic coating or paint protection film locks the finish in, so it keeps beading water and resisting dust, sun and stone chips long after you drive out.",
     points: ["Ceramic coating", "Graphene coating", "Paint protection film", "Long-lasting finish protection"],

@@ -7,7 +7,7 @@ import "./FinalCTA.css";
 export default function FinalCTA() {
   return (
     <section className="final-cta grain" aria-label="Book your appointment">
-      <Image src="/images/hero/hero.jpg" alt="" fill sizes="100vw" className="cta-bg" aria-hidden="true" data-parallax="36" />
+      <Image src="/images/hero/hero.webp" alt="" fill sizes="100vw" className="cta-bg" aria-hidden="true" data-parallax="36" />
       <div className="cta-shade" />
       <span className="cta-giant" data-marquee-x aria-hidden="true">BEYOND ORDINARY&nbsp;&mdash;&nbsp;</span>
       <div className="container cta-inner reveal">

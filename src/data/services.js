@@ -11,7 +11,7 @@ export const services = [
     featured: true,
     category: "Protection",
     icon: "Shield",
-    image: "/images/services/ppf.jpg",
+    image: "/images/services/ppf.webp",
     overview:
       "Our paint protection film is a virtually invisible, self-healing urethane layer applied to your vehicle's most vulnerable panels. It absorbs the impact of stone chips, road debris and swirl marks so your factory finish stays flawless for years.",
     includes: [
@@ -47,7 +47,7 @@ export const services = [
     featured: true,
     category: "Coating",
     icon: "Droplets",
-    image: "/images/services/ceramic.jpg",
+    image: "/images/services/ceramic.webp",
     overview:
       "Ceramic coating bonds to your paint at a molecular level, forming a permanent hydrophobic shield. Water beads off instantly, contaminants struggle to stick, and your vehicle keeps a deep, showroom gloss between washes.",
     includes: [
@@ -83,7 +83,7 @@ export const services = [
     featured: false,
     category: "Coating",
     icon: "Sparkles",
-    image: "/images/services/graphene.jpg",
+    image: "/images/services/graphene.webp",
     overview:
       "Graphene coating takes surface protection further. Its carbon-matrix structure disperses heat, resists water-spotting and delivers an ultra-slick surface that stays cleaner for longer than traditional ceramics.",
     includes: [
@@ -118,7 +118,7 @@ export const services = [
     featured: false,
     category: "Comfort",
     icon: "Volume2",
-    image: "/images/services/sound.jpg",
+    image: "/images/services/sound.webp",
     overview:
       "Our sound damping treatment applies butyl-based mats and acoustic foam to doors, floors and panels, dramatically reducing road and wind noise and tightening audio performance for a more luxury-car feel.",
     includes: [
@@ -153,7 +153,7 @@ export const services = [
     featured: false,
     category: "Service",
     icon: "Wrench",
-    image: "/images/services/service.jpg",
+    image: "/images/services/service.webp",
     overview:
       "From scheduled maintenance to diagnostics, our technicians service all major brands using genuine-grade parts and transparent reporting — without the dealership price tag.",
     includes: [
@@ -188,7 +188,7 @@ export const services = [
     featured: false,
     category: "Maintenance",
     icon: "Droplet",
-    image: "/images/services/wash.jpg",
+    image: "/images/services/wash.webp",
     overview:
       "Our premium wash goes far beyond the drive-through. Using the two-bucket method, pH-balanced shampoos and soft microfibre, we lift dirt safely while protecting your coating or wax.",
     includes: [
@@ -223,7 +223,7 @@ export const services = [
     featured: false,
     category: "Detailing",
     icon: "Sparkle",
-    image: "/images/about/team.jpg",
+    image: "/images/about/team.webp",
     overview:
       "Our signature detailing package restores your vehicle to better-than-new. From steam-cleaned upholstery to machine-polished paint, every surface is treated with craft and care.",
     includes: [
@@ -258,7 +258,7 @@ export const services = [
     featured: false,
     category: "Repair",
     icon: "Hammer",
-    image: "/images/services/body.jpg",
+    image: "/images/services/body.webp",
     overview:
       "Dents, scratches and paint damage are handled in our fully equipped workshop. We blend factory-matched paint and finish every panel to a seamless, factory-grade standard.",
     includes: [
@@ -293,7 +293,7 @@ export const services = [
     featured: false,
     category: "Upgrade",
     icon: "Zap",
-    image: "/images/services/upgrade.jpg",
+    image: "/images/services/upgrade.webp",
     overview:
       "From lighting and infotainment to lighting and performance accessories, our upgrade kits are chosen and fitted by professionals so every addition feels factory-intended.",
     includes: [
@@ -328,7 +328,7 @@ export const services = [
     featured: false,
     category: "Accessories",
     icon: "Package",
-    image: "/images/services/accessories.jpg",
+    image: "/images/services/accessories.webp",
     overview:
       "We stock and fit a curated range of premium accessories — floor mats, seat covers, sun films, organizers and protection gear — selected for fit, durability and finish.",
     includes: [

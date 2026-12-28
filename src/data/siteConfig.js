@@ -16,9 +16,9 @@ export const siteConfig = {
 
   // ---- Contact (DUMMY - replace before launch) ----
   contact: {
-    phone: "+91 90000 00000", // DUMMY - replace before launch
-    phoneDisplay: "+91 90000 00000", // DUMMY - replace before launch
-    whatsapp: "919000000000", // DUMMY - replace before launch (digits only, country code first)
+    phone: "+91 70074 76918",
+    phoneDisplay: "+91 70074 76918",
+    whatsapp: "917007476918", // digits only, country code first
     email: "hello@detoxauto.example.com", // DUMMY - replace before launch
     address: {
       line1: "Shop 12, Demo Complex", // DUMMY - replace before launch
@@ -45,8 +45,8 @@ export const siteConfig = {
     instagram: "", // DUMMY - replace before launch
     facebook: "", // DUMMY - replace before launch
     youtube: "", // DUMMY - replace before launch
-    whatsapp: "https://wa.me/919000000000", // DUMMY - replace before launch
-    whatsappDigits: "919000000000", // DUMMY - replace before launch
+    whatsapp: "https://wa.me/917007476918",
+    whatsappDigits: "917007476918",
     linkedin: "",
   },
 

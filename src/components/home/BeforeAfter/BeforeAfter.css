@@ -15,12 +15,14 @@
 }
 
 .ba-panel {
-  border-radius: 22px;
+  border-radius: var(--radius-lg);
   padding: clamp(1.2rem, 2.4vw, 1.8rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.2rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .ba-thumbs {
@@ -62,10 +64,10 @@
 }
 
 .ba-caption-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #6bc0ff;
+  color: var(--color-sky-highlight);
   font-weight: 700;
 }
 

@@ -1,0 +1,304 @@
+.de-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.de-container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.8vw, 2.15rem);
+}
+
+/* 1. Section Header */
+.de-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  padding-bottom: clamp(0.85rem, 1.8vw, 1.15rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.de-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-electric-blue);
+}
+
+.de-label::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-sky-highlight), var(--color-royal-blue));
+}
+
+.de-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(0.84rem, 1.15vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-metallic-silver);
+  margin: 0;
+}
+
+/* 2 & 3. Bold Italic Heading + Description */
+.de-editorial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.8rem, 1.6vw, 1.15rem);
+  max-width: 1080px;
+}
+
+.de-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(2.05rem, 4.9vw, 4.45rem);
+  line-height: 0.99;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0;
+  padding-right: 0.14em;
+}
+
+.de-heading-white {
+  color: var(--color-white);
+}
+
+.de-heading-accent {
+  display: inline;
+  padding-right: 0.16em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--color-sky-highlight);
+  background: linear-gradient(
+    118deg,
+    var(--color-white) 0%,
+    var(--color-sky-highlight) 32%,
+    var(--color-electric-blue) 70%,
+    var(--color-royal-blue) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.de-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 66ch;
+  margin: 0;
+}
+
+/* 4. Main Automotive Visual */
+.de-visual-frame {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  background: #060f1a;
+  box-shadow: var(--shadow-lg), 0 0 64px rgba(22, 143, 229, 0.12);
+}
+
+.de-visual-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.de-visual-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 15, 26, 0.34) 0%, transparent 24%, transparent 72%, rgba(6, 15, 26, 0.72) 100%),
+    radial-gradient(circle at 50% 100%, rgba(22, 143, 229, 0.14), transparent 58%);
+  z-index: 1;
+}
+
+.de-visual-img {
+  object-fit: cover;
+  object-position: center 54%;
+  will-change: transform;
+}
+
+/* 5. Bottom Two-Column Promotional Cards */
+.de-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.45rem);
+}
+
+.de-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: linear-gradient(155deg, rgba(15, 39, 64, 0.5), rgba(7, 20, 34, 0.86));
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) ease;
+}
+
+.de-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(125deg, rgba(22, 143, 229, 0.14), transparent 58%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.de-card:hover {
+  border-color: var(--color-border-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.de-card:hover::before {
+  opacity: 1;
+}
+
+.de-card-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #060f1a;
+  z-index: 1;
+}
+
+.de-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 15, 26, 0.08) 0%, transparent 45%, rgba(7, 20, 34, 0.82) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.de-card-img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.de-card:hover .de-card-img {
+  transform: scale(1.045);
+}
+
+.de-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.1rem;
+  flex: 1;
+  padding: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+
+.de-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.de-card-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-white);
+  margin: 0;
+}
+
+.de-card-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.15vw, 0.98rem);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: 44ch;
+}
+
+.de-card-cta {
+  margin-top: auto;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .de-visual-frame {
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .de-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .de-heading {
+    font-size: clamp(1.8rem, 8.2vw, 2.55rem);
+    line-height: 1.03;
+  }
+
+  .de-visual-frame {
+    border-radius: 16px;
+  }
+
+  .de-visual-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .de-cards {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .de-card-body {
+    padding: 1rem 1.05rem 1.15rem;
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .de-card,
+  .de-card-img {
+    transition: none;
+  }
+
+  .de-card:hover {
+    transform: none;
+  }
+
+  .de-card:hover .de-card-img {
+    transform: none;
+  }
+}

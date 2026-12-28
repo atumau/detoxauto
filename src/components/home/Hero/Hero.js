@@ -185,21 +185,9 @@ export default function Hero() {
       return null;
     };
 
-    const drawFrame = (ctx, img, w, h, alpha, zoom = 1, isPortrait = false) => {
+    const drawFrame = (ctx, img, w, h, alpha, zoom = 1) => {
       if (!img || !img.naturalWidth) return;
-      if (isPortrait && alpha === 1) {
-        const bgScale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * 1.08;
-        const bw = img.naturalWidth * bgScale;
-        const bh = img.naturalHeight * bgScale;
-        ctx.save();
-        ctx.globalAlpha = 0.55;
-        ctx.filter = "blur(18px) brightness(0.65)";
-        ctx.drawImage(img, (w - bw) * 0.5, (h - bh) * 0.5, bw, bh);
-        ctx.restore();
-      }
-      const baseScale = isPortrait
-        ? Math.min(w / img.naturalWidth, h / img.naturalHeight)
-        : Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const baseScale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
       const scale = baseScale * zoom;
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
@@ -269,15 +257,15 @@ export default function Hero() {
         .set({}, {}, 1);
     };
 
-    // Portrait mobile/tablet: compact Hero pinned together with BrandIntro so zero bottom gap appears
-    mm.add("(max-width: 1023px) and (orientation: portrait)", () => {
+    // Mobile (< 768px): compact auto-height Hero pinned with BrandIntro so zero bottom gap appears
+    mm.add("(max-width: 767px)", () => {
       const band = stage.closest(".home-lead-band") || stage;
-      buildTimeline(band, 1.5, 42);
+      buildTimeline(band, 1.25, 28);
       requestAnimationFrame(resizeCanvas);
     });
 
-    // Desktop & landscape: full-bleed Hero pinned directly
-    mm.add("(min-width: 1024px), (orientation: landscape)", () => {
+    // Tablet & Desktop (>= 768px): full-bleed Hero pinned directly
+    mm.add("(min-width: 768px)", () => {
       buildTimeline(stage, 2.6, 84);
       requestAnimationFrame(resizeCanvas);
     });
@@ -327,19 +315,19 @@ export default function Hero() {
         const img1 = findNearestLoaded(i1);
 
         if (img0 && c2d) {
-          const isPortraitViewport = window.innerWidth < 1024 && window.innerHeight > window.innerWidth;
+          const isMobileViewport = window.innerWidth < 768;
           const frameRatio = f / (TOTAL_FRAMES - 1);
           const easedRatio = frameRatio * frameRatio * (3 - 2 * frameRatio);
-          // Mobile portrait zooms cleanly from 1.0x full-width up to 1.68x while scrolling
-          const mobileZoom = isPortraitViewport ? 1 + 0.68 * easedRatio : 1;
+          // Mobile zooms smoothly from 1.0x full-width up to 1.62x inside the compact 16:9 stage
+          const mobileZoom = isMobileViewport ? 1 + 0.62 * easedRatio : 1;
 
           c2d.globalAlpha = 1;
           c2d.fillStyle = "#060f19";
           c2d.fillRect(0, 0, w, h);
 
-          drawFrame(c2d, img0, w, h, 1, mobileZoom, isPortraitViewport);
+          drawFrame(c2d, img0, w, h, 1, mobileZoom);
           if (img1 && img1 !== img0 && frac > 0.025 && frac < 0.975) {
-            drawFrame(c2d, img1, w, h, frac, mobileZoom, isPortraitViewport);
+            drawFrame(c2d, img1, w, h, frac, mobileZoom);
           }
 
           last.frame = f;
@@ -362,9 +350,11 @@ export default function Hero() {
 
   const onScrollCueClick = (e) => {
     const st = stRef.current;
+    const stage = stageRef.current;
     if (st && typeof window !== "undefined") {
       e.preventDefault();
-      const targetY = st.end + 4;
+      const extraOffset = stage && st.trigger !== stage ? Math.max(0, stage.offsetHeight - 64) : 4;
+      const targetY = st.end + extraOffset;
       if (window.__detoxLenis) window.__detoxLenis.scrollTo(targetY, { duration: 1.4 });
       else window.scrollTo({ top: targetY, behavior: "smooth" });
     }

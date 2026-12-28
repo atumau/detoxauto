@@ -3,6 +3,7 @@ import BrandIntro from "@/components/home/BrandIntro/BrandIntro";
 import OurApproach from "@/components/home/OurApproach/OurApproach";
 import Statement from "@/components/home/Statement/Statement";
 import ServicesShowcase from "@/components/home/ServicesShowcase/ServicesShowcase";
+import DetailShowcase from "@/components/home/DetailShowcase/DetailShowcase";
 import BeforeAfter from "@/components/home/BeforeAfter/BeforeAfter";
 import Portfolio from "@/components/home/Portfolio/Portfolio";
 import WhyChooseUs from "@/components/home/WhyChooseUs/WhyChooseUs";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <OurApproach />
       <Statement />
       <ServicesShowcase />
+      <DetailShowcase />
       <BeforeAfter />
       <Portfolio limit={6} />
       <WhyChooseUs />

@@ -12,6 +12,7 @@ import StickyServiceBar from "@/components/services/StickyServiceBar/StickyServi
 import FAQAccordion from "@/components/common/FAQAccordion/FAQAccordion";
 import EnquiryForm from "@/components/common/EnquiryForm/EnquiryForm";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
 import { services, getServiceBySlug } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
 import "./service-detail.css";
@@ -112,6 +113,7 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </div>
       </section>
+      <PageInfo page="service" />
       <RelatedServices slugs={service.related} />
       <StickyServiceBar service={service} />
       <section className="svc-book-strip">

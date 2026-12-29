@@ -4,6 +4,7 @@ import { ChevronRight, Phone, Mail, MapPin, Clock, CalendarCheck } from "lucide-
 import EnquiryForm from "@/components/common/EnquiryForm/EnquiryForm";
 import FAQAccordion from "@/components/common/FAQAccordion/FAQAccordion";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
 import { faqs } from "@/data/faqs";
 import { InstagramIcon, FacebookIcon, YoutubeIcon, WhatsAppIcon } from "@/components/common/SocialIcons";
 import { siteConfig } from "@/data/siteConfig";
@@ -82,6 +83,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <PageInfo page="contact" />
 
       <section className="section section--tight">
         <div className="container contact-faq">

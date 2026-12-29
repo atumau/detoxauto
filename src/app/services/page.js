@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import ServicesShowcase from "@/components/home/ServicesShowcase/ServicesShowcase";
 import EnquiryForm from "@/components/common/EnquiryForm/EnquiryForm";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "./services.css";
 
@@ -30,6 +31,7 @@ export default function ServicesPage() {
           <div className="reveal reveal-right"><EnquiryForm /></div>
         </div>
       </section>
+      <PageInfo page="services" />
       <FinalCTA />
     </>
   );

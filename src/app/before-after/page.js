@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ChevronRight, ArrowRight, Sparkles, ShieldCheck, Layers, Droplets } from "lucide-react";
 import BeforeAfter from "@/components/home/BeforeAfter/BeforeAfter";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
+import FAQ from "@/components/home/FAQ/FAQ";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "./before-after.css";
 
@@ -96,6 +98,8 @@ export default function BeforeAfterPage() {
         </div>
       </section>
 
+      <PageInfo page="before-after" />
+      <FAQ />
       <FinalCTA />
     </>
   );

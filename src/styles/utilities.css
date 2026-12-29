@@ -131,14 +131,6 @@
 /* ---- V3 compact app-like system ---- */
 .section { padding-block: clamp(2.5rem, 4.8vw, 4.2rem); }
 .section--tight { padding-block: clamp(2rem, 3.8vw, 3.2rem); }
-.t-accent, .split-accent {
-  font-family: var(--font-serif), "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  font-style: italic; font-weight: 400;
-  font-size: 1.16em; letter-spacing: 0.012em; line-height: 1;
-  text-transform: lowercase;
-  background: linear-gradient(120deg, #8fd3ff 0%, #168fe5 54%, #0878c9 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
 .app-card {
   background: linear-gradient(155deg, rgba(16, 40, 66, 0.45), rgba(8, 22, 38, 0.72));
   border: 1px solid rgba(201, 208, 216, 0.14);
@@ -147,6 +139,51 @@
 }
 .app-card:active {
   transform: scale(0.988);
+}
+
+/* ---- PageInfo structured guide block (used across all sub-pages) ---- */
+.pinfo {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  border-top: 1px solid var(--color-border);
+  background: linear-gradient(180deg, rgba(8, 22, 38, 0.35), transparent);
+}
+.pinfo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.pinfo-item {
+  border-top: 2px solid var(--color-electric-blue);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--color-surface);
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+.pinfo-item h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+.pinfo-item ul {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+.pinfo-item li {
+  position: relative;
+  padding-left: 1.2rem;
+}
+.pinfo-item li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 8px rgba(22, 143, 229, 0.55);
 }
 @media (max-width: 767px) {
   .section { padding-block: 2.35rem; }

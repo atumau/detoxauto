@@ -47,13 +47,13 @@ export default function ServicesShowcase({ hideHeading = false }) {
         yPercent: -58,
         scale: 0.88,
         opacity: 0,
-        rotate: 0,
+        rotation: 0,
         transformPerspective: 900,
       });
 
       const xTo = gsap.quickTo(preview, "x", { duration: 0.55, ease: "power3" });
       const yTo = gsap.quickTo(preview, "y", { duration: 0.55, ease: "power3" });
-      const rTo = gsap.quickTo(preview, "rotate", { duration: 0.6, ease: "power3" });
+      const rTo = gsap.quickTo(preview, "rotation", { duration: 0.6, ease: "power3" });
       const rxTo = gsap.quickTo(preview, "rotationX", { duration: 0.6, ease: "power3" });
       const ryTo = gsap.quickTo(preview, "rotationY", { duration: 0.6, ease: "power3" });
       let lastX = null;
@@ -74,7 +74,7 @@ export default function ServicesShowcase({ hideHeading = false }) {
       const onEnter = () =>
         gsap.to(preview, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" });
       const onLeave = () =>
-        gsap.to(preview, { opacity: 0, scale: 0.88, rotate: 0, duration: 0.35, ease: "power2.in" });
+        gsap.to(preview, { opacity: 0, scale: 0.88, rotation: 0, duration: 0.35, ease: "power2.in" });
 
       section.addEventListener("mousemove", onMove);
       list.addEventListener("mouseenter", onEnter);

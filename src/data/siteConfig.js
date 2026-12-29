@@ -42,9 +42,9 @@ export const siteConfig = {
 
   // ---- Social (DUMMY - replace before launch; leave empty to hide icons) ----
   social: {
-    instagram: "", // DUMMY - replace before launch
-    facebook: "", // DUMMY - replace before launch
-    youtube: "", // DUMMY - replace before launch
+    instagram: "https://instagram.com/detoxauto.in", // DUMMY - replace before launch
+    facebook: "https://facebook.com/detoxauto.in", // DUMMY - replace before launch
+    youtube: "https://youtube.com/@detoxauto", // DUMMY - replace before launch
     whatsapp: "https://wa.me/917007476918",
     whatsappDigits: "917007476918",
     linkedin: "",

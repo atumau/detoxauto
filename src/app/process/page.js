@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import OurApproach from "@/components/home/OurApproach/OurApproach";
 import Process from "@/components/home/Process/Process";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
+import FAQ from "@/components/home/FAQ/FAQ";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "../services/services.css";
 
@@ -30,6 +32,8 @@ export default function ProcessPage() {
       </section>
       <OurApproach />
       <Process />
+      <PageInfo page="process" />
+      <FAQ />
       <FinalCTA />
     </>
   );

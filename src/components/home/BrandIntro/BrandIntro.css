@@ -19,7 +19,7 @@
   display: grid;
   grid-template-columns: 0.95fr 1.1fr;
   gap: clamp(1.8rem, 4vw, 4rem);
-  align-items: center;
+  align-items: stretch;
   position: relative;
 }
 
@@ -27,6 +27,8 @@
   position: relative;
   border-radius: var(--radius-xl);
   overflow: visible;
+  display: flex;
+  height: 100%;
 }
 
 .brand-media::before {
@@ -40,7 +42,8 @@
 
 .brand-img {
   width: 100%;
-  height: clamp(300px, 44vh, 430px);
+  height: 100%;
+  min-height: clamp(360px, 44vh, 460px);
   object-fit: cover;
   border-radius: var(--radius-xl);
   position: relative;
@@ -103,10 +106,12 @@
   content: "";
   position: absolute;
   left: 0;
-  top: 0.58em;
-  width: 12px;
-  height: 2px;
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--gradient-brand);
+  box-shadow: 0 0 8px rgba(22, 143, 229, 0.55);
 }
 
 @media (max-width: 900px) {
@@ -121,6 +126,7 @@
   }
   .brand-img {
     height: 235px;
+    min-height: 0;
   }
   .brand-badge {
     left: 0.75rem;

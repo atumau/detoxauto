@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, ShieldCheck, Clock3, MessageCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/SocialIcons";
 import BookingWizard from "@/components/booking/BookingWizard";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
 import { siteConfig } from "@/data/siteConfig";
 import "./booking.css";
 
@@ -41,6 +42,7 @@ export default async function BookAppointmentPage({ searchParams }) {
           </div>
         </div>
       </section>
+      <PageInfo page="book-appointment" />
     </>
   );
 }

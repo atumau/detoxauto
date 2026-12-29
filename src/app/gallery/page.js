@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ChevronRight, Expand } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import ImageLightbox from "@/components/common/ImageLightbox/ImageLightbox";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
+import Testimonials from "@/components/home/Testimonials/Testimonials";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "./gallery.css";
 
@@ -116,6 +118,8 @@ export default function GalleryPage() {
         />
       )}
 
+      <PageInfo page="gallery" />
+      <Testimonials />
       <FinalCTA />
     </>
   );

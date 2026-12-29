@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import Portfolio from "@/components/home/Portfolio/Portfolio";
 import BeforeAfter from "@/components/home/BeforeAfter/BeforeAfter";
+import Testimonials from "@/components/home/Testimonials/Testimonials";
+import PageInfo from "@/components/common/PageInfo/PageInfo";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "./our-work.css";
 
@@ -22,6 +24,8 @@ export default function OurWorkPage() {
       </section>
       <Portfolio limit={null} showHeading={false} />
       <BeforeAfter />
+      <PageInfo page="our-work" />
+      <Testimonials />
       <FinalCTA />
     </>
   );

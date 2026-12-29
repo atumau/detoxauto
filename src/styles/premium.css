@@ -1,0 +1,101 @@
+/* One heading style across the site */
+h1,
+h2,
+.section-title {
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-accent {
+  font-family: var(--font-heading) !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  font-size: 1em !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.02em !important;
+  line-height: inherit !important;
+  background: linear-gradient(
+    100deg,
+    #e8f6ff 0%,
+    #6bc0ff 30%,
+    #168fe5 65%,
+    #0878c9 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  padding-right: 0.08em;
+}
+.section-desc,
+.page-hero p {
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+/* Compact menu */
+.nav-link {
+  font-size: clamp(1.15rem, 2vw, 1.6rem) !important;
+  padding: 0.35rem 0 !important;
+}
+.nav-index {
+  font-size: 0.72rem;
+}
+.nav-panel {
+  overflow-y: auto;
+  justify-content: safe center;
+}
+.nav-ghost {
+  font-size: clamp(4rem, 10vw, 9rem);
+}
+
+/* Show content photos in full (background banners stay cover) */
+.related-media img,
+.svc-shot img,
+.svc-overview-media img,
+.bk-service-media img,
+.ba-img,
+.featured-media img,
+.process-media img,
+.service-media img,
+.about-media img,
+.about-workshop img,
+.gallery-item img {
+  object-fit: contain !important;
+  transform: none !important;
+  background: #07141f;
+}
+.svc-overview-media img,
+.about-media img {
+  height: auto !important;
+  max-height: none;
+}
+
+/* Page info block */
+.pinfo {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+.pinfo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.pinfo-item {
+  border-top: 2px solid var(--color-electric-blue);
+  padding-top: 1.1rem;
+}
+.pinfo-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.8rem;
+}
+.pinfo-item ul {
+  list-style: disc;
+  padding-left: 1.1rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+.pinfo-item li::marker {
+  color: var(--color-electric-blue);
+}

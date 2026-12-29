@@ -134,10 +134,12 @@
   content: "";
   position: absolute;
   left: 0;
-  top: 0.58em;
-  width: 12px;
-  height: 2px;
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--gradient-brand);
+  box-shadow: 0 0 8px rgba(22, 143, 229, 0.55);
 }
 
 .approach-tags {
@@ -279,7 +281,8 @@
   }
 
   .approach-points li::before {
-    width: 8px;
+    width: 6px;
+    height: 6px;
   }
 
   .approach-tags {

@@ -36,7 +36,12 @@
   width: min(520px, 82vw);
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 28px rgba(8, 120, 201, 0.35));
+  filter:
+    brightness(1.38)
+    contrast(1.06)
+    saturate(1.15)
+    drop-shadow(0 0 2px rgba(200, 232, 255, 0.5))
+    drop-shadow(0 8px 28px rgba(22, 143, 229, 0.45));
 }
 @keyframes pre-rise {
   from { opacity: 0; transform: translateY(34px); filter: blur(6px); }

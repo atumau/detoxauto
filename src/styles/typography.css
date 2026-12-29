@@ -27,6 +27,13 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-white);
 }
 
+h1, h2, .section-title {
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
 p {
   margin: 0;
   color: var(--color-text-muted);
@@ -112,18 +119,30 @@ img, svg, video {
 .eyebrow--silver::before { background: var(--color-metallic-silver); }
 
 /* ---- Highlight / accent text ---- */
-.t-accent {
-  font-family: var(--font-serif), "Cormorant Garamond", "Playfair Display", Georgia, serif;
+.t-accent,
+.split-accent {
+  font-family: var(--font-heading);
   font-style: italic;
-  font-weight: 400;
-  font-size: 1.16em;
-  letter-spacing: 0.012em;
-  line-height: 1;
-  text-transform: lowercase;
-  background: linear-gradient(120deg, #8fd3ff 0%, #168fe5 54%, #0878c9 100%);
+  font-weight: 700;
+  font-size: 1em;
+  letter-spacing: -0.025em;
+  line-height: inherit;
+  text-transform: uppercase;
+  display: inline;
+  padding-right: 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--color-sky-highlight);
+  background: linear-gradient(
+    118deg,
+    var(--color-white) 0%,
+    var(--color-sky-highlight) 32%,
+    var(--color-electric-blue) 70%,
+    var(--color-royal-blue) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .t-stroke {

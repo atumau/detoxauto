@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, Menu, X } from "lucide-react";
+import { Phone } from "lucide-react";
 import Logo from "@/components/common/Logo/Logo";
 import Navigation from "@/components/layout/Navigation/Navigation";
 import { siteConfig } from "@/data/siteConfig";
@@ -13,6 +13,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const progressRef = useRef(null);
+  const menuBtnRef = useRef(null);
   const lastYRef = useRef(0);
   const pathname = usePathname();
 
@@ -37,7 +38,6 @@ export default function Header() {
           const p = maxScroll > 0 ? Math.min(1, y / maxScroll) : 0;
           progressRef.current.style.transform = `scaleX(${p})`;
         }
-        // Hide while scrolling down past the hero, reveal on scroll up
         if (y > 350 && y > lastYRef.current + 4) setHidden(true);
         else if (y < lastYRef.current - 4 || y <= 350) setHidden(false);
         lastYRef.current = y;
@@ -53,26 +53,72 @@ export default function Header() {
     };
   }, []);
 
-  useEffect(() => { setOpen(false); setHidden(false); }, [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setHidden(false);
+  }, [pathname]);
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (open) setHidden(false);
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
     <>
       <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
-      <header className={`header ${scrolled ? "header-scrolled glass" : ""} ${hidden && !open ? "header-hidden" : ""}`}>
+      <header
+        className={`header ${scrolled ? "header-scrolled" : ""} ${open ? "header-open" : ""} ${
+          hidden && !open ? "header-hidden" : ""
+        }`}
+      >
         <div className="container header-inner">
           <Logo />
+
           <div className="header-actions">
-            <a className="header-phone hide-md" href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}>
-              <Phone size={16} aria-hidden="true" /> {siteConfig.contact.phoneDisplay}
+            <a
+              className="header-phone hide-md"
+              href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
+            >
+              <Phone size={15} aria-hidden="true" /> {siteConfig.contact.phoneDisplay}
             </a>
-            <Link href="/book-appointment" className="btn btn-primary btn-sm hide-sm" data-magnetic>Book Appointment</Link>
-            <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-              {open ? <X size={24} /> : <Menu size={24} />}
+
+            <Link
+              href="/book-appointment"
+              className="btn btn-primary btn-sm hide-sm"
+              data-magnetic
+            >
+              Book Appointment
+            </Link>
+
+            <button
+              ref={menuBtnRef}
+              type="button"
+              className={`menu-btn ${open ? "is-open" : ""}`}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="detox-nav-drawer"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="menu-glyph" aria-hidden="true">
+                <span className="menu-bar menu-bar--1" />
+                <span className="menu-bar menu-bar--2" />
+                <span className="menu-bar menu-bar--3" />
+              </span>
             </button>
           </div>
         </div>

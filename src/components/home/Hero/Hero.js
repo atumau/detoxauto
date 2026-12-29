@@ -1,13 +1,8 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CalendarCheck } from "lucide-react";
 import { registerGsap, gsap, ScrollTrigger } from "@/lib/animations";
 import "./Hero.css";
-
-const HeroWebGL = dynamic(() => import("./HeroWebGL"), { ssr: false });
 
 const TOTAL_FRAMES = 120;
 
@@ -202,19 +197,29 @@ export default function Hero() {
       ctx.drawImage(img, dx, dy, dw, dh);
     };
 
+    const c2d = canvas.getContext("2d", { alpha: false });
+    const applyCanvasQuality = () => {
+      if (c2d) {
+        c2d.imageSmoothingEnabled = true;
+        c2d.imageSmoothingQuality = "high";
+      }
+    };
+
     const resizeCanvas = () => {
       const rect = media.getBoundingClientRect();
       const isSmall = window.innerWidth < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.75 : 2);
       const nextW = Math.max(1, Math.round(rect.width * dpr));
       const nextH = Math.max(1, Math.round(rect.height * dpr));
       if (canvas.width !== nextW || canvas.height !== nextH) {
         canvas.width = nextW;
         canvas.height = nextH;
         lastDrawnRef.current.w = 0;
+        applyCanvasQuality();
       }
     };
     resizeCanvas();
+    applyCanvasQuality();
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resizeCanvas) : null;
     if (ro) ro.observe(media);
     window.addEventListener("resize", resizeCanvas);
@@ -238,7 +243,7 @@ export default function Hero() {
           pin: true,
           anticipatePin: 1,
           refreshPriority: 10,
-          scrub: 0.35,
+          scrub: 0.28,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             scrollProgressRef.current = self.progress;
@@ -275,7 +280,7 @@ export default function Hero() {
     // Mobile (< 768px): compact auto-height Hero pinned with BrandIntro so zero bottom gap appears
     mm.add("(max-width: 767px)", () => {
       const band = stage.closest(".home-lead-band") || stage;
-      buildTimeline(band, 1.25, 28);
+      buildTimeline(band, 1.0, 24);
       requestAnimationFrame(resizeCanvas);
     });
 
@@ -292,7 +297,6 @@ export default function Hero() {
     syncTriggers();
     timers.push(window.setTimeout(syncTriggers, 140));
 
-    const c2d = canvas.getContext("2d", { alpha: false });
     let raf = 0;
     let lastTime = performance.now();
     let visible = true;
@@ -312,14 +316,14 @@ export default function Hero() {
       if (targetFrame === 0 && renderedFrameRef.current < 0.02) {
         renderedFrameRef.current = 0;
       } else {
-        const smooth = 1 - Math.exp(-11.5 * dt);
+        const smooth = 1 - Math.exp(-13 * dt);
         renderedFrameRef.current += (targetFrame - renderedFrameRef.current) * smooth;
       }
 
       const f = Math.min(TOTAL_FRAMES - 1, Math.max(0, renderedFrameRef.current));
       const last = lastDrawnRef.current;
 
-      if (Math.abs(f - last.frame) > 0.002 || canvas.width !== last.w || canvas.height !== last.h) {
+      if (Math.abs(f - last.frame) > 0.0015 || canvas.width !== last.w || canvas.height !== last.h) {
         const w = canvas.width;
         const h = canvas.height;
         const i0 = Math.floor(f);
@@ -333,15 +337,15 @@ export default function Hero() {
           const isMobileViewport = window.innerWidth < 768;
           const frameRatio = f / (TOTAL_FRAMES - 1);
           const easedRatio = frameRatio * frameRatio * (3 - 2 * frameRatio);
-          // Mobile zooms smoothly from 1.0x full-width up to 1.62x inside the compact 16:9 stage
-          const mobileZoom = isMobileViewport ? 1 + 0.62 * easedRatio : 1;
+          // Mobile zooms smoothly from 1.0x full-width up to 1.52x across native 1376x672 framing
+          const mobileZoom = isMobileViewport ? 1 + 0.52 * easedRatio : 1;
 
           c2d.globalAlpha = 1;
-          c2d.fillStyle = "#060f19";
+          c2d.fillStyle = "#000a12";
           c2d.fillRect(0, 0, w, h);
 
           drawFrame(c2d, img0, w, h, 1, mobileZoom);
-          if (img1 && img1 !== img0 && frac > 0.025 && frac < 0.975) {
+          if (img1 && img1 !== img0 && frac > 0.015 && frac < 0.985) {
             drawFrame(c2d, img1, w, h, frac, mobileZoom);
           }
 
@@ -378,9 +382,8 @@ export default function Hero() {
   return (
     <section className="hero-stage" ref={stageRef} aria-label="DETOX AUTO hero showcase">
       <div className="hero" ref={pinRef}>
-        {/* Centered Top Stack: Studio badge -> Editorial quote -> Two-line flagship headline */}
+        {/* Centered Top Stack: Editorial quote -> Two-line flagship headline */}
         <div className="container hero-top-copy">
-          <p className="hero-kicker hero-reveal">Precision Auto Care Studio</p>
           <p className="hero-quote hero-reveal">“True luxury lives in every reflection.”</p>
           <h1 className="hero-title hero-reveal">
             BEYOND <span className="t-accent">CLEAN.</span>
@@ -389,45 +392,26 @@ export default function Hero() {
           </h1>
         </div>
 
-        {/* Full-bleed desktop canvas / Full-width 16:9 mobile cinema container */}
+        {/* Full-bleed desktop canvas / Native 1376x672 mobile cinema container */}
         <div className="hero-media" ref={mediaRef}>
           <Image
             src="/images/hero/frames/frame-001.webp"
-            alt=""
-            width={1280}
-            height={720}
-            priority
-            sizes="100vw"
-            aria-hidden="true"
-            className="hero-poster-bg"
-          />
-          <Image
-            src="/images/hero/frames/frame-001.webp"
             alt="Luxury supercar flanked by Range Rovers inside the DETOX AUTO studio"
-            width={1280}
-            height={720}
+            width={1376}
+            height={672}
             priority
             sizes="100vw"
             className="hero-poster"
           />
           {!skipSequence && <canvas ref={canvasRef} className="hero-seq-canvas" aria-hidden="true" />}
-          {!skipSequence && <HeroWebGL />}
           <div className="hero-shade" aria-hidden="true" />
         </div>
 
-        {/* Centered Bottom Stack: Supporting copy + CTAs + Scroll cue */}
+        {/* Centered Bottom Stack: Supporting copy + Scroll cue */}
         <div className="container hero-bottom-copy">
           <p className="hero-bottom-sub hero-reveal">
             Precision detailing. Lasting protection. An uncompromising finish.
           </p>
-          <div className="hero-ctas hero-reveal">
-            <Link href="/services" className="btn btn-ghost btn-sm" data-magnetic>
-              Explore Our Services <ArrowRight size={15} />
-            </Link>
-            <Link href="/book-appointment" className="btn btn-primary btn-sm" data-magnetic>
-              <CalendarCheck size={15} /> Book Your Appointment
-            </Link>
-          </div>
           <a href="#brand-intro" onClick={onScrollCueClick} className="hero-scrollcue hero-reveal" aria-label="Scroll to animate and explore">
             <span className="hero-scroll-line" aria-hidden="true" />
             <span>Scroll</span>

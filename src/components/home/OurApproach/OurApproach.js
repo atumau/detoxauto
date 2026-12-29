@@ -144,7 +144,9 @@ export default function OurApproach() {
         <div className="container approach-top">
           <div>
             <span className="eyebrow" data-scramble>Our Approach</span>
-            <p className="approach-top-title">Three stages, in this order, on <span className="t-accent">every car.</span></p>
+            <h2 className="approach-top-title">
+              THREE STAGES, IN THIS ORDER, ON <span className="t-accent">EVERY CAR.</span>
+            </h2>
           </div>
           <span className="approach-count" ref={countRef} aria-hidden="true">01 / 03</span>
         </div>

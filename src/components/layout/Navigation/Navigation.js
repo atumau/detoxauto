@@ -7,36 +7,119 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { primaryNav } from "@/data/navigation";
 import { siteConfig } from "@/data/siteConfig";
-import { services } from "@/data/services";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import "./Navigation.css";
+
+const ROUTE_IMAGES = {
+  "/": "/images/hero/frames/frame-001.webp",
+  "/about": "/images/about/team.webp",
+  "/services": "/images/detail-showcase/polishing-work.webp",
+  "/our-work": "/images/detail-showcase/main-lineup.webp",
+  "/before-after": "/images/before-after/pair-after.webp",
+  "/process": "/images/services/ceramic.webp",
+  "/gallery": "/images/portfolio/p10.webp",
+  "/contact": "/images/detail-showcase/studio-bay.webp",
+};
 
 export default function Navigation({ open, onClose }) {
   const pathname = usePathname();
   const [hovered, setHovered] = useState(null);
-  const preview = hovered === "/services" ? services[0].image : hovered === "/#before-after" ? services[1].image : hovered === "/our-work" ? "/images/portfolio/p2.webp" : "/images/hero/hero.webp";
+  const reduced = useReducedMotion();
+
+  const currentHref =
+    hovered ||
+    primaryNav.find((item) =>
+      item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href)
+    )?.href ||
+    "/";
+
+  const preview = ROUTE_IMAGES[currentHref] || ROUTE_IMAGES["/"];
+
   return (
     <AnimatePresence>
       {open && (
-        <motion.nav className="nav-overlay" initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }} exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }} aria-label="Primary">
+        <motion.nav
+          id="detox-nav-drawer"
+          className="nav-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Primary"
+          initial={reduced ? { opacity: 1 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+          animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+          transition={
+            reduced ? { duration: 0.05 } : { duration: 0.5, ease: [0.65, 0, 0.35, 1] }
+          }
+        >
           <div className="nav-preview" aria-hidden="true">
-            <motion.div key={preview} className="nav-preview-img" initial={{ opacity: 0.3, scale: 1.14 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}><Image src={preview} alt="" fill sizes="40vw" /></motion.div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={preview}
+                className="nav-preview-img"
+                initial={reduced ? false : { opacity: 0.25, scale: 1.08 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduced ? undefined : { opacity: 0.15 }}
+                transition={
+                  reduced ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+                }
+              >
+                <Image src={preview} alt="" fill sizes="44vw" />
+              </motion.div>
+            </AnimatePresence>
           </div>
-          <span className="nav-ghost" aria-hidden="true">DETOX</span>
+
+          <span className="nav-ghost" aria-hidden="true">
+            DETOX
+          </span>
+
           <div className="nav-panel container">
-            <ul className="nav-list">
-              {primaryNav.map((item, i) => (
-                <motion.li key={item.id} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-                  <Link href={item.href} className={`nav-link ${item.href === pathname ? "is-active" : ""}`} onClick={onClose} onMouseEnter={() => setHovered(item.href)}>
-                    <span className="nav-index">{item.index}</span>
-                    <span className="nav-label">{item.label}</span>
-                    <ArrowUpRight className="nav-arrow" size={26} aria-hidden="true" />
-                  </Link>
-                </motion.li>
-              ))}
+            <ul className="nav-list" onMouseLeave={() => setHovered(null)}>
+              {primaryNav.map((item, i) => {
+                const isActive =
+                  item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
+                return (
+                  <motion.li
+                    key={item.id}
+                    initial={reduced ? false : { opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { delay: 0.06 + i * 0.04, duration: 0.42, ease: [0.22, 1, 0.36, 1] }
+                    }
+                  >
+                    <Link
+                      href={item.href}
+                      className={`nav-link ${isActive ? "is-active" : ""}`}
+                      onClick={onClose}
+                      onMouseEnter={() => setHovered(item.href)}
+                      onFocus={() => setHovered(item.href)}
+                    >
+                      <span className="nav-index">{item.index}</span>
+                      <span className="nav-label">{item.label}</span>
+                      <ArrowUpRight className="nav-arrow" size={18} aria-hidden="true" />
+                    </Link>
+                  </motion.li>
+                );
+              })}
             </ul>
+
             <div className="nav-foot">
-              <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`} className="nav-phone"><Phone size={16} /> {siteConfig.contact.phone}</a>
-              <Link href="/book-appointment" className="btn btn-primary" data-magnetic onClick={onClose}>Book Appointment</Link>
+              <a
+                href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
+                className="nav-phone"
+              >
+                <Phone size={15} aria-hidden="true" />
+                <span>{siteConfig.contact.phoneDisplay}</span>
+              </a>
+              <Link
+                href="/book-appointment"
+                className="btn btn-primary btn-sm nav-book-btn"
+                data-magnetic
+                onClick={onClose}
+              >
+                Book Appointment
+              </Link>
             </div>
           </div>
         </motion.nav>

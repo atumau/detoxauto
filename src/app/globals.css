@@ -106,7 +106,7 @@ select {
 
 /* Shared section header block */
 .section-head {
-  max-width: 820px;
+  max-width: 100%;
   margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
 

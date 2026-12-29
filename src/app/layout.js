@@ -1,4 +1,4 @@
-import { Space_Grotesk, Inter, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
@@ -15,7 +15,7 @@ import { siteConfig } from "@/data/siteConfig";
 
 const headingFont = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-heading", display: "swap" });
 const bodyFont = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
-const serifFont = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["italic", "normal"], variable: "--font-serif", display: "swap" });
+const serifFont = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["italic", "normal"], variable: "--font-serif", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import BeforeAfterSlider from "@/components/common/BeforeAfterSlider/BeforeAfterSlider";
@@ -25,11 +26,21 @@ export default function BeforeAfter() {
           eyebrow="Before & After"
           title={<>SEE THE DIFFERENCE. <span className="t-accent">FEEL THE FINISH.</span></>}
           desc="Drag the handle to compare the transformation our studio process delivers."
-          align="center"
         />
         <div className="ba-wrap reveal">
           <div className="ba-slider-col">
-            <BeforeAfterSlider key={ex.id} image={ex.image} beforeImage={ex.before} alt={`${ex.label} before and after comparison`} />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={ex.id}
+                initial={{ opacity: 0, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                style={{ height: "100%" }}
+              >
+                <BeforeAfterSlider image={ex.image} beforeImage={ex.before} alt={`${ex.label} before and after comparison`} />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="ba-panel app-card">

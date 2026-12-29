@@ -8,9 +8,10 @@
 
 .cta-bg {
   object-fit: cover;
+  object-position: center center;
   z-index: -2;
-  height: 124% !important;
-  top: -12% !important;
+  height: 108% !important;
+  top: -4% !important;
 }
 
 .cta-shade {
@@ -47,10 +48,10 @@
 }
 
 .cta-inner h2 {
-  font-size: clamp(1.9rem, 4.4vw, 3.7rem);
+  font-size: clamp(1.85rem, 3.8vw, 3.4rem);
   line-height: 1.06;
   margin: 0.75rem 0 0.8rem;
-  max-width: 820px;
+  max-width: 100%;
 }
 
 .cta-sub {

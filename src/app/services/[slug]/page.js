@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { CalendarCheck } from "lucide-react";
+import { CalendarCheck, Phone, ShieldCheck, ArrowRight } from "lucide-react";
 import ServiceHero from "@/components/services/ServiceHero/ServiceHero";
 import ServiceOverview from "@/components/services/ServiceOverview/ServiceOverview";
 import ServiceConfigurator from "@/components/services/ServiceConfigurator/ServiceConfigurator";
@@ -103,9 +103,24 @@ export default async function ServiceDetailPage({ params }) {
       <ServiceGallery service={service} />
       <section className="section section--tight svc-faq-sec">
         <div className="container svc-faq-grid">
-          <div className="reveal reveal-left">
+          <div className="reveal reveal-left svc-faq-left">
             <SectionHeading eyebrow="FAQs" title={<>{service.title.toUpperCase()} <span className="t-accent">QUESTIONS.</span></>} />
             <FAQAccordion items={service.faqs} />
+            <div className="svc-faq-card">
+              <div className="svc-faq-card-head">
+                <ShieldCheck size={18} aria-hidden="true" />
+                <strong>Prefer a direct studio consultation?</strong>
+              </div>
+              <p>Every {service.title.toLowerCase()} booking starts with a panel-by-panel inspection and a clear written estimate — no advance payment required.</p>
+              <div className="svc-faq-card-actions">
+                <Link href={`/book-appointment?service=${service.slug}`} className="btn btn-primary btn-sm">
+                  Book {service.title} <ArrowRight size={15} />
+                </Link>
+                <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`} className="btn btn-ghost btn-sm">
+                  <Phone size={15} /> {siteConfig.contact.phoneDisplay}
+                </a>
+              </div>
+            </div>
           </div>
           <div className="reveal reveal-right" id="enquire">
             <h3 className="svc-enquiry-title">Request a quote</h3>

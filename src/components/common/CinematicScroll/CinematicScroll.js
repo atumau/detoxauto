@@ -51,11 +51,18 @@ export default function CinematicScroll() {
       document.querySelectorAll("[data-scrub-words]").forEach((el) => {
         const spans = splitPlainWords(el, "scrub-word");
         if (spans.length) {
-          gsap.fromTo(spans, { opacity: 0.26 }, {
+          gsap.fromTo(spans, { opacity: 0.22 }, {
             opacity: 1,
             ease: "none",
-            stagger: 0.05,
-            scrollTrigger: { trigger: el, start: "top 86%", end: "bottom 40%", scrub: 0.4 },
+            stagger: 0.06,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 86%",
+              end: "top 24%",
+              scrub: 0.4,
+              refreshPriority: -1,
+              invalidateOnRefresh: true,
+            },
           });
         }
       });
@@ -104,10 +111,11 @@ export default function CinematicScroll() {
         });
         const img = wrap.querySelector("img");
         if (img) {
-          gsap.fromTo(img, { scale: 1.32 }, {
-            scale: 1.08,
-            duration: 1.5,
+          gsap.fromTo(img, { scale: 1.18 }, {
+            scale: 1,
+            duration: 1.35,
             ease: "power3.out",
+            clearProps: "transform",
             scrollTrigger: { trigger: wrap, start: "top 84%", once: true },
           });
         }

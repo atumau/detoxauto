@@ -45,6 +45,7 @@
   height: 100%;
   min-height: clamp(360px, 44vh, 460px);
   object-fit: cover;
+  object-position: center 20%;
   border-radius: var(--radius-xl);
   position: relative;
   z-index: 1;

@@ -63,7 +63,7 @@ export default function EnquiryForm({ defaultService = "", compact = false }) {
         </div>
       )}
       {status.type === "error" && <p className="form-msg form-msg--error" role="alert"><AlertCircle size={18} /> {status.msg}</p>}
-      <p className="t-small t-muted" style={{ marginBottom: "0.9rem" }}>
+      <p className="form-tip">
         Tip: When WhatsApp opens, please attach 2–3 clear photos of your car (or the panels you want treated) in the chat so we can give you an accurate quote.
       </p>
       <div className="form-actions">

@@ -10,22 +10,11 @@
   width: auto;
   height: 40px;
   object-fit: contain;
-  filter:
-    brightness(1.38)
-    contrast(1.06)
-    saturate(1.15)
-    drop-shadow(0 0 1.5px rgba(200, 232, 255, 0.5))
-    drop-shadow(0 2px 14px rgba(22, 143, 229, 0.42));
-  transition: filter var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .logo:hover .logo-img {
-  filter:
-    brightness(1.48)
-    contrast(1.08)
-    saturate(1.2)
-    drop-shadow(0 0 2px rgba(220, 240, 255, 0.65))
-    drop-shadow(0 4px 18px rgba(22, 143, 229, 0.58));
+  transform: scale(1.02);
 }
 
 .footer-brand .logo-img {

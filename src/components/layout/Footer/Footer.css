@@ -1,5 +1,5 @@
 .footer {
-  background: linear-gradient(180deg, #081523, var(--color-deep-navy));
+  background: #000000c4;
   border-top: 1px solid var(--color-border);
   padding: clamp(2.8rem, 4.5vw, 3.8rem) 0 1.4rem;
   position: relative;

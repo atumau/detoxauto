@@ -12,7 +12,8 @@
 
 .why-media {
   position: relative;
-  height: clamp(190px, 26vh, 240px);
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -21,8 +22,9 @@
 
 .why-media img {
   object-fit: cover;
-  height: 120% !important;
-  top: -10% !important;
+  object-position: center center;
+  height: 100% !important;
+  top: 0 !important;
 }
 
 .why-grid {
@@ -131,29 +133,12 @@
     grid-template-columns: 1fr;
     gap: 1.1rem;
   }
-  .why-media {
-    height: 195px;
-  }
 }
 
-/* Native app horizontal swipe carousel on mobile */
 @media (max-width: 640px) {
   .why-grid {
-    display: flex;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0.2rem;
-    gap: 0.75rem;
-    padding-bottom: 0.4rem;
-    scrollbar-width: none;
-  }
-  .why-grid::-webkit-scrollbar {
-    display: none;
-  }
-  .why-card {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
   }
   .why-card p {
     letter-spacing: 0.01em;

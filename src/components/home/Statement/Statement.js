@@ -12,8 +12,8 @@ export default function Statement() {
     <section className="statement-sec" aria-label="The DETOX AUTO statement">
       <div className="container statement-inner">
         <p className="eyebrow reveal" data-scramble>The Detox Standard</p>
-        <h2 className="statement-text" data-scrub-words>
-          EVERY DETAIL MAKES THE DIFFERENCE.
+        <h2 className="statement-text" data-split>
+          EVERY DETAIL <span className="t-accent">MAKES THE DIFFERENCE.</span>
         </h2>
         <div className="statement-sub reveal">
           <p>
@@ -26,13 +26,12 @@ export default function Statement() {
         </div>
       </div>
       <div className="container">
-        <div className="statement-media" data-clip data-parallax-wrap data-skew>
+        <div className="statement-media" data-clip>
           <Image
             src="/images/hero/lineup.webp"
             alt="Mirror-finish black paint reflecting studio lights at DETOX AUTO"
             fill
             sizes="100vw"
-            data-parallax="36"
             className="statement-img"
           />
           <span className="statement-media-tag glass"><strong>Finish</strong><span className="t-serif-sm">Deep studio gloss</span></span>

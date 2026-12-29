@@ -155,7 +155,8 @@
 /* ---- Centered Bottom Sub-Text + Scroll Cue ---- */
 .hero-bottom-copy {
   position: relative;
-  z-index: 3;
+  z-index: 5;
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -175,12 +176,20 @@
 }
 
 .hero-ctas {
+  position: relative;
+  z-index: 6;
+  pointer-events: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
   margin-top: 0.15rem;
   will-change: transform, opacity;
+}
+
+.hero-ctas .btn {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 @media (max-width: 480px) {

@@ -80,13 +80,18 @@ export default function GalleryPage() {
             ))}
           </div>
 
-          <div className="gal-grid">
+          <div className="gal-grid" data-skew>
             {filtered.map((item, idx) => (
               <button
                 key={item.caption}
                 type="button"
                 className={`gal-card ${idx % 5 === 0 ? "gal-card--wide" : ""}`}
                 onClick={() => setLightbox(idx)}
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                }}
                 data-cursor-label="VIEW"
               >
                 <Image

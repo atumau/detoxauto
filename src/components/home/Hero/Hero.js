@@ -222,6 +222,14 @@ export default function Hero() {
     const mm = gsap.matchMedia();
 
     const buildTimeline = (pinTarget, scrollFactor, exitShift) => {
+      const topCopy = stage.querySelector(".hero-top-copy");
+      const bottomCopy = stage.querySelector(".hero-bottom-copy");
+      const syncCopyPointer = (progress) => {
+        const pe = progress > 0.09 ? "none" : "auto";
+        if (topCopy) topCopy.style.pointerEvents = pe;
+        if (bottomCopy) bottomCopy.style.pointerEvents = pe;
+      };
+
       const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: pinTarget,
@@ -234,10 +242,12 @@ export default function Hero() {
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             scrollProgressRef.current = self.progress;
+            syncCopyPointer(self.progress);
           },
         },
       });
       stRef.current = scrollTl.scrollTrigger;
+      syncCopyPointer(scrollTl.scrollTrigger.progress || 0);
 
       if (scrollTl.scrollTrigger.progress > 0) {
         const initP = scrollTl.scrollTrigger.progress;
@@ -247,15 +257,15 @@ export default function Hero() {
 
       scrollTl
         .fromTo(
-          stage.querySelector(".hero-top-copy"),
+          topCopy,
           { y: 0, opacity: 1 },
-          { y: -exitShift, opacity: 0, pointerEvents: "none", duration: 0.125, ease: "power2.inOut", immediateRender: false },
+          { y: -exitShift, opacity: 0, duration: 0.125, ease: "power2.inOut", immediateRender: false },
           0
         )
         .fromTo(
-          stage.querySelector(".hero-bottom-copy"),
+          bottomCopy,
           { y: 0, opacity: 1 },
-          { y: -Math.round(exitShift * 0.8), opacity: 0, pointerEvents: "none", duration: 0.115, ease: "power2.inOut", immediateRender: false },
+          { y: -Math.round(exitShift * 0.8), opacity: 0, duration: 0.115, ease: "power2.inOut", immediateRender: false },
           0
         )
         .to(stage.querySelector(".hero-shade"), { opacity: 0.18, duration: 0.14, ease: "none" }, 0.02)

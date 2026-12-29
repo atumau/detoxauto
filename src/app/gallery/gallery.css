@@ -37,9 +37,28 @@
 }
 
 .gal-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--color-border-accent);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), 0 0 28px rgba(22, 143, 229, 0.16);
+}
+
+.gal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(81, 200, 255, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.gal-card:hover::before {
+  opacity: 1;
 }
 
 .gal-card:hover img {

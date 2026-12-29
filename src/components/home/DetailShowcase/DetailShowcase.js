@@ -39,6 +39,12 @@ export default function DetailShowcase() {
   const sectionRef = useRef(null);
   const reduced = useReducedMotion();
 
+  const handleCardPointerMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
   useEffect(() => {
     registerGsap();
     const root = sectionRef.current;
@@ -146,7 +152,12 @@ export default function DetailShowcase() {
 
         <div className="de-cards">
           {PROMO_CARDS.map((card) => (
-            <article key={card.id} className="de-card" data-cursor-label={card.cursorLabel}>
+            <article
+              key={card.id}
+              className="de-card"
+              data-cursor-label={card.cursorLabel}
+              onMouseMove={handleCardPointerMove}
+            >
               <Link
                 href={card.href}
                 className="de-card-media"

@@ -9,9 +9,17 @@
 .cta-bg {
   object-fit: cover;
   object-position: center center;
-  z-index: -2;
+  z-index: -3;
   height: 108% !important;
   top: -4% !important;
+}
+
+.cta-shader {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
 
 .cta-shade {

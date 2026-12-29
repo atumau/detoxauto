@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, CheckCircle2, Phone, Clock } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import ServicesShowcase from "@/components/home/ServicesShowcase/ServicesShowcase";
+import ServiceLayerBreakdown from "@/components/services/ServiceLayerBreakdown/ServiceLayerBreakdown";
 import EnquiryForm from "@/components/common/EnquiryForm/EnquiryForm";
 import PageInfo from "@/components/common/PageInfo/PageInfo";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
@@ -25,6 +26,7 @@ export default function ServicesPage() {
         </div>
       </section>
       <ServicesShowcase hideHeading />
+      <ServiceLayerBreakdown />
       <section className="section section--tight services-enquiry">
         <div className="container services-enquiry-grid">
           <div className="reveal reveal-left services-enquiry-copy">

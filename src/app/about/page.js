@@ -35,8 +35,8 @@ export default function AboutPage() {
       <section className="section">
         <div className="container about-intro-grid">
           <div className="reveal reveal-left">
-            <span className="eyebrow">Who We Are</span>
-            <h2 className="about-h2">NOT A CAR WASH.<br /><span className="t-accent">A DETAILING STUDIO.</span></h2>
+            <span className="eyebrow" data-scramble>Who We Are</span>
+            <h2 className="about-h2" data-split>NOT A CAR WASH.<br /><span className="t-accent">A DETAILING STUDIO.</span></h2>
             <p className="t-lead">DETOX AUTO was founded on a simple belief: your car deserves the same discipline a concours preparer brings to a show car — every single visit.</p>
             <p className="about-copy">Our technicians specialise in paint protection film, ceramic and graphene coatings, machine polishing and complete interior restoration. Whether it is a daily driver or a rare machine, the process is identical: inspect honestly, correct meticulously, protect intelligently.</p>
           </div>
@@ -59,7 +59,7 @@ export default function AboutPage() {
       <section className="section section--tight about-phil">
         <div className="container">
           <SectionHeading eyebrow="Our Philosophy" title={<>CRAFT OVER <span className="t-accent">SPEED.</span></>} align="center" />
-          <div className="about-cards">
+          <div className="about-cards" data-skew>
             <article className="about-card reveal"><Target size={26} /><h3>Our Mission</h3><p>To give every vehicle studio-grade care that protects its finish, its value and the pride of its owner — with transparent pricing and honest advice.</p></article>
             <article className="about-card reveal reveal-delay-1"><Eye size={26} /><h3>Our Vision</h3><p>To be the region&apos;s benchmark for premium detailing — the studio other finishers measure themselves against.</p></article>
             <article className="about-card reveal reveal-delay-2"><Gem size={26} /><h3>Our Promise</h3><p>No invented claims, no rushed bays, no surprises. If a service will not genuinely help your car, we will tell you before you book it.</p></article>
@@ -85,7 +85,7 @@ export default function AboutPage() {
       <section className="section section--tight about-team-sec">
         <div className="container">
           <SectionHeading eyebrow="The Team" title={<>SPECIALISTS, <span className="t-accent">NOT GENERALISTS.</span></>} desc="Film installers, correction specialists, coating technicians and interior craftspeople — each vehicle meets the right hands for each stage." />
-          <div className="about-team-grid">
+          <div className="about-team-grid" data-skew>
             {roles.map((s, i) => (
               <article key={s.title} className={`about-team-card reveal reveal-delay-${i + 1}`}>
                 <span className="about-team-num">0{i + 1}</span><span className="about-team-icon"><s.icon size={22} /></span><h3>{s.title}</h3><p>{s.desc}</p>

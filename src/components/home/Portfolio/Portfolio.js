@@ -39,7 +39,7 @@ export default function Portfolio({ limit = 6, showHeading = true }) {
             </button>
           ))}
         </div>
-        <motion.div layout className="pf-grid">
+        <motion.div layout className="pf-grid" data-skew>
           <AnimatePresence mode="popLayout">
             {shown.map((p, i) => {
               const isWide = shown.length >= 6 && (i % 6 === 0 || i % 6 === 5);
@@ -51,9 +51,15 @@ export default function Portfolio({ limit = 6, showHeading = true }) {
                   initial={{ opacity: 0, scale: 0.94 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
+                  whileHover={{ y: -6 }}
                   transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                   className={`pf-card ${isWide ? "pf-card--wide" : ""}`}
                   onClick={() => setLightbox(i)}
+                  onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                  }}
                   data-cursor-label="VIEW"
                   aria-label={`View ${p.title}, ${p.vehicle}`}
                 >

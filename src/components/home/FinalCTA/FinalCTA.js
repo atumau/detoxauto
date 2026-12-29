@@ -1,3 +1,5 @@
+"use client";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, Phone } from "lucide-react";
@@ -5,10 +7,13 @@ import { WhatsAppIcon } from "@/components/common/SocialIcons";
 import { siteConfig } from "@/data/siteConfig";
 import "./FinalCTA.css";
 
+const FinalCTAShader = dynamic(() => import("./FinalCTAShader"), { ssr: false });
+
 export default function FinalCTA() {
   return (
     <section className="final-cta grain" aria-label="Book your appointment">
       <Image src="/images/hero/hero.webp" alt="" fill sizes="100vw" className="cta-bg" aria-hidden="true" data-parallax="36" />
+      <FinalCTAShader />
       <div className="cta-shade" />
       <span className="cta-giant" data-marquee-x aria-hidden="true">BEYOND ORDINARY&nbsp;&mdash;&nbsp;</span>
       <div className="container cta-inner reveal">

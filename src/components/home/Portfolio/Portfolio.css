@@ -55,7 +55,27 @@
 }
 
 .pf-card:hover {
-  border-color: rgba(22, 143, 229, 0.5);
+  border-color: rgba(81, 200, 255, 0.55);
+  box-shadow: 0 20px 44px rgba(2, 8, 16, 0.55), 0 0 28px rgba(22, 143, 229, 0.16);
+}
+
+.pf-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(81, 200, 255, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.pf-card:hover::before {
+  opacity: 1;
 }
 
 .pf-card:active {

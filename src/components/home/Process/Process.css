@@ -27,3 +27,36 @@
   transform: scaleY(0); transform-origin: top;
 }
 .process-step { position: relative; z-index: 1; }
+.process-step[data-active="true"] {
+  border-color: var(--color-border-accent);
+  background: linear-gradient(155deg, rgba(22, 143, 229, 0.16), rgba(8, 23, 38, 0.86));
+  box-shadow: var(--shadow-md), 0 0 28px rgba(22, 143, 229, 0.16);
+}
+.process-step[data-active="true"] .step-icon {
+  background: var(--gradient-brand);
+  color: #fff;
+  box-shadow: var(--shadow-glow-sm);
+}
+.process-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-accent);
+  background: rgba(8, 22, 38, 0.72);
+  font-size: 0.82rem;
+  color: var(--color-sky-highlight);
+}
+.process-stage-pill strong {
+  color: var(--color-white);
+  font-family: var(--font-heading);
+}
+.process-stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-sky-highlight);
+  box-shadow: 0 0 10px var(--color-sky-highlight);
+}

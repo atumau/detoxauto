@@ -119,6 +119,30 @@
   box-shadow: var(--shadow-lg), 0 0 64px rgba(22, 143, 229, 0.12);
 }
 
+.de-card {
+  position: relative;
+}
+
+.de-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(81, 200, 255, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.de-card:hover::before {
+  opacity: 1;
+}
+
 .de-visual-media {
   position: relative;
   width: 100%;

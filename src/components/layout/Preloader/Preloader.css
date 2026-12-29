@@ -60,6 +60,18 @@
   font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
   color: var(--color-text-muted);
 }
+.pre-skip {
+  position: absolute; top: 1.5rem; right: 1.5rem; z-index: 2;
+  background: rgba(245, 247, 250, 0.05);
+  border: 1px solid rgba(167, 176, 186, 0.25);
+  color: var(--color-text-muted);
+  border-radius: 999px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.pre-skip:hover { border-color: var(--color-sky-highlight); color: var(--color-white); }
 .pre-count {
   position: absolute; right: 1.6rem; bottom: 0.6rem;
   font-family: var(--font-heading); font-weight: 700;

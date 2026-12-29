@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, CheckCircle2, Phone, Clock } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import ServicesShowcase from "@/components/home/ServicesShowcase/ServicesShowcase";
 import EnquiryForm from "@/components/common/EnquiryForm/EnquiryForm";
 import PageInfo from "@/components/common/PageInfo/PageInfo";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
+import { WhatsAppIcon } from "@/components/common/SocialIcons";
+import { siteConfig } from "@/data/siteConfig";
 import "./services.css";
 
 export const metadata = { title: "Our Services — PPF, Ceramic, Graphene & More", description: "Explore all ten DETOX AUTO services: paint protection film, ceramic & graphene coatings, sound damping, servicing, detailing, body shop, upgrades and accessories.", alternates: { canonical: "/services" } };
@@ -25,8 +27,27 @@ export default function ServicesPage() {
       <ServicesShowcase hideHeading />
       <section className="section section--tight services-enquiry">
         <div className="container services-enquiry-grid">
-          <div className="reveal reveal-left">
+          <div className="reveal reveal-left services-enquiry-copy">
             <SectionHeading eyebrow="Not sure what you need?" title={<>ASK. WE&apos;LL <span className="t-accent">GUIDE YOU.</span></>} desc="Tell us your vehicle and goals — we will recommend the right level of protection or care, with a clear quotation." />
+            <ul className="services-enquiry-points">
+              <li><CheckCircle2 size={17} aria-hidden="true" /> <span>Honest assessment based on how you drive and park</span></li>
+              <li><CheckCircle2 size={17} aria-hidden="true" /> <span>Clear comparison of PPF, ceramic and graphene options</span></li>
+              <li><CheckCircle2 size={17} aria-hidden="true" /> <span>Written package recommendation with no guesswork</span></li>
+            </ul>
+            <div className="services-enquiry-direct">
+              <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`} className="services-direct-item">
+                <Phone size={18} aria-hidden="true" />
+                <div><strong>Call the Studio</strong><span>{siteConfig.contact.phoneDisplay}</span></div>
+              </a>
+              <a href={siteConfig.social.whatsapp} target="_blank" rel="noreferrer" className="services-direct-item">
+                <WhatsAppIcon size={18} aria-hidden="true" />
+                <div><strong>WhatsApp</strong><span>Share car photos for a quick estimate</span></div>
+              </a>
+              <div className="services-direct-item services-direct-item--static">
+                <Clock size={18} aria-hidden="true" />
+                <div><strong>Studio Hours</strong><span>{siteConfig.hours[0].day}: {siteConfig.hours[0].time}</span></div>
+              </div>
+            </div>
           </div>
           <div className="reveal reveal-right"><EnquiryForm /></div>
         </div>

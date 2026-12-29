@@ -1,8 +1,13 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CalendarCheck } from "lucide-react";
 import { registerGsap, gsap, ScrollTrigger } from "@/lib/animations";
 import "./Hero.css";
+
+const HeroWebGL = dynamic(() => import("./HeroWebGL"), { ssr: false });
 
 const TOTAL_FRAMES = 120;
 
@@ -363,11 +368,15 @@ export default function Hero() {
   return (
     <section className="hero-stage" ref={stageRef} aria-label="DETOX AUTO hero showcase">
       <div className="hero" ref={pinRef}>
-        {/* Centered Top Stack: 4-word sub text -> Quote Heading -> Main Heading */}
+        {/* Centered Top Stack: Studio badge -> Editorial quote -> Two-line flagship headline */}
         <div className="container hero-top-copy">
           <p className="hero-kicker hero-reveal">Precision Auto Care Studio</p>
           <p className="hero-quote hero-reveal">“True luxury lives in every reflection.”</p>
-          <h1 className="hero-title hero-reveal">BEYOND ORDINARY.</h1>
+          <h1 className="hero-title hero-reveal">
+            BEYOND <span className="t-accent">CLEAN.</span>
+            <br />
+            BEYOND ORDINARY.
+          </h1>
         </div>
 
         {/* Full-bleed desktop canvas / Full-width 16:9 mobile cinema container */}
@@ -392,14 +401,23 @@ export default function Hero() {
             className="hero-poster"
           />
           {!skipSequence && <canvas ref={canvasRef} className="hero-seq-canvas" aria-hidden="true" />}
+          {!skipSequence && <HeroWebGL />}
           <div className="hero-shade" aria-hidden="true" />
         </div>
 
-        {/* Centered Bottom Stack: Compact <p> sub text right above Scroll cue */}
+        {/* Centered Bottom Stack: Supporting copy + CTAs + Scroll cue */}
         <div className="container hero-bottom-copy">
           <p className="hero-bottom-sub hero-reveal">
-            Precision PPF, ceramic &amp; paint care.
+            Precision detailing. Lasting protection. An uncompromising finish.
           </p>
+          <div className="hero-ctas hero-reveal">
+            <Link href="/services" className="btn btn-ghost btn-sm" data-magnetic>
+              Explore Our Services <ArrowRight size={15} />
+            </Link>
+            <Link href="/book-appointment" className="btn btn-primary btn-sm" data-magnetic>
+              <CalendarCheck size={15} /> Book Your Appointment
+            </Link>
+          </div>
           <a href="#brand-intro" onClick={onScrollCueClick} className="hero-scrollcue hero-reveal" aria-label="Scroll to animate and explore">
             <span className="hero-scroll-line" aria-hidden="true" />
             <span>Scroll</span>

@@ -13,12 +13,12 @@ export default function Statement() {
       <div className="container statement-inner">
         <p className="eyebrow reveal" data-scramble>The Detox Standard</p>
         <h2 className="statement-text" data-scrub-words>
-          A car should turn heads before it even moves. Every panel, every edge, every reflection — considered.
+          EVERY DETAIL MAKES THE DIFFERENCE.
         </h2>
         <div className="statement-sub reveal">
           <p>
-            From paint correction and ceramic coating to PPF, interiors and bodywork, each service
-            sharpens your car&apos;s character — without changing what makes it yours.
+            A car should turn heads before it even moves. Every panel, every edge, every reflection —
+            sharpened through inspection, correction and lasting protection.
           </p>
           <Link href="/book-appointment" className="btn btn-primary btn-sm" data-magnetic>
             Start Your Detail <ArrowRight size={15} />

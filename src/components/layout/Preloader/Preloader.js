@@ -57,10 +57,21 @@ export default function Preloader() {
     };
   }, []);
 
+  const finishEarly = () => {
+    setPhase("exit");
+    try { sessionStorage.setItem("detox-entered", "1"); } catch { /* ignore */ }
+    window.dispatchEvent(new CustomEvent("detox-entered"));
+    window.setTimeout(() => {
+      setPhase("gone");
+      document.body.style.overflow = "";
+    }, 260);
+  };
+
   if (phase === "gone") return null;
   return (
     <div className={`preloader ${phase === "exit" ? "is-exit" : ""}`} role="status" aria-label="DETOX AUTO premium detailing studio, loading">
       <span className="pre-glow" aria-hidden="true" />
+      <button type="button" className="pre-skip" onClick={finishEarly} aria-label="Skip intro">Skip</button>
       <div className="pre-center">
         <span className="pre-chip">Premium Detailing Studio</span>
         <div className="pre-logo-wrap">

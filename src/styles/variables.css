@@ -4,29 +4,30 @@
    ============================================================ */
 
 :root {
-  /* ---- Brand Colour Palette (exact) ---- */
+  /* ---- Brand Colour Palette (Luxury Obsidian & Studio Navy) ---- */
   --color-royal-blue: #0878c9;      /* Primary brand colour */
-  --color-deep-navy: #0b1f33;       /* Dark backgrounds */
-  --color-abyss-navy: #060f19;      /* Deepest hero / shadow canvas */
+  --color-deep-navy: #071421;       /* Deep studio navy */
+  --color-midnight-blue: #0a2036;   /* Elevated midnight blue */
+  --color-abyss-navy: #05080d;      /* Obsidian black canvas */
   --color-electric-blue: #168fe5;   /* Buttons & highlights */
-  --color-sky-highlight: #78cbff;   /* Subtle specular accent */
-  --color-metallic-silver: #c9d0d8; /* Borders & accents */
-  --color-white: #ffffff;           /* Typography & light backgrounds */
-  --color-charcoal: #292d33;        /* Secondary backgrounds */
+  --color-sky-highlight: #51c8ff;   /* Aqua specular highlight */
+  --color-metallic-silver: #a7b0ba; /* Muted silver borders & accents */
+  --color-white: #f5f7fa;           /* Soft editorial white */
+  --color-charcoal: #1e232a;        /* Secondary dark surface */
 
   /* ---- Derived / Functional Tokens ---- */
-  --color-bg: var(--color-deep-navy);
-  --color-bg-alt: #081726;
-  --color-bg-elevated: #0f2740;
-  --color-surface: rgba(255, 255, 255, 0.04);
-  --color-surface-2: rgba(255, 255, 255, 0.07);
-  --color-surface-hover: rgba(22, 143, 229, 0.1);
-  --color-border: rgba(201, 208, 216, 0.16);
-  --color-border-strong: rgba(201, 208, 216, 0.34);
-  --color-border-accent: rgba(22, 143, 229, 0.55);
-  --color-text: #f8fafc;
-  --color-text-muted: #b8c4d0;
-  --color-text-dim: #94a3b8;
+  --color-bg: var(--color-abyss-navy);
+  --color-bg-alt: var(--color-deep-navy);
+  --color-bg-elevated: var(--color-midnight-blue);
+  --color-surface: rgba(245, 247, 250, 0.035);
+  --color-surface-2: rgba(245, 247, 250, 0.065);
+  --color-surface-hover: rgba(22, 143, 229, 0.12);
+  --color-border: rgba(167, 176, 186, 0.15);
+  --color-border-strong: rgba(167, 176, 186, 0.32);
+  --color-border-accent: rgba(81, 200, 255, 0.5);
+  --color-text: #f5f7fa;
+  --color-text-muted: #a7b0ba;
+  --color-text-dim: #7a8694;
 
   /* ---- Gradients ---- */
   --gradient-brand: linear-gradient(135deg, var(--color-royal-blue) 0%, var(--color-electric-blue) 100%);

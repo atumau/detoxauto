@@ -68,6 +68,16 @@
   z-index: 1;
 }
 
+.hero-webgl-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
 /* ---- Studio Spotlight + Top/Bottom Contrast Scrim ---- */
 .hero-shade {
   position: absolute;
@@ -155,13 +165,35 @@
 
 .hero-bottom-sub {
   margin: 0;
-  max-width: 280px;
-  font-size: 0.8125rem;
+  max-width: 440px;
+  font-size: 0.875rem;
   line-height: 1.45;
   letter-spacing: 0.02em;
   color: var(--color-text-muted);
   text-shadow: 0 2px 16px rgba(4, 12, 20, 0.85);
   will-change: transform, opacity;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.15rem;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 480px) {
+  .hero-ctas {
+    width: 100%;
+    padding-inline: 0.5rem;
+  }
+  .hero-ctas .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 0.9rem;
+    font-size: 0.8rem;
+  }
 }
 
 .hero-scrollcue {

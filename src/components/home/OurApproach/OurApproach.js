@@ -1,9 +1,9 @@
 "use client";
-import { useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { registerGsap, gsap, ScrollTrigger } from "@/lib/animations";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { registerGsap, gsap } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import "./OurApproach.css";
 
@@ -39,21 +39,33 @@ const stages = [
 
 export default function OurApproach() {
   const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const barRef = useRef(null);
-  const countRef = useRef(null);
+  const swipeStartX = useRef(null);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
+  const total = stages.length;
+
+  const goTo = useCallback((index) => {
+    setActive(((index % total) + total) % total);
+  }, [total]);
+
+  const handlePrev = useCallback(() => goTo(active - 1), [active, goTo]);
+  const handleNext = useCallback(() => goTo(active + 1), [active, goTo]);
+
+  useEffect(() => {
+    if (reduced || paused) return undefined;
+    const id = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % total);
+    }, 2500);
+    return () => window.clearInterval(id);
+  }, [reduced, paused, active, total]);
 
   useLayoutEffect(() => {
     registerGsap();
     const section = sectionRef.current;
-    const track = trackRef.current;
-    if (reduced || !section || !track) return undefined;
+    if (reduced || !section) return undefined;
 
     const ctx = gsap.context(() => {
-      const getDist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      const getScrollLen = () => Math.max(getDist(), Math.round(window.innerHeight * 1.65));
-
       gsap.from(".approach-top", {
         y: 20,
         opacity: 0,
@@ -62,84 +74,54 @@ export default function OurApproach() {
         scrollTrigger: {
           trigger: section,
           start: "top 85%",
-          refreshPriority: 1,
           once: true,
         },
       });
-
-      const tween = gsap.to(track, {
-        x: () => -getDist(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${getScrollLen()}`,
-          scrub: 0.55,
-          pin: true,
-          anticipatePin: 1,
-          refreshPriority: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (barRef.current) barRef.current.style.transform = `scaleX(${self.progress})`;
-            if (countRef.current) {
-              const idx = self.progress < 0.34 ? 1 : self.progress < 0.72 ? 2 : 3;
-              countRef.current.textContent = `0${idx} / 03`;
-            }
-          },
-        },
-      });
-
-      gsap.utils.toArray(".approach-img", track).forEach((img) => {
-        gsap.set(img, { scale: 1.18 });
-        gsap.fromTo(
-          img,
-          { xPercent: -7 },
-          {
-            xPercent: 7,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.closest(".approach-panel"),
-              containerAnimation: tween,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
-          }
-        );
-      });
-
-      gsap.utils.toArray(".approach-ghost", track).forEach((g) => {
-        gsap.fromTo(
-          g,
-          { xPercent: 4 },
-          {
-            xPercent: -4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: g.closest(".approach-panel"),
-              containerAnimation: tween,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
-          }
-        );
-      });
     }, sectionRef);
 
-    const t = window.setTimeout(() => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    }, 120);
-
-    return () => {
-      clearTimeout(t);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, [reduced]);
 
+  const onPointerDown = (e) => {
+    if (e.target.closest("a, button")) return;
+    swipeStartX.current = e.clientX;
+  };
+
+  const onPointerUp = (e) => {
+    if (swipeStartX.current === null) return;
+    const delta = e.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) handleNext();
+      else handlePrev();
+    }
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
   return (
-    <section ref={sectionRef} id="our-approach" className="approach" aria-label="Our approach — Inspect, Correct, Protect">
+    <section
+      ref={sectionRef}
+      id="our-approach"
+      className="approach"
+      aria-label="Our approach — Inspect, Correct, Protect"
+      aria-roledescription="carousel"
+      onKeyDown={onKeyDown}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+      }}
+    >
       <div className="approach-pin">
         <div className="container approach-top">
           <div>
@@ -148,36 +130,111 @@ export default function OurApproach() {
               THREE STAGES, IN THIS ORDER, ON <span className="t-accent">EVERY CAR.</span>
             </h2>
           </div>
-          <span className="approach-count" ref={countRef} aria-hidden="true">01 / 03</span>
+
+          <div className="approach-controls">
+            <span className="approach-count" aria-live="polite">
+              0{active + 1} / 0{total}
+            </span>
+            <div className="approach-arrows" role="group" aria-label="Slider controls">
+              <button
+                type="button"
+                className="approach-arrow-btn"
+                onClick={handlePrev}
+                aria-label="Previous stage"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                className="approach-arrow-btn"
+                onClick={handleNext}
+                aria-label="Next stage"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="approach-track" ref={trackRef}>
-          {stages.map((s) => (
-            <article key={s.n} className="approach-panel">
-              <span className="approach-ghost" aria-hidden="true">{s.title}</span>
-              <div className="approach-text">
-                <span className="approach-num">{s.n} <small>/ 03</small></span>
-                <h3>{s.title}</h3>
-                <p className="approach-desc">{s.desc}</p>
-                <ul className="approach-points">
-                  {s.points.map((p) => <li key={p}>{p}</li>)}
-                </ul>
-                <div className="approach-tags">
-                  {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+        <div
+          className="approach-viewport"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => { swipeStartX.current = null; }}
+        >
+          <div
+            className="approach-track"
+            style={{ transform: `translate3d(-${active * 100}%, 0, 0)` }}
+          >
+            {stages.map((s, idx) => (
+              <article
+                key={s.n}
+                className={`approach-panel${idx === active ? " is-active" : ""}`}
+                aria-hidden={idx !== active}
+              >
+                <span className="approach-ghost" aria-hidden="true">{s.title}</span>
+                <div className="approach-text">
+                  <span className="approach-num">{s.n} <small>/ 0{total}</small></span>
+                  <h3>{s.title}</h3>
+                  <p className="approach-desc">{s.desc}</p>
+                  <ul className="approach-points">
+                    {s.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                  <div className="approach-tags">
+                    {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+                  </div>
+                  <Link
+                    href="/book-appointment"
+                    className="btn btn-primary btn-sm approach-cta-btn"
+                    data-magnetic
+                    tabIndex={idx === active ? 0 : -1}
+                  >
+                    Start Your Detail <ArrowRight size={15} />
+                  </Link>
                 </div>
-                <Link href="/book-appointment" className="btn btn-primary btn-sm approach-cta-btn" data-magnetic>
-                  Start Your Detail <ArrowRight size={15} />
-                </Link>
-              </div>
-              <div className="approach-media">
-                <Image src={s.img} alt={s.alt} fill priority sizes="(max-width: 1023px) 100vw, 45vw" className="approach-img" />
-                <span className="approach-media-cap glass"><strong>Stage {s.n}</strong><span className="t-serif-sm">{s.title.charAt(0) + s.title.slice(1).toLowerCase()}</span></span>
-              </div>
-            </article>
-          ))}
+                <div className="approach-media">
+                  <Image
+                    src={s.img}
+                    alt={s.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 1023px) 100vw, 45vw"
+                    className="approach-img"
+                  />
+                  <span className="approach-media-cap glass">
+                    <strong>Stage {s.n}</strong>
+                    <span className="t-serif-sm">{s.title.charAt(0) + s.title.slice(1).toLowerCase()}</span>
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
-        <div className="approach-progress" aria-hidden="true"><span ref={barRef} className="approach-progress-fill" /></div>
+        <div className="container approach-footer">
+          <div className="approach-dots" role="tablist" aria-label="Select approach stage">
+            {stages.map((s, idx) => (
+              <button
+                key={s.n}
+                type="button"
+                role="tab"
+                aria-selected={idx === active}
+                className={`approach-dot${idx === active ? " is-active" : ""}`}
+                onClick={() => goTo(idx)}
+              >
+                <span className="approach-dot-num">{s.n}</span>
+                <span className="approach-dot-label">{s.title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="approach-progress" aria-hidden="true">
+          <span
+            className="approach-progress-fill"
+            style={{ transform: `scaleX(${(active + 1) / total})` }}
+          />
+        </div>
       </div>
     </section>
   );

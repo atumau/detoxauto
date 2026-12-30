@@ -31,20 +31,49 @@
     linear-gradient(180deg, rgba(6, 15, 25, 0.92), rgba(11, 31, 51, 0.76));
 }
 
-.cta-giant {
+.cta-giant-wrap {
   position: absolute;
   left: 0;
+  right: 0;
   top: 8%;
   z-index: 0;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(3rem, 9.5vw, 8.5rem);
-  line-height: 1;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  overflow: hidden;
   pointer-events: none;
   user-select: none;
+}
+
+.cta-giant-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cta-marquee-loop 55s linear infinite;
+}
+
+.cta-giant {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 6.2rem);
+  line-height: 1.05;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.05);
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.28);
+}
+
+@keyframes cta-marquee-loop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-giant-track {
+    animation: none;
+  }
 }
 
 .cta-inner {

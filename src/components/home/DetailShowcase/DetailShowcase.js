@@ -65,35 +65,6 @@ export default function DetailShowcase() {
         },
       });
 
-      gsap.from(".de-visual-frame", {
-        y: 30,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".de-visual-frame",
-          start: "top 90%",
-          once: true,
-        },
-      });
-
-      gsap.fromTo(
-        ".de-visual-img",
-        { scale: 1.075 },
-        {
-          scale: 1,
-          duration: 1.25,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: ".de-visual-frame",
-            start: "top 86%",
-            once: true,
-          },
-        }
-      );
-
       gsap.from(".de-card", {
         y: 26,
         opacity: 0,
@@ -123,7 +94,7 @@ export default function DetailShowcase() {
     <section ref={sectionRef} className="section de-section" aria-labelledby="de-heading">
       <div className="container de-container">
         <header className="de-header de-anim-copy">
-          <span className="de-label">SERVICES</span>
+          <span className="de-label">THE STUDIO</span>
           <p className="de-tagline">Same process and products at every studio.</p>
         </header>
 
@@ -137,18 +108,6 @@ export default function DetailShowcase() {
             ceramic protection, we bring back the beauty and brilliance of your vehicle.
           </p>
         </div>
-
-        <figure className="de-visual-frame" data-cursor-label="STUDIO">
-          <div className="de-visual-media">
-            <Image
-              src="/images/detail-showcase/main-lineup.webp"
-              alt="Two glossy black luxury SUVs flanking a vibrant emerald-green sports car inside a dark detailing studio with mirror floor reflections"
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1280px"
-              className="de-visual-img"
-            />
-          </div>
-        </figure>
 
         <div className="de-cards">
           {PROMO_CARDS.map((card) => (

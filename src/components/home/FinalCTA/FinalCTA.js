@@ -10,12 +10,20 @@ import "./FinalCTA.css";
 const FinalCTAShader = dynamic(() => import("./FinalCTAShader"), { ssr: false });
 
 export default function FinalCTA() {
+  const c = siteConfig.contact;
+  const marqueeText = `DETOX AUTO — BEYOND ORDINARY — ${c.address.line1}, ${c.address.line2}, ${c.address.city}, ${c.address.state} ${c.address.pincode} — ${c.phoneDisplay} — `;
+
   return (
     <section className="final-cta grain" aria-label="Book your appointment">
       <Image src="/images/hero/hero.webp" alt="" fill sizes="100vw" className="cta-bg" aria-hidden="true" data-parallax="36" />
       <FinalCTAShader />
       <div className="cta-shade" />
-      <span className="cta-giant" data-marquee-x aria-hidden="true">BEYOND ORDINARY&nbsp;&mdash;&nbsp;</span>
+      <div className="cta-giant-wrap" aria-hidden="true">
+        <div className="cta-giant-track">
+          <span className="cta-giant">{marqueeText}</span>
+          <span className="cta-giant">{marqueeText}</span>
+        </div>
+      </div>
       <div className="container cta-inner reveal">
         <span className="eyebrow eyebrow--silver justify-center" data-scramble>Your vehicle, perfected</span>
         <h2 data-split>YOUR CAR DESERVES THE <span className="t-accent">EXTRAORDINARY.</span></h2>

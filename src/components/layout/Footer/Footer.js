@@ -9,6 +9,7 @@ import "./Footer.css";
 export default function Footer() {
   const c = siteConfig.contact;
   const addr = `${c.address.line1}, ${c.address.line2}, ${c.address.city}, ${c.address.state} ${c.address.pincode}`;
+  const marqueeText = `DETOX AUTO — BEYOND ORDINARY — ${addr} — ${c.phoneDisplay} — `;
   return (
     <footer className="footer">
       <div className="container">
@@ -41,7 +42,12 @@ export default function Footer() {
             <a className="t-link" href={c.mapsUrl} target="_blank" rel="noreferrer">Get directions →</a>
           </div>
         </div>
-        <span className="footer-giant" data-marquee-x aria-hidden="true">DETOX AUTO&nbsp;&mdash;&nbsp;BEYOND CLEAN&nbsp;&mdash;&nbsp;</span>
+        <div className="footer-giant-wrap" aria-hidden="true">
+          <div className="footer-giant-track">
+            <span className="footer-giant">{marqueeText}</span>
+            <span className="footer-giant">{marqueeText}</span>
+          </div>
+        </div>
         <p className="footer-micro">Bookings confirmed personally · Pricing agreed on quotation · No advance payment online</p>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.</p>

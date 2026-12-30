@@ -1,7 +1,8 @@
+.svc-faq-sec{background:radial-gradient(ellipse at 50% 0%,rgba(22,143,229,.1),transparent 55%),var(--color-deep-navy)}
 .svc-faq-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .svc-faq-left{display:flex;flex-direction:column;gap:1.5rem}
 .svc-faq-left .section-head{margin-bottom:0}
-.svc-faq-card{border:1px solid var(--color-border);border-radius:var(--radius-lg);background:linear-gradient(155deg,rgba(10,32,54,.48),rgba(5,8,13,.85));padding:1.35rem 1.5rem;display:flex;flex-direction:column;gap:.85rem}
+.svc-faq-card{border:1px solid var(--color-border);border-radius:var(--radius-lg);background:linear-gradient(155deg,rgba(15,39,64,.42),rgba(8,23,38,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.05);padding:1.35rem 1.5rem;display:flex;flex-direction:column;gap:.85rem}
 .svc-faq-card-head{display:flex;align-items:center;gap:.6rem;color:var(--color-white);font-family:var(--font-heading);font-size:1rem}
 .svc-faq-card-head svg{color:var(--color-sky-highlight);flex:0 0 auto}
 .svc-faq-card p{color:var(--color-text-muted);font-size:.92rem;line-height:1.55}

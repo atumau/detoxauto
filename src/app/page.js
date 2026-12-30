@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero/Hero";
+import ServicesMarquee from "@/components/home/ServicesMarquee/ServicesMarquee";
 import BrandIntro from "@/components/home/BrandIntro/BrandIntro";
 import OurApproach from "@/components/home/OurApproach/OurApproach";
 import Statement from "@/components/home/Statement/Statement";
@@ -17,13 +18,14 @@ export default function HomePage() {
     <>
       <div className="home-lead-band">
         <Hero />
+        <ServicesMarquee />
         <BrandIntro />
       </div>
       <OurApproach />
       <Statement />
       <ServicesShowcase />
-      <DetailShowcase />
       <DullEnd />
+      <DetailShowcase />
       <BeforeAfter />
       <Portfolio limit={6} />
       <WhyChooseUs />

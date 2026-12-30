@@ -91,7 +91,7 @@
   color: var(--color-sky-highlight);
   font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   margin-bottom: 1rem;
 }

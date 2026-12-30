@@ -1,7 +1,13 @@
+.before-after-sec {
+  background:
+    radial-gradient(ellipse 66% 52% at 72% 48%, rgba(22, 143, 229, 0.1) 0%, transparent 68%),
+    linear-gradient(180deg, #071421 0%, #0a1d32 50%, #050b14 100%);
+}
+
 .ba-wrap {
   display: grid;
   grid-template-columns: 1.32fr 0.88fr;
-  gap: clamp(1.2rem, 2.8vw, 2rem);
+  gap: var(--sec-item-gap);
   align-items: stretch;
 }
 
@@ -65,7 +71,7 @@
 
 .ba-caption-label {
   font-size: 0.75rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--color-sky-highlight);
   font-weight: 700;
@@ -74,12 +80,13 @@
 .ba-caption h3 {
   font-family: var(--font-heading);
   font-size: clamp(1.3rem, 2.3vw, 1.85rem);
-  line-height: 1.12;
-  margin: 0.4rem 0 0.45rem;
+  line-height: var(--lh-heading-sec);
+  margin: var(--sec-tag-gap) 0 var(--sec-desc-gap);
 }
 
 .ba-note {
   font-size: 1.05rem;
+  line-height: var(--lh-copy-body);
 }
 
 .ba-panel-foot {
@@ -119,7 +126,13 @@
 }
 
 @media (max-width: 960px) {
-  .ba-wrap {
+  .before-after-sec {
+  background:
+    radial-gradient(ellipse 66% 52% at 72% 48%, rgba(22, 143, 229, 0.1) 0%, transparent 68%),
+    linear-gradient(180deg, #071421 0%, #0a1d32 50%, #050b14 100%);
+}
+
+.ba-wrap {
     grid-template-columns: 1fr;
   }
   .ba-slider-col .ba-slider {
@@ -138,7 +151,7 @@
   }
   .ba-thumb {
     font-size: 0.72rem;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.5px;
     padding: 0.5rem 0.45rem;
   }
   .ba-panel-foot .btn {

@@ -83,7 +83,7 @@
   text-transform: uppercase;
   font-size: clamp(1.6rem, min(2.9vw, 4.5vh), 2.85rem);
   line-height: 1.04;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.5px;
   transition:
     color 0.26s ease,
     opacity 0.26s ease;
@@ -99,7 +99,7 @@
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 0.85rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.5px;
   min-width: 1.8rem;
   color: var(--color-text-dim);
   transform: translateY(-0.22em);
@@ -195,7 +195,7 @@
   font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.5px;
   color: var(--color-sky-highlight);
 }
 
@@ -203,7 +203,7 @@
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: rgba(245, 247, 250, 0.92);
 }

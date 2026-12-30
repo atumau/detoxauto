@@ -50,7 +50,14 @@ export default function Footer() {
         </div>
         <p className="footer-micro">Bookings confirmed personally · Pricing agreed on quotation · No advance payment online</p>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.</p>
+          <p className="footer-copy">
+            © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.{" "}
+            <span className="footer-copy-sep" aria-hidden="true">·</span>{" "}
+            Developed by{" "}
+            <a href="https://mirvex.in" target="_blank" rel="noopener noreferrer" className="footer-credit-link">
+              Mirvex
+            </a>
+          </p>
           <p className="footer-legal"><Link href="/privacy-policy">Privacy Policy</Link><span aria-hidden="true">·</span><Link href="/terms">Terms &amp; Conditions</Link><span aria-hidden="true">·</span><Link href="/refund-policy">Refund Policy</Link></p>
           <a href="#top" className="to-top" aria-label="Back to top"><ArrowUp size={16} /> Top</a>
         </div>

@@ -3,7 +3,7 @@
   width: 100%;
   height: 225svh;
   min-height: 1180px;
-  background: var(--color-deep-navy);
+  background: #050b14;
 }
 
 /* Native sticky stage: holds road & text completely fixed while scrolling through .dullend-sec */
@@ -19,7 +19,7 @@
   overflow: hidden;
   background:
     radial-gradient(ellipse 76% 52% at 50% 50%, rgba(22, 143, 229, 0.14) 0%, transparent 72%),
-    linear-gradient(180deg, var(--color-deep-navy) 0%, #061220 50%, var(--color-deep-navy) 100%);
+    linear-gradient(180deg, #050b14 0%, #061423 50%, #071421 100%);
 }
 
 /* ---- Layer 1: Wide Line-Drawn 4-Line Highway (Center-Dash Style Only) ---- */
@@ -90,7 +90,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(0.85rem, 1.8vw, 1.25rem);
+  gap: var(--sec-desc-gap);
 }
 
 .dullend-backdrop {
@@ -128,7 +128,7 @@
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: clamp(3.2rem, 9.6vw, 7.6rem);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.5px;
   color: rgba(242, 247, 253, 0.96);
 }
 
@@ -179,7 +179,7 @@
   font-style: italic;
   font-weight: 700;
   font-size: clamp(2.8rem, 8.6vw, 6.8rem);
-  letter-spacing: -0.025em;
+  letter-spacing: 0.5px;
   will-change: opacity;
   color: var(--color-sky-highlight);
   background: linear-gradient(
@@ -199,7 +199,7 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: clamp(0.94rem, 1.35vw, 1.1rem);
-  line-height: 1.62;
+  line-height: var(--lh-copy-body);
   color: var(--color-metallic-silver);
   text-shadow: 0 3px 18px rgba(3, 10, 18, 0.95);
 }
@@ -259,12 +259,12 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    var(--color-deep-navy) 0%,
-    rgba(11, 31, 51, 0.42) 14%,
+    #050b14 0%,
+    rgba(5, 11, 20, 0.42) 14%,
     transparent 26%,
     transparent 74%,
-    rgba(11, 31, 51, 0.42) 86%,
-    var(--color-deep-navy) 100%
+    rgba(7, 20, 33, 0.42) 86%,
+    #071421 100%
   );
 }
 

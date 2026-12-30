@@ -156,58 +156,60 @@ export default function OurApproach() {
           </div>
         </div>
 
-        <div
-          className="approach-viewport"
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          onPointerCancel={() => { swipeStartX.current = null; }}
-        >
+        <div className="container">
           <div
-            className="approach-track"
-            style={{ transform: `translate3d(-${active * 100}%, 0, 0)` }}
+            className="approach-viewport"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={() => { swipeStartX.current = null; }}
           >
-            {stages.map((s, idx) => (
-              <article
-                key={s.n}
-                className={`approach-panel${idx === active ? " is-active" : ""}`}
-                aria-hidden={idx !== active}
-              >
-                <span className="approach-ghost" aria-hidden="true">{s.title}</span>
-                <div className="approach-text">
-                  <span className="approach-num">{s.n} <small>/ 0{total}</small></span>
-                  <h3>{s.title}</h3>
-                  <p className="approach-desc">{s.desc}</p>
-                  <ul className="approach-points">
-                    {s.points.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                  <div className="approach-tags">
-                    {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+            <div
+              className="approach-track"
+              style={{ transform: `translate3d(-${active * 100}%, 0, 0)` }}
+            >
+              {stages.map((s, idx) => (
+                <article
+                  key={s.n}
+                  className={`approach-panel${idx === active ? " is-active" : ""}`}
+                  aria-hidden={idx !== active}
+                >
+                  <span className="approach-ghost" aria-hidden="true">{s.title}</span>
+                  <div className="approach-text">
+                    <span className="approach-num">{s.n} <small>/ 0{total}</small></span>
+                    <h3>{s.title}</h3>
+                    <p className="approach-desc">{s.desc}</p>
+                    <ul className="approach-points">
+                      {s.points.map((p) => <li key={p}>{p}</li>)}
+                    </ul>
+                    <div className="approach-tags">
+                      {s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
+                    </div>
+                    <Link
+                      href="/book-appointment"
+                      className="btn btn-primary btn-sm approach-cta-btn"
+                      data-magnetic
+                      tabIndex={idx === active ? 0 : -1}
+                    >
+                      Start Your Detail <ArrowRight size={15} />
+                    </Link>
                   </div>
-                  <Link
-                    href="/book-appointment"
-                    className="btn btn-primary btn-sm approach-cta-btn"
-                    data-magnetic
-                    tabIndex={idx === active ? 0 : -1}
-                  >
-                    Start Your Detail <ArrowRight size={15} />
-                  </Link>
-                </div>
-                <div className="approach-media">
-                  <Image
-                    src={s.img}
-                    alt={s.alt}
-                    fill
-                    priority={idx === 0}
-                    sizes="(max-width: 1023px) 100vw, 45vw"
-                    className="approach-img"
-                  />
-                  <span className="approach-media-cap glass">
-                    <strong>Stage {s.n}</strong>
-                    <span className="t-serif-sm">{s.title.charAt(0) + s.title.slice(1).toLowerCase()}</span>
-                  </span>
-                </div>
-              </article>
-            ))}
+                  <div className="approach-media">
+                    <Image
+                      src={s.img}
+                      alt={s.alt}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1023px) 100vw, 45vw"
+                      className="approach-img"
+                    />
+                    <span className="approach-media-cap glass">
+                      <strong>Stage {s.n}</strong>
+                      <span className="t-serif-sm">{s.title.charAt(0) + s.title.slice(1).toLowerCase()}</span>
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
 

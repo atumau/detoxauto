@@ -58,7 +58,7 @@
   font-family: var(--font-heading);
   font-weight: 500;
   font-size: 0.86rem;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.5px;
   white-space: nowrap;
   transition: color var(--dur-fast) ease;
 }

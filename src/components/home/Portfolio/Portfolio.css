@@ -1,8 +1,14 @@
+.portfolio-sec {
+  background:
+    radial-gradient(ellipse 64% 52% at 50% 42%, rgba(22, 143, 229, 0.08) 0%, transparent 68%),
+    linear-gradient(180deg, #050b14 0%, #040a11 50%, #071421 100%);
+}
+
 .pf-filters {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--sec-head-gap);
 }
 
 .pf-filter {
@@ -36,7 +42,7 @@
 .pf-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: var(--sec-item-gap);
 }
 
 .pf-card {
@@ -149,7 +155,7 @@
 
 .pf-more {
   text-align: center;
-  margin-top: 1.8rem;
+  margin-top: var(--sec-foot-gap);
 }
 
 @media (max-width: 1023px) {
@@ -170,7 +176,13 @@
 }
 
 @media (max-width: 560px) {
-  .pf-filters {
+  .portfolio-sec {
+  background:
+    radial-gradient(ellipse 64% 52% at 50% 42%, rgba(22, 143, 229, 0.08) 0%, transparent 68%),
+    linear-gradient(180deg, #050b14 0%, #040a11 50%, #071421 100%);
+}
+
+.pf-filters {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -183,7 +195,7 @@
   .pf-filter {
     flex: 0 0 auto;
     font-size: 0.78rem;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.5px;
   }
   .pf-grid {
     grid-template-columns: 1fr;

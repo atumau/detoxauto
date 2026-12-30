@@ -1,6 +1,6 @@
 .faq-list {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .faq-item {
@@ -59,7 +59,7 @@
   padding: 0 1.1rem 0.95rem;
   color: var(--color-text-muted);
   font-size: 0.88rem;
-  line-height: 1.5;
+  line-height: var(--lh-copy-card);
   max-width: 720px;
 }
 
@@ -67,10 +67,10 @@
   .faq-q {
     font-size: 0.88rem;
     padding: 0.82rem 0.95rem;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.5px;
   }
   .faq-a {
     padding: 0 0.95rem 0.88rem;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.5px;
   }
 }

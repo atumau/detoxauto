@@ -22,7 +22,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: var(--lh-tight);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: 0.5px;
   margin: 0;
   color: var(--color-white);
 }
@@ -30,7 +30,7 @@ h1, h2, h3, h4, h5, h6 {
 h1, h2, .section-title {
   font-style: italic;
   text-transform: uppercase;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.5px;
 }
 
 p {
@@ -78,7 +78,7 @@ img, svg, video {
   font-weight: 700;
   font-size: var(--fs-mega);
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.5px;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--color-metallic-silver);
   opacity: 0.5;
@@ -96,7 +96,7 @@ img, svg, video {
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   white-space: nowrap;
   color: #78cbff;
@@ -117,7 +117,7 @@ img, svg, video {
   font-style: italic;
   font-weight: 500;
   font-size: 1.16em;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.5px;
   color: rgba(232, 240, 248, 0.94);
 }
 
@@ -138,7 +138,7 @@ img, svg, video {
   font-style: italic;
   font-weight: 700;
   font-size: 1em;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.5px;
   line-height: inherit;
   text-transform: uppercase;
   display: inline;

@@ -20,7 +20,7 @@
 .svc-vtype-label {
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--color-metallic-silver);
 }

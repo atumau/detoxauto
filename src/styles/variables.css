@@ -51,7 +51,7 @@
 
   /* ---- Typography ---- */
   --font-heading: "Space Grotesk", "Sora", system-ui, sans-serif;
-  --font-body: "Inter", "Manrope", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
 
   --fs-mega: clamp(3rem, 8.5vw, 8.2rem);
   --fs-h1: clamp(2.25rem, 5.5vw, 4.75rem);
@@ -67,10 +67,10 @@
   --lh-snug: 1.15;
   --lh-normal: 1.6;
 
-  --tracking-tight: -0.03em;
-  --tracking-snug: -0.01em;
-  --tracking-wide: 0.18em;
-  --tracking-wider: 0.28em;
+  --tracking-tight: 0.5px;
+  --tracking-snug: 0.5px;
+  --tracking-wide: 0.5px;
+  --tracking-wider: 0.5px;
 
   /* ---- Spacing ---- */
   --space-xs: 0.5rem;
@@ -79,6 +79,17 @@
   --space-lg: 4rem;
   --space-xl: 6.5rem;
   --space-2xl: 9rem;
+
+  /* ---- Section Rhythm & Typography Line Spacing ---- */
+  --sec-pad-y: clamp(2.85rem, 5vw, 4.4rem);
+  --sec-tag-gap: clamp(0.6rem, 1vw, 0.78rem);
+  --sec-desc-gap: clamp(0.78rem, 1.35vw, 0.98rem);
+  --sec-head-gap: clamp(1.5rem, 2.75vw, 2.2rem);
+  --sec-item-gap: clamp(0.78rem, 1.45vw, 1.15rem);
+  --sec-foot-gap: clamp(1.45rem, 2.6vw, 1.95rem);
+  --lh-heading-sec: 1.1;
+  --lh-copy-body: 1.6;
+  --lh-copy-card: 1.5;
 
   /* ---- Layout ---- */
   --container-max: 1440px;

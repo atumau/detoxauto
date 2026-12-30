@@ -21,7 +21,7 @@
 .pre-center { position: relative; text-align: center; padding: 0 1.5rem; }
 .pre-chip {
   display: inline-block; font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.34em; text-transform: uppercase;
+  letter-spacing: 0.5px; text-transform: uppercase;
   color: var(--color-electric-blue);
   border: 1px solid rgba(22, 143, 229, 0.45); border-radius: 999px;
   padding: 0.45rem 1rem; margin-bottom: 1.6rem;
@@ -57,7 +57,7 @@
 }
 .pre-place {
   position: absolute; left: 2rem; bottom: 2rem;
-  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  font-size: 0.72rem; letter-spacing: 0.5px; text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .pre-skip {
@@ -67,7 +67,7 @@
   color: var(--color-text-muted);
   border-radius: 999px;
   padding: 0.38rem 0.9rem;
-  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 0.7rem; letter-spacing: 0.5px; text-transform: uppercase;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }

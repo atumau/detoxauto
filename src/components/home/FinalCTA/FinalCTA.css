@@ -1,6 +1,6 @@
 .final-cta {
   position: relative;
-  padding: clamp(3.6rem, 6.5vw, 5.6rem) 0;
+  padding: clamp(3rem, 5.5vw, 4.8rem) 0;
   overflow: hidden;
   isolation: isolate;
   text-align: center;
@@ -27,8 +27,8 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(22, 143, 229, 0.28), transparent 60%),
-    linear-gradient(180deg, rgba(6, 15, 25, 0.92), rgba(11, 31, 51, 0.76));
+    radial-gradient(ellipse at 50% 48%, rgba(22, 143, 229, 0.26), transparent 60%),
+    linear-gradient(180deg, #050b14 0%, rgba(6, 15, 25, 0.86) 28%, rgba(11, 31, 51, 0.82) 100%);
 }
 
 .cta-giant-wrap {
@@ -86,13 +86,14 @@
 
 .cta-inner h2 {
   font-size: clamp(1.85rem, 3.8vw, 3.4rem);
-  line-height: 1.06;
-  margin: 0.75rem 0 0.8rem;
+  line-height: var(--lh-heading-sec);
+  margin: var(--sec-tag-gap) 0 var(--sec-desc-gap);
   max-width: 100%;
 }
 
 .cta-sub {
   font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  line-height: var(--lh-copy-body);
   color: var(--color-metallic-silver);
 }
 
@@ -101,11 +102,12 @@
   gap: 0.85rem;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 1.65rem;
+  margin-top: var(--sec-head-gap);
 }
 
 .cta-phone {
-  margin-top: 1.15rem;
+  margin-top: var(--sec-desc-gap);
+  line-height: var(--lh-copy-body);
   color: var(--color-text-muted);
   font-size: 0.9rem;
 }
@@ -124,6 +126,6 @@
   }
   .cta-sub,
   .cta-phone {
-    letter-spacing: 0.01em;
+    letter-spacing: 0.5px;
   }
 }

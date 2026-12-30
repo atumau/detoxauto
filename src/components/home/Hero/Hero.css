@@ -100,7 +100,7 @@
   font-weight: 700;
   font-size: clamp(1.5rem, 7vw, 2.25rem);
   line-height: 0.98;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--color-white);
   text-shadow: 0 8px 32px rgba(4, 12, 20, 0.72);
@@ -124,7 +124,7 @@
   max-width: 310px;
   font-size: 0.78rem;
   line-height: 1.38;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.5px;
   color: var(--color-text-muted);
   text-shadow: 0 2px 16px rgba(0, 10, 18, 0.85);
   will-change: transform, opacity;
@@ -140,7 +140,7 @@
   text-decoration: none;
   font-size: 0.425rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   transition: color var(--dur-fast) ease;
   will-change: transform, opacity;

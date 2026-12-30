@@ -20,7 +20,7 @@
 }
 .cursor-label {
   font-family: var(--font-heading); font-weight: 700;
-  font-size: 9px; letter-spacing: 0.18em; color: #fff;
+  font-size: 9px; letter-spacing: 0.5px; color: #fff;
   opacity: 0; transition: opacity 0.25s ease;
 }
 .cursor-ring--label .cursor-label { opacity: 1; }

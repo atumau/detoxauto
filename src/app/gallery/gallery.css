@@ -100,7 +100,7 @@
 .gal-cap small {
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--color-sky-highlight);
 }

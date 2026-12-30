@@ -23,7 +23,7 @@ body {
   background: var(--color-deep-navy);
   min-height: 100vh;
   overflow-x: clip;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 /* Default selection */
@@ -107,7 +107,7 @@ select {
 /* Shared section header block */
 .section-head {
   max-width: 100%;
-  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
+  margin-bottom: var(--sec-head-gap);
 }
 
 .section-head--center {
@@ -120,14 +120,15 @@ select {
 }
 
 .section-title {
-  margin-top: 0.65rem;
+  margin-top: var(--sec-tag-gap);
   font-size: var(--fs-h2);
-  line-height: 1.08;
+  line-height: var(--lh-heading-sec);
 }
 
 .section-desc {
-  margin-top: 0.85rem;
+  margin-top: var(--sec-desc-gap);
   font-size: var(--fs-lead);
+  line-height: var(--lh-copy-body);
   color: var(--color-text-muted);
 }
 

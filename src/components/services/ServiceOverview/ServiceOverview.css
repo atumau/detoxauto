@@ -1,7 +1,7 @@
 .svc-overview-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .svc-h2{font-size:var(--fs-h2);line-height:var(--lh-snug);margin:1rem 0 1.3rem}
 .svc-overview-text{color:var(--color-text-muted);max-width:620px;line-height:1.65}
-.svc-sub{font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--color-sky-highlight);margin:2rem 0 1rem}
+.svc-sub{font-size:1rem;letter-spacing:0.5px;text-transform:uppercase;color:var(--color-sky-highlight);margin:2rem 0 1rem}
 .svc-includes{list-style:none;display:grid;gap:.75rem}
 .svc-includes li{display:flex;gap:.7rem;align-items:flex-start;color:var(--color-metallic-silver);border:1px solid var(--color-border);background:linear-gradient(155deg,rgba(15,39,64,.42),rgba(8,23,38,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.05);border-radius:var(--radius-md);padding:.9rem 1.05rem;transition:border-color var(--dur-fast) ease,transform var(--dur-fast) var(--ease-out)}
 .svc-includes li:hover{border-color:var(--color-border-accent);transform:translateX(4px)}

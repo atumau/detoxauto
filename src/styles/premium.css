@@ -4,7 +4,7 @@ h2,
 .section-title {
   font-style: italic;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.5px;
   text-wrap: balance;
 }
 .t-accent {
@@ -13,7 +13,7 @@ h2,
   font-weight: 700 !important;
   font-size: 1em !important;
   text-transform: uppercase !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: 0.5px !important;
   line-height: inherit !important;
   background: linear-gradient(
     100deg,

@@ -8,7 +8,12 @@ import { siteConfig } from "@/data/siteConfig";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "./about.css";
 
-export const metadata = { title: "About Us — The DETOX AUTO Standard", description: "DETOX AUTO is a premium detailing studio built on inspection, correction and protection. Meet our philosophy, standards and workshop.", alternates: { canonical: "/about" } };
+export const metadata = {
+  title: "About DETOX AUTO — Prayagraj Car Service & Detailing Studio",
+  description:
+    "DETOX AUTO at Shree Ram Chauraha, Raj Marg 330, Bhadri Near Malaka, Prayagraj is a multi-brand car service and detailing studio built on inspection, correction and protection.",
+  alternates: { canonical: "/about" },
+};
 
 const standards = ["Paint-depth & defect mapping before work", "Studio lighting for true surface assessment", "Premium-grade films, coatings & compounds only", "Final quality-inspection gate on every vehicle", "Transparent packages agreed before work begins", "Care guidance at every handover"];
 
@@ -32,7 +37,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section about-intro-sec">
         <div className="container about-intro-grid">
           <div className="reveal reveal-left">
             <span className="eyebrow" data-scramble>Who We Are</span>
@@ -46,7 +51,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--tight" aria-label="Studio in numbers">
+      <section className="section section--tight about-stats-sec" aria-label="Studio in numbers">
         <div className="container">
           <dl className="about-stats reveal">
             {siteConfig.stats.map((s) => (
@@ -67,7 +72,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section section--tight about-standards-sec">
         <div className="container about-standards-grid">
           <div className="reveal reveal-left">
             <SectionHeading eyebrow="Detailing Standards" title={<>HOW WE <span className="t-accent">WORK.</span></>} />

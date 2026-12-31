@@ -1,4 +1,4 @@
-.svc-faq-sec{background:radial-gradient(ellipse at 50% 0%,rgba(22,143,229,.1),transparent 55%),var(--color-deep-navy)}
+.svc-faq-sec{background:radial-gradient(ellipse 64% 56% at 80% 40%,rgba(14,52,92,.34) 0%,transparent 68%),linear-gradient(180deg,#071421 0%,#091b2f 50%,#050b14 100%)}
 .svc-faq-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .svc-faq-left{display:flex;flex-direction:column;gap:1.5rem}
 .svc-faq-left .section-head{margin-bottom:0}

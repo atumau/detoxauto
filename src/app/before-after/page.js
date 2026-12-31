@@ -9,8 +9,9 @@ import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "./before-after.css";
 
 export const metadata = {
-  title: "Before & After — Studio Transformations",
-  description: "Compare real DETOX AUTO paint correction, ceramic coating, interior restoration, and exterior detailing transformations in Prayagraj.",
+  title: "Before & After Car Detailing Transformations in Prayagraj",
+  description:
+    "Compare real DETOX AUTO Prayagraj paint correction, ceramic coating, interior restoration, and exterior detailing before & after transformations.",
   alternates: { canonical: "/before-after" },
 };
 

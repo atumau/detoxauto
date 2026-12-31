@@ -9,8 +9,9 @@ import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "../services/services.css";
 
 export const metadata = {
-  title: "Our Process — Inspect, Correct, Protect",
-  description: "See how DETOX AUTO in Prayagraj inspects, corrects, and protects every vehicle through a disciplined four-step studio workflow.",
+  title: "Our Car Service & Detailing Process in Prayagraj",
+  description:
+    "See how DETOX AUTO at Raj Marg 330, Bhadri Near Malaka, Prayagraj inspects, services, corrects, and protects every vehicle through a disciplined four-step studio workflow.",
   alternates: { canonical: "/process" },
 };
 

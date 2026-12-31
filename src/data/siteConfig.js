@@ -5,33 +5,45 @@
 // ============================================================
 
 export const siteConfig = {
-  isDemo: true, // DUMMY - set to false before launch to allow search indexing
   name: "DETOX AUTO",
   legalName: "Detox Auto Detailing Studio",
   tagline: "Beyond Clean. Beyond Ordinary.",
   description:
-    "DETOX AUTO is a premium automotive detailing studio in Prayagraj specialising in paint protection film, ceramic and graphene coatings, paint correction and luxury vehicle care.",
-  url: "https://detoxauto.in",
+    "DETOX AUTO at Shree Ram Chauraha, Raj Marg 330, Bhadri Near Malaka, Prayagraj offers periodic car service, foam car wash, paint protection film (PPF), ceramic & graphene coatings, denting-painting, and full detailing for Indian and luxury vehicles.",
+  url: "https://www.detoxauto.in",
   locale: "en_IN",
+  serviceAreas: [
+    "Prayagraj",
+    "Allahabad",
+    "Bhadri",
+    "Malaka",
+    "Phaphamau",
+    "Civil Lines",
+    "Naini",
+    "Jhunsi",
+    "Dhoomanganj",
+    "George Town",
+    "Kareli",
+  ],
 
-  // ---- Contact (DUMMY - replace before launch) ----
+  // ---- Contact ----
   contact: {
     phone: "+91 70074 76918",
     phoneDisplay: "+91 70074 76918",
     whatsapp: "917007476918", // digits only, country code first
-    email: "hello@detoxauto.example.com", // DUMMY - replace before launch
+    email: "hello@detoxauto.in",
     address: {
-      line1: "Shop 12, Demo Complex", // DUMMY - replace before launch
-      line2: "Civil Lines", // DUMMY - replace before launch
+      line1: "Shree Ram Chauraha, Raj Marg 330",
+      line2: "Bhadri Near Malaka",
       city: "Prayagraj",
       state: "Uttar Pradesh",
-      pincode: "211001", // DUMMY - replace before launch
+      pincode: "",
       country: "India",
     },
-    // Google Maps link & embed (DUMMY - replace before launch)
-    mapsUrl: "https://maps.google.com/?q=Civil+Lines+Prayagraj", // DUMMY - replace before launch
-    mapsEmbed: "https://www.google.com/maps?q=Civil+Lines+Prayagraj&output=embed", // DUMMY - replace before launch
-    googleReviewsUrl: "", // DUMMY - replace before launch when real Google reviews link is ready
+    // Google Maps link & embed
+    mapsUrl: "https://maps.google.com/?q=Shree+Ram+Chauraha+Raj+Marg+330+Bhadri+Near+Malaka+Prayagraj",
+    mapsEmbed: "https://www.google.com/maps?q=Shree+Ram+Chauraha+Raj+Marg+330+Bhadri+Near+Malaka+Prayagraj&output=embed",
+    googleReviewsUrl: "",
   },
 
   // ---- Business hours ----
@@ -40,17 +52,17 @@ export const siteConfig = {
     { day: "Sunday", time: "Closed" },
   ],
 
-  // ---- Social (DUMMY - replace before launch; leave empty to hide icons) ----
+  // ---- Social (leave empty to hide icons) ----
   social: {
-    instagram: "https://instagram.com/detoxauto.in", // DUMMY - replace before launch
-    facebook: "https://facebook.com/detoxauto.in", // DUMMY - replace before launch
-    youtube: "https://youtube.com/@detoxauto", // DUMMY - replace before launch
+    instagram: "https://instagram.com/detoxauto.in",
+    facebook: "https://facebook.com/detoxauto.in",
+    youtube: "https://youtube.com/@detoxauto",
     whatsapp: "https://wa.me/917007476918",
     whatsappDigits: "917007476918",
     linkedin: "",
   },
 
-  // ---- Brand statistics (DUMMY sample only - replace before launch) ----
+  // ---- Brand statistics ----
   stats: [
     { value: 5, suffix: "+", label: "Years of detailing craft" },
     { value: 500, suffix: "+", label: "Vehicles detailed" },

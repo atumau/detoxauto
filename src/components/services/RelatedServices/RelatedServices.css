@@ -1,3 +1,4 @@
+.related-sec{background:radial-gradient(ellipse 64% 54% at 50% 50%,rgba(22,143,229,.08) 0%,transparent 70%),linear-gradient(180deg,#050c16 0%,#071421 100%)}
 .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .related-card{position:relative;display:block;min-height:290px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--color-border);text-decoration:none;color:#fff;isolation:isolate;background:var(--color-abyss-navy);transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) ease,box-shadow var(--dur-fast) ease}
 .related-card:hover{transform:translateY(-5px);border-color:var(--color-border-accent);box-shadow:var(--shadow-md)}

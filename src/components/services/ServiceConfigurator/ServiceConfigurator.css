@@ -1,5 +1,7 @@
 .svc-config-sec {
-  background: radial-gradient(ellipse at 50% 0%, rgba(22, 143, 229, 0.1), transparent 55%), var(--color-bg-alt);
+  background:
+    radial-gradient(ellipse 70% 58% at 50% 35%, rgba(16, 56, 98, 0.34) 0%, transparent 70%),
+    linear-gradient(180deg, #050c16 0%, #0a1e34 50%, #071421 100%);
   border-block: 1px solid var(--color-border);
 }
 

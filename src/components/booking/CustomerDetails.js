@@ -6,7 +6,7 @@ export default function CustomerDetails({ register, errors }) {
       <div className="form-grid">
         <div className="field"><label htmlFor="cu-name">Full Name *</label><input id="cu-name" {...register("fullName")} placeholder="Your full name" />{errors.fullName && <span className="field-error">{errors.fullName.message}</span>}</div>
         <div className="field"><label htmlFor="cu-mobile">Mobile Number *</label><input id="cu-mobile" inputMode="tel" {...register("mobile")} placeholder="+91 …" />{errors.mobile && <span className="field-error">{errors.mobile.message}</span>}</div>
-        <div className="field"><label htmlFor="cu-email">Email Address *</label><input id="cu-email" type="email" {...register("email")} placeholder="you@example.com" />{errors.email && <span className="field-error">{errors.email.message}</span>}</div>
+        <div className="field"><label htmlFor="cu-email">Email Address *</label><input id="cu-email" type="email" {...register("email")} placeholder="name@domain.com" />{errors.email && <span className="field-error">{errors.email.message}</span>}</div>
         <div className="field"><label htmlFor="cu-city">City *</label><input id="cu-city" {...register("city")} placeholder="Your city" />{errors.city && <span className="field-error">{errors.city.message}</span>}</div>
         <div className="field field-full"><label>Preferred Contact Method *</label>
           <div className="bk-chips">{["whatsapp", "call", "email"].map((m) => (

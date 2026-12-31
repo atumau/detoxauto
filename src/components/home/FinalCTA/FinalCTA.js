@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,13 +11,36 @@ import "./FinalCTA.css";
 const FinalCTAShader = dynamic(() => import("./FinalCTAShader"), { ssr: false });
 
 export default function FinalCTA() {
+  const sectionRef = useRef(null);
+  const [mountShader, setMountShader] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setMountShader(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMountShader(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const c = siteConfig.contact;
-  const marqueeText = `DETOX AUTO — BEYOND ORDINARY — ${c.address.line1}, ${c.address.line2}, ${c.address.city}, ${c.address.state} ${c.address.pincode} — ${c.phoneDisplay} — `;
+  const addressParts = [c.address.line1, c.address.line2, c.address.city, c.address.state, c.address.pincode].filter(Boolean).join(", ");
+  const marqueeText = `DETOX AUTO — BEYOND ORDINARY — ${addressParts} — ${c.phoneDisplay} — `;
 
   return (
-    <section className="final-cta grain" aria-label="Book your appointment">
+    <section ref={sectionRef} className="final-cta grain" aria-label="Book your appointment">
       <Image src="/images/hero/hero.webp" alt="" fill sizes="100vw" className="cta-bg" aria-hidden="true" data-parallax="36" />
-      <FinalCTAShader />
+      {mountShader && <FinalCTAShader />}
       <div className="cta-shade" />
       <div className="cta-giant-wrap" aria-hidden="true">
         <div className="cta-giant-track">

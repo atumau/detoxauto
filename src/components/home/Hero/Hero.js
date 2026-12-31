@@ -98,6 +98,7 @@ export default function Hero() {
 
     (async () => {
       await Promise.all(order.slice(0, 16).map(loadImage));
+      await new Promise((r) => setTimeout(r, 150));
       for (let i = 16; i < order.length; i += 8) {
         if (cancelled) break;
         await Promise.all(order.slice(i, i + 8).map(loadImage));

@@ -11,18 +11,18 @@ import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import "./gallery.css";
 
 const GALLERY_ITEMS = [
-  { image: "/images/hero/hero.webp", caption: "Studio delivery finish — mirror gloss", category: "Detailing" },
-  { image: "/images/hero/lineup.webp", caption: "Studio bay lineup — SUVs & performance cars", category: "Workshop" },
-  { image: "/images/services/ppf.webp", caption: "Paint protection film installation", category: "Protection" },
+  { image: "/images/portfolio/indian-fortuner-ceramic.webp", caption: "Toyota Fortuner Legender — 9H ceramic gloss", category: "Coating" },
+  { image: "/images/portfolio/indian-scorpio-ppf.webp", caption: "Mahindra Scorpio-N — stealth matte PPF", category: "Protection" },
+  { image: "/images/portfolio/indian-thar-graphene.webp", caption: "Mahindra Thar — graphene inspection finish", category: "Coating" },
+  { image: "/images/portfolio/indian-creta-correction.webp", caption: "Hyundai Creta — multi-stage paint correction", category: "Detailing" },
+  { image: "/images/portfolio/indian-xuv700-graphene.webp", caption: "Mahindra XUV700 — midnight graphene depth", category: "Coating" },
+  { image: "/images/portfolio/indian-safari-correction.webp", caption: "Tata Safari Dark Edition — concours correction", category: "Detailing" },
+  { image: "/images/before-after/ceramic-after.webp", caption: "Hydrophobic ceramic water beading test", category: "Coating" },
   { image: "/images/before-after/ba1.webp", caption: "Fender edge-wrapped PPF precision", category: "Protection" },
-  { image: "/images/services/ceramic.webp", caption: "Ceramic coating hydrophobic beading", category: "Coating" },
-  { image: "/images/before-after/ba2.webp", caption: "High-contact water beading test", category: "Coating" },
-  { image: "/images/services/graphene.webp", caption: "Graphene-coated dark clearcoat depth", category: "Coating" },
-  { image: "/images/about/team.webp", caption: "Interior cabin & leather refinement", category: "Detailing" },
+  { image: "/images/portfolio/indian-seltos-interior.webp", caption: "Kia Seltos — cabin & leather refinement", category: "Detailing" },
   { image: "/images/services/wash.webp", caption: "pH-neutral snow-foam pre-wash", category: "Detailing" },
   { image: "/images/services/service.webp", caption: "Multi-brand inspection & service bay", category: "Workshop" },
   { image: "/images/services/body.webp", caption: "Controlled paint booth & colour match", category: "Workshop" },
-  { image: "/images/services/upgrade.webp", caption: "OEM-style cabin & infotainment fitment", category: "Workshop" },
 ];
 
 const CATEGORIES = ["All", "Protection", "Coating", "Detailing", "Workshop"];
@@ -55,7 +55,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section gal-sec">
         <div className="container">
           <SectionHeading
             eyebrow="Studio Gallery"

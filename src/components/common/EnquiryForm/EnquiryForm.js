@@ -43,7 +43,7 @@ export default function EnquiryForm({ defaultService = "", compact = false }) {
       <div className="form-grid">
         <div className="field"><label htmlFor="enq-name">Name *</label><input id="enq-name" {...register("name")} placeholder="Your full name" />{errors.name && <span className="field-error">{errors.name.message}</span>}</div>
         <div className="field"><label htmlFor="enq-mobile">Mobile *</label><input id="enq-mobile" {...register("mobile")} placeholder="+91 …" inputMode="tel" />{errors.mobile && <span className="field-error">{errors.mobile.message}</span>}</div>
-        <div className="field"><label htmlFor="enq-email">Email *</label><input id="enq-email" type="email" {...register("email")} placeholder="you@example.com" />{errors.email && <span className="field-error">{errors.email.message}</span>}</div>
+        <div className="field"><label htmlFor="enq-email">Email *</label><input id="enq-email" type="email" {...register("email")} placeholder="name@domain.com" />{errors.email && <span className="field-error">{errors.email.message}</span>}</div>
         <div className="field"><label htmlFor="enq-vehicle">Vehicle Model</label><input id="enq-vehicle" {...register("vehicleModel")} placeholder="e.g. BMW 530i" /></div>
         <div className="field field-full"><label htmlFor="enq-service">Interested Service</label>
           <select id="enq-service" {...register("service")}>

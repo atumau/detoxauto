@@ -18,8 +18,14 @@ const WA_NUMBER =
 const STUDIO_EMAIL = siteConfig.contact.email;
 
 function makeReference(prefix) {
-  const rand = String(Math.floor(100000 + Math.random() * 900000));
-  return `${prefix}-2026-${rand}`;
+  const year = new Date().getFullYear();
+  let randNum = Math.floor(100000 + Math.random() * 900000);
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    randNum = 100000 + (arr[0] % 900000);
+  }
+  return `${prefix}-${year}-${randNum}`;
 }
 
 function waLink(lines) {
@@ -65,7 +71,7 @@ export async function submitEnquiry(data) {
   const whatsappUrl = waLink(lines);
   trackEvent("enquiry_submit", { service: data.serviceInterest || "general" });
   // Open WhatsApp synchronously inside the submit gesture (popup-safe).
-  window.open(whatsappUrl, "_blank", "noopener");
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
   const emailSent = await sendEmail({
     reference,
@@ -94,7 +100,7 @@ export async function submitBooking(data, summaryLines) {
 
   const whatsappUrl = waLink(lines);
   trackEvent("booking_submit", { vehicle_type: data.vehicleType || "" });
-  window.open(whatsappUrl, "_blank", "noopener");
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
   const emailSent = await sendEmail({
     reference,

@@ -9,9 +9,9 @@ import "./BeforeAfter.css";
 
 const examples = [
   { id: "correction", label: "Paint Correction", title: "Swirls erased. Depth restored.", before: "/images/before-after/pair-before.webp", image: "/images/before-after/pair-after.webp", note: "Multi-stage machine polishing under studio light" },
-  { id: "ceramic", label: "Ceramic Coating", title: "Gloss that behaves like glass.", image: "/images/before-after/ba2.webp", note: "Signature 9H hydrophobic lock after correction" },
-  { id: "interior", label: "Interior Detailing", title: "A cabin that feels new again.", image: "/images/about/team.webp", note: "Steam extraction, pore detox & leather care" },
-  { id: "exterior", label: "Exterior Detailing", title: "From tired to delivery-ready.", image: "/images/hero/hero.webp", note: "Full exterior decontamination, gloss & seal" },
+  { id: "ceramic", label: "Ceramic Coating", title: "Gloss that behaves like glass.", before: "/images/before-after/ceramic-before.webp", image: "/images/before-after/ceramic-after.webp", note: "Signature 9H hydrophobic lock on Mahindra Scorpio-N" },
+  { id: "interior", label: "Interior Detailing", title: "A cabin that feels new again.", before: "/images/before-after/interior-before.webp", image: "/images/before-after/interior-after.webp", note: "Steam extraction, pore detox & leather care" },
+  { id: "exterior", label: "Exterior Detailing", title: "From highway grime to showroom.", before: "/images/before-after/exterior-before.webp", image: "/images/before-after/exterior-after.webp", note: "Full exterior decontamination & gloss seal on Mahindra Thar" },
 ];
 
 export default function BeforeAfter() {

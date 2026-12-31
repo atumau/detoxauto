@@ -10,7 +10,12 @@ import { InstagramIcon, FacebookIcon, YoutubeIcon, WhatsAppIcon } from "@/compon
 import { siteConfig } from "@/data/siteConfig";
 import "./contact.css";
 
-export const metadata = { title: "Contact Us — Visit the Studio", description: "Contact DETOX AUTO by phone, WhatsApp or email, visit our Prayagraj studio, or send an enquiry. Open Monday–Saturday 10:00–19:00, closed Sunday.", alternates: { canonical: "/contact" } };
+export const metadata = {
+  title: "Contact DETOX AUTO Prayagraj — Shree Ram Chauraha, Raj Marg 330",
+  description:
+    "Visit DETOX AUTO at Shree Ram Chauraha, Raj Marg 330, Bhadri Near Malaka, Prayagraj or call +91 70074 76918. Open Monday–Saturday 10:00–19:00 for car service, wash, PPF & detailing.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   const c = siteConfig.contact;
@@ -28,7 +33,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section section--tight contact-main-sec">
         <div className="container contact-grid">
           <div className="reveal reveal-left">
             <SectionHeading eyebrow="Get In Touch" title={<>WE&apos;RE <span className="t-accent">LISTENING.</span></>} />
@@ -54,7 +59,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section section--tight contact-map-sec">
         <div className="container">
           <SectionHeading eyebrow="Find Us" title={<>VISIT THE <span className="t-accent">STUDIO.</span></>} />
           <div className="map-frame reveal">
@@ -86,7 +91,7 @@ export default function ContactPage() {
 
       <PageInfo page="contact" />
 
-      <section className="section section--tight">
+      <section className="section section--tight contact-faq-sec">
         <div className="container contact-faq">
           <SectionHeading eyebrow="FAQ" title={<>QUICK <span className="t-accent">ANSWERS.</span></>} />
           <FAQAccordion items={faqs} />

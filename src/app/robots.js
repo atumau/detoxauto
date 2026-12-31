@@ -2,8 +2,17 @@ import { siteConfig } from "@/data/siteConfig";
 
 export default function robots() {
   const base = siteConfig.url.replace(/\/$/, "");
-  if (siteConfig.isDemo) {
-    return { rules: { userAgent: "*", disallow: "/" } };
-  }
-  return { rules: { userAgent: "*", allow: "/", disallow: ["/api/"] }, sitemap: `${base}/sitemap.xml` };
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      { userAgent: "GPTBot", allow: "/" },
+      { userAgent: "ChatGPT-User", allow: "/" },
+      { userAgent: "Google-Extended", allow: "/" },
+      { userAgent: "PerplexityBot", allow: "/" },
+      { userAgent: "ClaudeBot", allow: "/" },
+      { userAgent: "Anthropic-AI", allow: "/" },
+    ],
+    sitemap: `${base}/sitemap.xml`,
+    host: base,
+  };
 }

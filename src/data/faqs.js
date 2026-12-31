@@ -4,40 +4,36 @@
 
 export const faqs = [
   {
-    q: "What is paint protection film?",
-    a: "Paint protection film (PPF) is a thin, transparent urethane layer applied to your vehicle's paint. It absorbs stone chips, scratches and swirl marks while staying virtually invisible, and many films are self-healing under heat.",
+    q: "Where is DETOX AUTO located in Prayagraj?",
+    a: "DETOX AUTO is located at Shree Ram Chauraha, Raj Marg 330, Bhadri Near Malaka, Prayagraj, Uttar Pradesh. We serve car owners across Prayagraj including Phaphamau, Civil Lines, Naini, Jhunsi, and Dhoomanganj, Monday to Saturday from 10:00 AM to 7:00 PM.",
   },
   {
-    q: "What is ceramic coating?",
-    a: "Ceramic coating is a liquid polymer that bonds to your paint, creating a hard, hydrophobic layer. It makes washing easier, adds deep gloss and protects against UV damage, bird droppings and contaminants.",
+    q: "Do you provide basic periodic car servicing and car wash in Prayagraj?",
+    a: "Yes. Alongside detailing, we offer multi-brand periodic car service in Prayagraj — including engine oil and filter changes, brake and suspension checks, AC servicing, fluid top-ups, and pH-neutral snow-foam car washes with transparent inspection reports.",
   },
   {
-    q: "What is the difference between ceramic and graphene coating?",
-    a: "Both protect paint, but graphene coating disperses heat better and resists water-spotting more effectively, while ceramic often delivers a slightly warmer gloss. We recommend the right option based on your vehicle colour and use.",
+    q: "Which car brands do you service at DETOX AUTO Prayagraj?",
+    a: "We service all major Indian and luxury car brands — Mahindra (Scorpio-N, Thar, XUV700), Tata (Safari, Harrier, Nexon), Hyundai (Creta, Verna), Maruti Suzuki (Grand Vitara, Brezza, Swift), Toyota (Fortuner, Innova Hycross), Kia (Seltos, Sonet), Honda, Skoda, Volkswagen, Mercedes-Benz, BMW, and Audi.",
   },
   {
-    q: "How long does PPF installation take?",
-    a: "Partial front coverage can be done in a day; full-vehicle film typically takes 3–5 days including prep, pattern cutting and curing for a flawless finish.",
+    q: "What is paint protection film (PPF) and how long does it last?",
+    a: "Paint protection film (PPF) is a thin, transparent urethane layer applied to your vehicle's paint. It absorbs stone chips, scratches and swirl marks while staying virtually invisible, is self-healing under heat, and typically lasts 5–10 years.",
   },
   {
-    q: "How long does ceramic coating last?",
-    a: "Our professional-grade coatings are rated from 2 to 5+ years depending on the package and maintenance. Regular safe washing extends durability.",
+    q: "What is the difference between ceramic coating and graphene coating?",
+    a: "Both protect paint with deep gloss and water repellency, but graphene coating disperses heat better and resists water-spotting more effectively in Prayagraj summers, while 9H ceramic coating delivers a rich liquid-glass shine. We recommend the best fit based on your car colour and driving.",
   },
   {
-    q: "Can I book an appointment online?",
-    a: "Yes. Use our multi-step booking wizard to choose services, vehicle details, packages, date and time, and we confirm by message and email.",
+    q: "How long do PPF and ceramic coating installations take?",
+    a: "Partial front PPF or a periodic car service can be completed within a day. Full-vehicle PPF or multi-stage paint correction with ceramic/graphene coating typically takes 2–5 days including decontamination, correction, application, and curing.",
   },
   {
-    q: "Do you provide multi-brand car servicing?",
-    a: "We service all major brands — Mercedes-Benz, BMW, Audi, Porsche, Jaguar, Land Rover, and more — using genuine-grade parts and transparent digital reports.",
+    q: "Do you offer interior detailing and sound damping?",
+    a: "Yes. Our interior detailing includes steam extraction, leather conditioning, vent cleaning, and trim restoration, while multi-layer sound damping reduces road, tyre, and engine noise for a quieter cabin.",
   },
   {
-    q: "Do you offer interior detailing?",
-    a: "Absolutely. Our interior detailing includes steam extraction, leather conditioning, trim restoration and glass detailing for a like-new cabin.",
-  },
-  {
-    q: "How can I get a service quotation?",
-    a: "Use the enquiry form on any page, the booking wizard's 'Request a Quote' option, or message us on WhatsApp with your vehicle and service interest.",
+    q: "How can I book an appointment or get a quotation?",
+    a: "You can book online in under 2 minutes using our booking wizard, send an enquiry on any page, or call/WhatsApp +91 70074 76918. No advance payment is required — final pricing is confirmed after inspecting your vehicle at our Raj Marg 330 studio.",
   },
 ];
 

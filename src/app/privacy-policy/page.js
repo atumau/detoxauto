@@ -8,14 +8,15 @@ export const metadata = { title: "Privacy Policy", description: "How DETOX AUTO 
 export default function PrivacyPage() {
   return (
     <>
-      <section className="legal-hero">
+      <section className="legal-hero grain">
         <div className="container">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={13} /><span aria-current="page">Privacy Policy</span></nav>
-          <h1 data-split>Privacy Policy</h1>
+          <span className="eyebrow">Legal</span>
+          <h1 data-split>Privacy <span className="t-accent">Policy.</span></h1>
           <p className="t-muted">Last updated: {new Date().getFullYear()} · {siteConfig.legalName}</p>
         </div>
       </section>
-      <section className="section section--tight">
+      <section className="section section--tight legal-sec">
         <div className="container legal-body">
           <h2>1. Information we collect</h2>
           <p>When you book an appointment or send an enquiry we collect your name, mobile number, email address, city, vehicle details and the service requested. This information is provided by you directly through our forms.</p>

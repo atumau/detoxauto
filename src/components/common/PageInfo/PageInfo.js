@@ -189,12 +189,16 @@ export default function PageInfo({ page }) {
   return (
     <section className="pinfo">
       <div className="container">
+        <span className="eyebrow">Studio Guide</span>
         <h2 className="section-title">{title} <span className="t-accent">{accent}</span></h2>
         <p className="section-desc">{desc}</p>
         <div className="pinfo-grid">
-          {Object.entries(groups).map(([heading, points]) => (
-            <div key={heading} className="pinfo-item">
-              <h3>{heading}</h3>
+          {Object.entries(groups).map(([heading, points], i) => (
+            <div key={heading} className="pinfo-item reveal">
+              <div className="pinfo-item-head">
+                <span className="pinfo-num">0{i + 1}</span>
+                <h3>{heading}</h3>
+              </div>
               <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
             </div>
           ))}

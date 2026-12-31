@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { CalendarCheck, Phone, ShieldCheck, ArrowRight } from "lucide-react";
+import { Phone, ShieldCheck, ArrowRight } from "lucide-react";
 import ServiceHero from "@/components/services/ServiceHero/ServiceHero";
 import ServiceOverview from "@/components/services/ServiceOverview/ServiceOverview";
 import ServiceConfigurator from "@/components/services/ServiceConfigurator/ServiceConfigurator";
@@ -13,6 +13,7 @@ import FAQAccordion from "@/components/common/FAQAccordion/FAQAccordion";
 import EnquiryForm from "@/components/common/EnquiryForm/EnquiryForm";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import PageInfo from "@/components/common/PageInfo/PageInfo";
+import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import { services, getServiceBySlug } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
 import "./service-detail.css";
@@ -131,12 +132,7 @@ export default async function ServiceDetailPage({ params }) {
       <PageInfo page="service" />
       <RelatedServices slugs={service.related} />
       <StickyServiceBar service={service} />
-      <section className="svc-book-strip">
-        <div className="container svc-book-inner">
-          <div><h2>Ready when your car is.</h2><p>Book {service.title} online — pick a package, date and time in minutes.</p></div>
-          <Link href={`/book-appointment?service=${service.slug}`} className="btn btn-primary"><CalendarCheck size={16} /> Book Appointment</Link>
-        </div>
-      </section>
+      <FinalCTA />
     </>
   );
 }

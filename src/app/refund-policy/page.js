@@ -12,27 +12,22 @@ export const metadata = {
 export default function RefundPolicyPage() {
   return (
     <>
-      <section className="legal-hero">
+      <section className="legal-hero grain">
         <div className="container">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <ChevronRight size={13} />
             <span aria-current="page">Refund &amp; Cancellation Policy</span>
           </nav>
-          <h1 data-split>Refund &amp; Cancellation Policy</h1>
+          <span className="eyebrow">Legal</span>
+          <h1 data-split>Refund &amp; Cancellation <span className="t-accent">Policy.</span></h1>
           <p className="t-muted">
-            Draft for review · {siteConfig.legalName} ({siteConfig.contact.address.city})
+            Last updated: {new Date().getFullYear()} · {siteConfig.legalName} ({siteConfig.contact.address.city})
           </p>
         </div>
       </section>
-      <section className="section section--tight">
+      <section className="section section--tight legal-sec">
         <div className="container legal-body">
-          <p>
-            <strong>[DRAFT — PLEASE REVIEW BEFORE LAUNCH]:</strong> This policy is a working draft prepared for{" "}
-            {siteConfig.legalName}. Please review and confirm the notice windows, deposit rules, and refund timelines
-            before publishing live.
-          </p>
-
           <h2>1. Online Booking &amp; Advance Payments</h2>
           <p>
             Booking requests submitted on this website do not collect any online payment. All final pricing and scope are

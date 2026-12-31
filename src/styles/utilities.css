@@ -143,25 +143,54 @@
 
 /* ---- PageInfo structured guide block (used across all sub-pages) ---- */
 .pinfo {
-  padding: clamp(3rem, 6vw, 5rem) 0;
+  padding: var(--sec-pad-y) 0;
   border-top: 1px solid var(--color-border);
-  background: linear-gradient(180deg, rgba(8, 22, 38, 0.35), transparent);
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 0%, rgba(22, 143, 229, 0.1) 0%, transparent 65%),
+    linear-gradient(180deg, #071421 0%, #050c16 100%);
 }
 .pinfo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: var(--sec-item-gap);
+  margin-top: var(--sec-head-gap);
 }
 .pinfo-item {
-  border-top: 2px solid var(--color-electric-blue);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  background: var(--color-surface);
-  padding: 1.4rem 1.5rem 1.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(15, 39, 64, 0.42), rgba(8, 23, 38, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 1.45rem 1.5rem 1.6rem;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.pinfo-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-accent);
+  box-shadow: var(--shadow-md);
+}
+.pinfo-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.pinfo-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: rgba(22, 143, 229, 0.1);
+  border: 1px solid rgba(22, 143, 229, 0.25);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--color-electric-blue);
 }
 .pinfo-item h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.9rem;
+  font-size: 1.15rem;
+  margin-bottom: 0;
 }
 .pinfo-item ul {
   list-style: none;
@@ -169,10 +198,12 @@
   gap: 0.55rem;
   color: var(--color-text-muted);
   line-height: 1.6;
+  padding-left: 0;
 }
 .pinfo-item li {
   position: relative;
-  padding-left: 1.2rem;
+  padding-left: 1.25rem;
+  font-size: 0.92rem;
 }
 .pinfo-item li::before {
   content: "";

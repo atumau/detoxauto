@@ -7,7 +7,12 @@ import PageInfo from "@/components/common/PageInfo/PageInfo";
 import { siteConfig } from "@/data/siteConfig";
 import "./booking.css";
 
-export const metadata = { title: "Book an Appointment", description: "Book DETOX AUTO detailing, PPF, coating or servicing online. Choose services, vehicle, package, date & time in six quick steps.", alternates: { canonical: "/book-appointment" } };
+export const metadata = {
+  title: "Book Car Service or Detailing in Prayagraj",
+  description:
+    "Book periodic car service, car wash, PPF, ceramic coating or detailing at DETOX AUTO Prayagraj (Bhadri Near Malaka, Raj Marg 330). Pick your vehicle, package, date & time in 6 quick steps.",
+  alternates: { canonical: "/book-appointment" },
+};
 
 export default async function BookAppointmentPage({ searchParams }) {
   const params = await searchParams;

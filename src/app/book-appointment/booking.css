@@ -4,7 +4,7 @@
 .bk-hero-points svg{color:var(--color-electric-blue)}
 .bk-hero-phone{margin-top:1rem}
 .bk-hero-phone a{color:#fff;font-weight:600}
-.bk-section{background:radial-gradient(ellipse at 50% 0%,rgba(22,143,229,.1),transparent 55%)}
+.bk-section{background:radial-gradient(ellipse 68% 58% at 50% 0%,rgba(22,143,229,.14) 0%,transparent 60%),linear-gradient(180deg,#071421 0%,#0a1e34 50%,#050c16 100%)}
 .bk-assurances{display:flex;gap:1rem 1.8rem;justify-content:center;flex-wrap:wrap;margin-top:2.6rem;color:var(--color-metallic-silver);font-size:.9rem}
 .bk-assurances span{display:inline-flex;gap:.5rem;align-items:center}
 .bk-assurances svg{color:var(--color-electric-blue);flex:0 0 auto}

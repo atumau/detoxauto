@@ -15,19 +15,21 @@ export const step1Schema = z.object({
 });
 
 export const step2Schema = z.object({
-  vehicleType: z.string().min(1, "Select vehicle type"),
-  brand: z.string().min(1, "Enter vehicle brand"),
-  model: z.string().min(1, "Enter vehicle model"),
+  vehicleType: z.string().trim().min(1, "Select vehicle type").max(40),
+  brand: z.string().trim().min(1, "Enter vehicle brand").max(60),
+  model: z.string().trim().min(1, "Enter vehicle model").max(60),
   year: z
     .string()
+    .trim()
     .min(4, "Enter a valid year")
+    .max(4)
     .refine((v) => {
       const y = parseInt(v, 10);
       const now = new Date().getFullYear();
       return y >= 1980 && y <= now + 1;
     }, "Enter a valid manufacturing year"),
-  fuel: z.string().min(1, "Select fuel type"),
-  registration: z.string().optional().or(z.literal("")),
+  fuel: z.string().trim().min(1, "Select fuel type").max(30),
+  registration: z.string().trim().max(24).optional().or(z.literal("")),
 });
 
 export const step3Schema = z.object({
@@ -40,11 +42,11 @@ export const step4Schema = z.object({
 });
 
 export const step5Schema = z.object({
-  fullName: z.string().min(2, "Enter your full name"),
-  mobile: z.string().regex(phoneRegex, "Enter a valid mobile number"),
-  email: z.string().regex(emailRegex, "Enter a valid email address"),
-  city: z.string().min(2, "Enter your city"),
-  additional: z.string().optional().or(z.literal("")),
+  fullName: z.string().trim().min(2, "Enter your full name").max(80),
+  mobile: z.string().trim().regex(phoneRegex, "Enter a valid mobile number"),
+  email: z.string().trim().max(120).regex(emailRegex, "Enter a valid email address"),
+  city: z.string().trim().min(2, "Enter your city").max(60),
+  additional: z.string().trim().max(1000).optional().or(z.literal("")),
   contactMethod: z.enum(["whatsapp", "call", "email"]),
 });
 
@@ -70,12 +72,12 @@ export const bookingSchema = z.object({
 
 // ---- Enquiry schema ----
 export const enquirySchema = z.object({
-  name: z.string().min(2, "Enter your name"),
-  mobile: z.string().regex(phoneRegex, "Enter a valid mobile number"),
-  email: z.string().regex(emailRegex, "Enter a valid email address"),
-  vehicleModel: z.string().optional().or(z.literal("")),
-  service: z.string().optional().or(z.literal("")),
-  message: z.string().min(5, "Please add a short message"),
+  name: z.string().trim().min(2, "Enter your name").max(80),
+  mobile: z.string().trim().regex(phoneRegex, "Enter a valid mobile number"),
+  email: z.string().trim().max(120).regex(emailRegex, "Enter a valid email address"),
+  vehicleModel: z.string().trim().max(80).optional().or(z.literal("")),
+  service: z.string().trim().max(80).optional().or(z.literal("")),
+  message: z.string().trim().min(5, "Please add a short message").max(1000),
   // lightweight honeypot
   company: z.string().optional().or(z.literal("")),
 });

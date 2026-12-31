@@ -1,4 +1,7 @@
 @import "../services/services.css";
+.contact-main-sec{background:radial-gradient(ellipse 68% 58% at 25% 35%,rgba(22,143,229,.1) 0%,transparent 65%),linear-gradient(180deg,#071421 0%,#050c16 100%)}
+.contact-map-sec{background:radial-gradient(ellipse 64% 52% at 50% 45%,rgba(16,56,98,.25) 0%,transparent 68%),linear-gradient(180deg,#050c16 0%,#071421 100%)}
+.contact-faq-sec{background:radial-gradient(ellipse 64% 56% at 80% 40%,rgba(14,52,92,.34) 0%,transparent 68%),linear-gradient(180deg,#071421 0%,#091b2f 50%,#050b14 100%)}
 .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
 .contact-cards{display:grid;gap:.9rem}
 .contact-card{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;background:linear-gradient(155deg,rgba(15,39,64,.42),rgba(8,23,38,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.05);color:#fff;text-decoration:none;transition:border-color var(--dur-fast) ease,transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) ease}

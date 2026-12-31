@@ -11,7 +11,12 @@ import { WhatsAppIcon } from "@/components/common/SocialIcons";
 import { siteConfig } from "@/data/siteConfig";
 import "./services.css";
 
-export const metadata = { title: "Our Services — PPF, Ceramic, Graphene & More", description: "Explore all ten DETOX AUTO services: paint protection film, ceramic & graphene coatings, sound damping, servicing, detailing, body shop, upgrades and accessories.", alternates: { canonical: "/services" } };
+export const metadata = {
+  title: "Car Service, Wash, PPF & Ceramic Coating in Prayagraj",
+  description:
+    "Explore all ten DETOX AUTO services in Prayagraj (Raj Marg 330, Bhadri Near Malaka): periodic car service, car wash, PPF, ceramic & graphene coatings, detailing, body shop, sound damping, upgrades and accessories.",
+  alternates: { canonical: "/services" },
+};
 
 export default function ServicesPage() {
   return (

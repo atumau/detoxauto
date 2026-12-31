@@ -12,10 +12,31 @@ import WhyChooseUs from "@/components/home/WhyChooseUs/WhyChooseUs";
 import Testimonials from "@/components/home/Testimonials/Testimonials";
 import FAQSection from "@/components/home/FAQ/FAQ";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
+import { faqs } from "@/data/faqs";
+import { siteConfig } from "@/data/siteConfig";
+
+const homeSchemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
 
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchemas) }} />
       <div className="home-lead-band">
         <Hero />
         <ServicesMarquee />

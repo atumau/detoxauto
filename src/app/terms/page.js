@@ -8,14 +8,15 @@ export const metadata = { title: "Terms & Conditions", description: "Detox Auto 
 export default function TermsPage() {
   return (
     <>
-      <section className="legal-hero">
+      <section className="legal-hero grain">
         <div className="container">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={13} /><span aria-current="page">Terms &amp; Conditions</span></nav>
-          <h1 data-split>Terms &amp; Conditions</h1>
+          <span className="eyebrow">Legal</span>
+          <h1 data-split>Terms &amp; <span className="t-accent">Conditions.</span></h1>
           <p className="t-muted">Last updated: {new Date().getFullYear()} · {siteConfig.legalName}</p>
         </div>
       </section>
-      <section className="section section--tight">
+      <section className="section section--tight legal-sec">
         <div className="container legal-body">
           <h2>1. Bookings</h2>
           <p>Submitting the online booking form records a request. Your appointment is confirmed only when we contact you by your preferred method. Please arrive within 15 minutes of your slot; late arrivals may be rescheduled.</p>
@@ -28,7 +29,7 @@ export default function TermsPage() {
           <h2>5. Coatings &amp; film care</h2>
           <p>Durability statements are guidance based on correct installation and recommended aftercare. Avoid harsh chemicals and automatic brush washes on coated or filmed surfaces unless advised otherwise at handover.</p>
           <h2>6. Website content</h2>
-          <p>Imagery and testimonials on this site may be illustrative samples until replaced with verified studio content. Service descriptions do not constitute a warranty; specific coverage, where offered, is documented in writing at booking.</p>
+          <p>Service descriptions on this site do not constitute a warranty; specific coverage, where offered, is documented in writing at booking.</p>
           <h2>7. Contact</h2>
           <p>{siteConfig.legalName} · {siteConfig.contact.email} · {siteConfig.contact.phoneDisplay}</p>
         </div>

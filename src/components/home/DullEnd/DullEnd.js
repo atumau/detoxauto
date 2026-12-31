@@ -175,7 +175,7 @@ export default function DullEnd() {
             <div className="dullend-cars-glow" />
             <div className="dullend-cars-img-wrap">
               <Image
-                src="/images/dull-end/topdown-lineup.png"
+                src="/images/dull-end/topdown-lineup.webp"
                 alt=""
                 width={1471}
                 height={939}

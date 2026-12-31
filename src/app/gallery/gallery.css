@@ -1,5 +1,11 @@
 @import "../services/services.css";
 
+.gal-sec {
+  background:
+    radial-gradient(ellipse 64% 52% at 50% 42%, rgba(22, 143, 229, 0.08) 0%, transparent 68%),
+    linear-gradient(180deg, #050b14 0%, #040a11 50%, #071421 100%);
+}
+
 .gal-filters {
   display: flex;
   flex-wrap: wrap;

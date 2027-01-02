@@ -32,11 +32,11 @@
 }
 
 .cta-giant-wrap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 8%;
-  z-index: 0;
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: clamp(1.5rem, 3vw, 2.4rem);
+  z-index: 1;
   overflow: hidden;
   pointer-events: none;
   user-select: none;

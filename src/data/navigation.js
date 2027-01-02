@@ -7,10 +7,7 @@ export const primaryNav = [
   { id: 2, label: "About Us", href: "/about", index: "02" },
   { id: 3, label: "Services", href: "/services", index: "03" },
   { id: 4, label: "Our Work", href: "/our-work", index: "04" },
-  { id: 5, label: "Before & After", href: "/before-after", index: "05" },
-  { id: 6, label: "Our Process", href: "/process", index: "06" },
-  { id: 7, label: "Gallery", href: "/gallery", index: "07" },
-  { id: 8, label: "Contact", href: "/contact", index: "08" },
+  { id: 5, label: "Contact", href: "/contact", index: "05" },
 ];
 
 export const footerServices = [
@@ -31,8 +28,5 @@ export const footerNav = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Our Work", href: "/our-work" },
-  { label: "Before & After", href: "/before-after" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Our Process", href: "/process" },
   { label: "Contact", href: "/contact" },
 ];

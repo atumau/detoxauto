@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Target, Eye, Gem, ArrowRight, Shield, Sparkle, Droplets } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
+import OurApproach from "@/components/home/OurApproach/OurApproach";
+import Process from "@/components/home/Process/Process";
 import Statement from "@/components/home/Statement/Statement";
 import PageInfo from "@/components/common/PageInfo/PageInfo";
 import { siteConfig } from "@/data/siteConfig";
@@ -100,6 +102,8 @@ export default function AboutPage() {
           <p className="about-cta reveal"><Link href="/our-work" className="btn btn-ghost">See Our Work <ArrowRight size={16} /></Link></p>
         </div>
       </section>
+      <OurApproach />
+      <Process />
       <PageInfo page="about" />
       <Statement />
       <FinalCTA />

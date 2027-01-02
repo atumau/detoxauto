@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, Clock, ArrowUp, ChevronRight } from "lucide-react";
 import { InstagramIcon, FacebookIcon, YoutubeIcon, WhatsAppIcon } from "@/components/common/SocialIcons";
 import Logo from "@/components/common/Logo/Logo";
+import CopyrightYear from "./CopyrightYear";
 import { siteConfig } from "@/data/siteConfig";
 import { footerServices, footerNav } from "@/data/navigation";
 import "./Footer.css";
@@ -51,7 +52,7 @@ export default function Footer() {
         <p className="footer-micro">Bookings confirmed personally · Pricing agreed on quotation · No advance payment online</p>
         <div className="footer-bottom">
           <p className="footer-copy">
-            © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.{" "}
+            © <CopyrightYear /> {siteConfig.legalName}. All rights reserved.{" "}
             <span className="footer-copy-sep" aria-hidden="true">·</span>{" "}
             Developed by{" "}
             <a href="https://mirvex.in" target="_blank" rel="noopener noreferrer" className="footer-credit-link">

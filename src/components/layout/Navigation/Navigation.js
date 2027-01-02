@@ -15,9 +15,6 @@ const ROUTE_IMAGES = {
   "/about": "/images/about/team.webp",
   "/services": "/images/detail-showcase/polishing-work.webp",
   "/our-work": "/images/detail-showcase/main-lineup.webp",
-  "/before-after": "/images/before-after/pair-after.webp",
-  "/process": "/images/services/ceramic.webp",
-  "/gallery": "/images/portfolio/indian-safari-correction.webp",
   "/contact": "/images/detail-showcase/studio-bay.webp",
 };
 

@@ -8,6 +8,7 @@ import DetailShowcase from "@/components/home/DetailShowcase/DetailShowcase";
 import DullEnd from "@/components/home/DullEnd/DullEnd";
 import BeforeAfter from "@/components/home/BeforeAfter/BeforeAfter";
 import Portfolio from "@/components/home/Portfolio/Portfolio";
+import Gallery from "@/components/home/Gallery/Gallery";
 import WhyChooseUs from "@/components/home/WhyChooseUs/WhyChooseUs";
 import Testimonials from "@/components/home/Testimonials/Testimonials";
 import FAQSection from "@/components/home/FAQ/FAQ";
@@ -49,6 +50,7 @@ export default function HomePage() {
       <DetailShowcase />
       <BeforeAfter />
       <Portfolio limit={6} />
+      <Gallery />
       <WhyChooseUs />
       <Testimonials />
       <FAQSection />

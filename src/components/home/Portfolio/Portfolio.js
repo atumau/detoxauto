@@ -39,21 +39,21 @@ export default function Portfolio({ limit = 6, showHeading = true }) {
             </button>
           ))}
         </div>
-        <motion.div layout className="pf-grid" data-skew>
-          <AnimatePresence mode="popLayout">
-            {shown.map((p, i) => {
-              const isWide = shown.length >= 6 && (i % 6 === 0 || i % 6 === 5);
-              return (
-                <motion.button
+        <div className="pf-grid" data-skew>
+          <AnimatePresence initial={false} mode="wait">
+            <motion.div
+              key={cat}
+              className="pf-grid-items"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {shown.map((p, i) => (
+                <button
                   key={p.id + p.title}
                   type="button"
-                  layout
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                  className={`pf-card ${isWide ? "pf-card--wide" : ""}`}
+                  className="pf-card"
                   onClick={() => setLightbox(i)}
                   onMouseMove={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
@@ -63,18 +63,23 @@ export default function Portfolio({ limit = 6, showHeading = true }) {
                   data-cursor-label="VIEW"
                   aria-label={`View ${p.title}, ${p.vehicle}`}
                 >
-                  <Image src={p.image} alt={`${p.title} — ${p.vehicle}, ${p.service}`} fill sizes="(max-width: 767px) 100vw, 33vw" />
+                  <Image
+                    src={p.image}
+                    alt={`${p.title} — ${p.vehicle}, ${p.service}`}
+                    fill
+                    sizes="(max-width: 560px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  />
                   <span className="pf-shade" />
                   <span className="pf-expand"><Expand size={15} /></span>
                   <span className="pf-info">
                     <strong>{p.title}</strong>
                     <span className="t-serif-sm">{p.vehicle} · {p.service}</span>
                   </span>
-                </motion.button>
-              );
-            })}
+                </button>
+              ))}
+            </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
         {limit && (
           <p className="pf-more">
             <Link href="/our-work" className="btn btn-ghost btn-sm" data-magnetic>

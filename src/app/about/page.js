@@ -67,9 +67,27 @@ export default function AboutPage() {
         <div className="container">
           <SectionHeading eyebrow="Our Philosophy" title={<>CRAFT OVER <span className="t-accent">SPEED.</span></>} align="center" />
           <div className="about-cards" data-skew>
-            <article className="about-card reveal"><Target size={26} /><h3>Our Mission</h3><p>To give every vehicle studio-grade care that protects its finish, its value and the pride of its owner — with transparent pricing and honest advice.</p></article>
-            <article className="about-card reveal reveal-delay-1"><Eye size={26} /><h3>Our Vision</h3><p>To be the region&apos;s benchmark for premium detailing — the studio other finishers measure themselves against.</p></article>
-            <article className="about-card reveal reveal-delay-2"><Gem size={26} /><h3>Our Promise</h3><p>No invented claims, no rushed bays, no surprises. If a service will not genuinely help your car, we will tell you before you book it.</p></article>
+            <article className="about-card reveal">
+              <div className="about-card-head">
+                <span className="about-card-icon" aria-hidden="true"><Target size={22} /></span>
+                <h3>Our Mission</h3>
+              </div>
+              <p>To give every vehicle studio-grade care that protects its finish, its value and the pride of its owner — with transparent pricing and honest advice.</p>
+            </article>
+            <article className="about-card reveal reveal-delay-1">
+              <div className="about-card-head">
+                <span className="about-card-icon" aria-hidden="true"><Eye size={22} /></span>
+                <h3>Our Vision</h3>
+              </div>
+              <p>To be the region&apos;s benchmark for premium detailing — the studio other finishers measure themselves against.</p>
+            </article>
+            <article className="about-card reveal reveal-delay-2">
+              <div className="about-card-head">
+                <span className="about-card-icon" aria-hidden="true"><Gem size={22} /></span>
+                <h3>Our Promise</h3>
+              </div>
+              <p>No invented claims, no rushed bays, no surprises. If a service will not genuinely help your car, we will tell you before you book it.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -95,7 +113,13 @@ export default function AboutPage() {
           <div className="about-team-grid" data-skew>
             {roles.map((s, i) => (
               <article key={s.title} className={`about-team-card reveal reveal-delay-${i + 1}`}>
-                <span className="about-team-num">0{i + 1}</span><span className="about-team-icon"><s.icon size={22} /></span><h3>{s.title}</h3><p>{s.desc}</p>
+                <span className="about-team-num" aria-hidden="true">0{i + 1}</span>
+                <div className="about-team-head">
+                  <span className="about-team-icon" aria-hidden="true"><s.icon size={20} /></span>
+                  <h3>{s.title}</h3>
+                </div>
+                <div className="about-team-rule" aria-hidden="true" />
+                <p>{s.desc}</p>
               </article>
             ))}
           </div>

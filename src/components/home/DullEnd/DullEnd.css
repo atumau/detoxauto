@@ -98,7 +98,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(720px, 90vw);
+  width: min(980px, 94vw);
   height: 155%;
   z-index: -1;
   pointer-events: none;
@@ -114,20 +114,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.06em;
+  gap: 0.1em;
+  max-width: 100%;
   margin: 0;
   text-transform: uppercase;
-  line-height: 0.94;
+  line-height: 0.96;
   text-shadow: 0 10px 38px rgba(3, 10, 18, 0.9);
 }
 
 .dullend-dull {
   position: relative;
   display: inline-block;
-  padding-inline: 0.16em;
+  padding-inline: 0.12em;
+  white-space: nowrap;
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(3.2rem, 9.6vw, 7.6rem);
+  font-size: clamp(1.9rem, 7.6vw, 6.2rem);
   letter-spacing: 0.5px;
   color: rgba(242, 247, 253, 0.96);
 }
@@ -174,11 +176,12 @@
 
 .dullend-endhere {
   display: inline-block;
-  padding-right: 0.14em;
+  padding-inline: 0.14em;
+  white-space: nowrap;
   font-family: var(--font-heading);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(2.8rem, 8.6vw, 6.8rem);
+  font-size: clamp(1.75rem, 7vw, 5.7rem);
   letter-spacing: 0.5px;
   will-change: opacity;
   color: var(--color-sky-highlight);
@@ -300,11 +303,11 @@
   }
 
   .dullend-dull {
-    font-size: clamp(2.65rem, 13.5vw, 4.2rem);
+    font-size: clamp(1.5rem, 8.2vw, 3.2rem);
   }
 
   .dullend-endhere {
-    font-size: clamp(2.25rem, 11.4vw, 3.6rem);
+    font-size: clamp(1.42rem, 7.7vw, 3rem);
   }
 
   .dullend-desc {

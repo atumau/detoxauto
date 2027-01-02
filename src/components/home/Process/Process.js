@@ -26,8 +26,28 @@ export default function Process() {
     if (!root) return undefined;
 
     registerGsap();
+    const list = root.querySelector(".process-list");
     const steps = Array.from(root.querySelectorAll(".process-step"));
+    const icons = Array.from(root.querySelectorAll(".process-step .step-icon"));
     const fill = root.querySelector(".process-progress-fill");
+
+    const syncRail = () => {
+      if (!list || icons.length < 2) return;
+      const listRect = list.getBoundingClientRect();
+      const firstRect = icons[0].getBoundingClientRect();
+      const lastRect = icons[icons.length - 1].getBoundingClientRect();
+      const centerX = firstRect.left - listRect.left + firstRect.width / 2;
+      const topY = firstRect.top - listRect.top + firstRect.height / 2;
+      const bottomY = Math.max(0, listRect.bottom - (lastRect.top + lastRect.height / 2));
+      list.style.setProperty("--rail-x", `${centerX}px`);
+      list.style.setProperty("--rail-top", `${topY}px`);
+      list.style.setProperty("--rail-bottom", `${bottomY}px`);
+    };
+
+    syncRail();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncRail) : null;
+    if (ro && list) ro.observe(list);
+    window.addEventListener("resize", syncRail);
 
     const ctx = gsap.context(() => {
       if (!reduced && fill) {
@@ -35,7 +55,7 @@ export default function Process() {
           scaleY: 1,
           ease: "none",
           scrollTrigger: {
-            trigger: root.querySelector(".process-list"),
+            trigger: list,
             start: "top 65%",
             end: "bottom 75%",
             scrub: 0.35,
@@ -54,7 +74,11 @@ export default function Process() {
       });
     }, root);
 
-    return () => ctx.revert();
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", syncRail);
+      ctx.revert();
+    };
   }, [reduced]);
 
   const currentStep = processSteps[activeIdx] || processSteps[0];

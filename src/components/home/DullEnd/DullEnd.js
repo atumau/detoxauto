@@ -7,12 +7,12 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import "./DullEnd.css";
 
 /**
- * Sticky normal-scroll highway section ("Dull End here"):
+ * Sticky normal-scroll highway section ("Drive In Dull / Drive Out New"):
  * CSS `position: sticky` locks `.dullend-sticky` smoothly while scrolling through
  * `.dullend-sec`, keeping all road text completely fixed in view while:
  * - 4 center-style dashed road lines stream top -> bottom
  * - 75%-width V-formation overhead cars drive bottom -> top above all text
- * - Glowing cross-strike slices cleanly across "Dull" simultaneously.
+ * - Glowing cross-strike slices cleanly across "Drive In Dull" simultaneously.
  */
 export default function DullEnd() {
   const sectionRef = useRef(null);
@@ -94,7 +94,7 @@ export default function DullEnd() {
         );
       }
 
-      // 3. Laser strike slices smoothly across fixed "Dull" text together with cars
+      // 3. Laser strike slices smoothly across fixed "Drive In Dull" text together with cars
       tl.fromTo(
         strike,
         { yPercent: -50, scaleX: 0 },
@@ -155,12 +155,12 @@ export default function DullEnd() {
           <h2 id="dullend-heading" className="dullend-heading">
             <span className="dullend-dull">
               <span className="dullend-dull-text" ref={dullTextRef}>
-                Dull
+                Drive In Dull
               </span>
               <span className="dullend-strike" ref={strikeRef} aria-hidden="true" />
             </span>
             <span className="dullend-endhere" ref={endHereRef}>
-              End here
+              Drive Out New
             </span>
           </h2>
           <p className="dullend-desc">
